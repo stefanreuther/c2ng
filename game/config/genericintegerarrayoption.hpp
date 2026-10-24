@@ -70,4 +70,16 @@ namespace game { namespace config {
 
 } }
 
+// Destructor.
+inline
+game::config::GenericIntegerArrayOption::~GenericIntegerArrayOption()
+{ }
+
+// Get configured parser.
+inline const game::config::ValueParser&
+game::config::GenericIntegerArrayOption::parser() const
+{
+    return m_parser;
+}
+
 #endif

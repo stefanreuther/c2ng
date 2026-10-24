@@ -127,4 +127,10 @@ namespace ui { namespace widgets {
 
 } }
 
+inline size_t
+ui::widgets::AbstractListbox::getCurrentItem() const
+{
+    return m_currentItem;
+}
+
 #endif

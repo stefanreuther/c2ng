@@ -19,10 +19,6 @@ game::spec::Engine::Engine(int id)
     }
 }
 
-// Destructor.
-game::spec::Engine::~Engine()
-{ }
-
 // Set fuel factor.
 void
 game::spec::Engine::setFuelFactor(int warp, int32_t fuelFactor)

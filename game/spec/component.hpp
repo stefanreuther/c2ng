@@ -34,6 +34,9 @@ namespace game { namespace spec {
             \param id Id */
         Component(ComponentNameProvider::Type type, int id);
 
+        /** Destructor. */
+        virtual ~Component();
+
         /** Get Id.
             \return Id */
         int getId() const;

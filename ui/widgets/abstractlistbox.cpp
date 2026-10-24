@@ -482,12 +482,6 @@ ui::widgets::AbstractListbox::getItemState(size_t nr)
     }
 }
 
-size_t
-ui::widgets::AbstractListbox::getCurrentItem() const
-{
-    return m_currentItem;
-}
-
 void
 ui::widgets::AbstractListbox::setCurrentItem(size_t nr, Direction dir)
 {

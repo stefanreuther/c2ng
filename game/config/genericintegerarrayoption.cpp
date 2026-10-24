@@ -11,10 +11,6 @@ game::config::GenericIntegerArrayOption::GenericIntegerArrayOption(const ValuePa
     : m_parser(parser)
 { }
 
-// Destructor.
-game::config::GenericIntegerArrayOption::~GenericIntegerArrayOption()
-{ }
-
 // Get underlying array, const version.
 afl::base::Memory<const int32_t>
 game::config::GenericIntegerArrayOption::getArray() const
@@ -88,11 +84,4 @@ game::config::GenericIntegerArrayOption::set(String_t value)
     removeComment(value);
     m_parser.parseArray(value, getArray());
     markChanged();
-}
-
-// Get configured parser.
-const game::config::ValueParser&
-game::config::GenericIntegerArrayOption::parser() const
-{
-    return m_parser;
 }

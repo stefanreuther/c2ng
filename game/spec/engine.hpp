@@ -24,9 +24,6 @@ namespace game { namespace spec {
             \param id engine Id */
         explicit Engine(int id);
 
-        /** Destructor. */
-        virtual ~Engine();
-
         /** Get fuel factor.
             The fuel factor is used in fuel usage computations.
             \param warp [in] Warp factor [0, MAX_WARP]

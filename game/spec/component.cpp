@@ -17,6 +17,10 @@ game::spec::Component::Component(ComponentNameProvider::Type type, int id)
       m_description()
 { }
 
+// Destructor.
+game::spec::Component::~Component()
+{ }
+
 // Set name of this component.
 void
 game::spec::Component::setName(String_t name)
