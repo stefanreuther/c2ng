@@ -128,7 +128,7 @@ namespace {
 
                 ui::LayoutableGroup& diploGroup = createGroup(del, tx("Diplomacy"), menuGroup, root, colorScheme);
                 createActionButton(del, root, diploGroup, tx("Alliances"), 'a').dispatchKeyTo(keys);
-                createActionButton(del, root, diploGroup, tx("Data Transfer"), 'd').dispatchKeyTo(keys);
+                // createActionButton(del, root, diploGroup, tx("Data Transfer"), 'd').dispatchKeyTo(keys);
                 createActionButton(del, root, diploGroup, tx("Teams"), 't').dispatchKeyTo(keys);
 
                 ui::LayoutableGroup& researchGroup = createGroup(del, tx("Research"), menuGroup, root, colorScheme);
@@ -136,7 +136,7 @@ namespace {
                 createActionButton(del, root, researchGroup, tx("Imperial Stats"), 'i').dispatchKeyTo(keys);
                 createActionButton(del, root, researchGroup, tx("Scores"), 's').dispatchKeyTo(keys);
                 createActionButton(del, root, researchGroup, tx("Battle Simulator"), 'b').dispatchKeyTo(keys);
-                createActionButton(del, root, researchGroup, tx("Starship Cost Calculator"), 'd').dispatchKeyTo(keys);
+                // createActionButton(del, root, researchGroup, tx("Starship Cost Calculator"), 'd').dispatchKeyTo(keys);
                 createActionButton(del, root, researchGroup, tx("Almanac"), 'A').dispatchKeyTo(keys);
 
                 ui::LayoutableGroup& messagesGroup = createGroup(del, tx("Messages"), menuGroup, root, colorScheme);
@@ -148,8 +148,8 @@ namespace {
                 ui::LayoutableGroup& extraGroup = createGroup(del, tx("Extra"), menuGroup, root, colorScheme);
                 createActionButton(del, root, extraGroup, tx("Options"), util::KeyMod_Ctrl + 'o').dispatchKeyTo(keys);
                 createActionButton(del, root, extraGroup, tx("Console"), util::KeyMod_Alt + 'c').dispatchKeyTo(keys);
-                createActionButton(del, root, extraGroup, tx("Process Manager"), util::KeyMod_Alt + 'p').dispatchKeyTo(keys);
-                createActionButton(del, root, extraGroup, tx("Tip of the Day"), 't').dispatchKeyTo(keys);
+                createActionButton(del, root, extraGroup, tx("Process Manager"), util::KeyMod_Alt + 'q').dispatchKeyTo(keys);
+                // createActionButton(del, root, extraGroup, tx("Tip of the Day"), 't').dispatchKeyTo(keys);
 
                 ui::LayoutableGroup& fleetGroup = createGroup(del, tx("Fleet"), menuGroup, root, colorScheme);
                 createActionButton(del, root, fleetGroup, tx("Global Actions"), 'g').dispatchKeyTo(keys);
