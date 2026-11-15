@@ -43,4 +43,9 @@ AFL_TEST("util.doc.LoggingVerifier", a)
 
     // Message is now present
     a.checkEqual("11. output", afl::string::fromMemory(out.getContent()), "(root): Warning: node content cannot be resolved (blob does not exist): xyzzy\n");
+
+    // Coverage
+    InternalTextWriter out2;
+    testee.printSummary(idx, true, tx, out2);
+    a.checkEqual("21. output", out2.getContent().size(), 0U);
 }

@@ -30,38 +30,38 @@ AFL_TEST("util.doc.SummarizingVerifier", a)
 
     // Write a message
     Index idx;
-    testee.reportMessage(Verifier::Warn_UnresolvableContent, idx, idx.root(), "xyzzy");
+    testee.reportMessage(Verifier::Info_UsedTags, idx, idx.root(), "xyzzy");
 
     // Print message
     {
         NullTranslator tx;
         InternalTextWriter out;
-        testee.printMessage(Verifier::Warn_UnresolvableContent, idx, true, tx, out);
+        testee.printSummary(idx, false, tx, out);
         a.checkEqual("11. content", afl::string::fromMemory(out.getContent()),
-                     "Warning: node content cannot be resolved (blob does not exist)\n"
+                     "Info: used tags\n"
                      "  xyzzy\n");
     }
 
-    // Same thing, non-brief
+    // Same thing, verbose
     {
         NullTranslator tx;
         InternalTextWriter out;
-        testee.printMessage(Verifier::Warn_UnresolvableContent, idx, false, tx, out);
+        testee.printSummary(idx, true, tx, out);
         a.checkEqual("21. content", afl::string::fromMemory(out.getContent()),
-                     "Warning: node content cannot be resolved (blob does not exist)\n"
+                     "Info: used tags\n"
                      "  (root): xyzzy\n");
     }
 
     // Write many more messages; output size does not increase
     for (int i = 0; i < 1000; ++i) {
-        testee.reportMessage(Verifier::Warn_UnresolvableContent, idx, idx.root(), "narf");
+        testee.reportMessage(Verifier::Info_UsedTags, idx, idx.root(), "narf");
     }
     {
         NullTranslator tx;
         InternalTextWriter out;
-        testee.printMessage(Verifier::Warn_UnresolvableContent, idx, false, tx, out);
+        testee.printSummary(idx, true, tx, out);
         a.checkEqual("31. content", afl::string::fromMemory(out.getContent()),
-                     "Warning: node content cannot be resolved (blob does not exist)\n"
+                     "Info: used tags\n"
                      "  (root) (+999): narf\n"
                      "  (root): xyzzy\n");
     }

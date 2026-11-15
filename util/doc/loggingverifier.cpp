@@ -15,6 +15,10 @@ util::doc::LoggingVerifier::~LoggingVerifier()
 { }
 
 void
+util::doc::LoggingVerifier::printSummary(const Index& /*idx*/, bool /*verbose*/, afl::string::Translator& /*tx*/, afl::io::TextWriter& /*out*/) const
+{ }
+
+void
 util::doc::LoggingVerifier::reportMessage(Message msg, const Index& idx, Index::Handle_t refNode, String_t info)
 {
     String_t s = getNodeName(idx, refNode);

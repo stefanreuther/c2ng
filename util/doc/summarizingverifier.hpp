@@ -31,6 +31,9 @@ namespace util { namespace doc {
             @return true if at least one message of the given type was produced. */
         bool hasMessage(Message msg) const;
 
+        void printSummary(const Index& idx, bool verbose, afl::string::Translator& tx, afl::io::TextWriter& out) const;
+
+     protected:
         /** Print message to standard output in human-readable form.
             @param msg Message
             @param idx Index
@@ -39,7 +42,6 @@ namespace util { namespace doc {
             @param out Output */
         void printMessage(Message msg, const Index& idx, bool brief, afl::string::Translator& tx, afl::io::TextWriter& out) const;
 
-     protected:
         void reportMessage(Message msg, const Index& idx, Index::Handle_t refNode, String_t info);
 
      private:

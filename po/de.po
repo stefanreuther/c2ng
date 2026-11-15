@@ -1,7 +1,7 @@
 # Language file created by ../scripts/extract_text.pl
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-11-07 22:12+0100\n"
+"PO-Revision-Date: 2026-11-15 18:46+0100\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
 #: util/plugin/consoleapplication.cpp:513
@@ -2478,7 +2478,7 @@ msgstr "Können getarnte Schiffe erkennen"
 #: client/dialogs/messageeditor.cpp:198 client/dialogs/newdrawing.cpp:83
 #: client/dialogs/newdrawingtag.cpp:112
 #: client/dialogs/objectselectiondialog.cpp:372
-#: client/dialogs/pluginmanager.cpp:317 client/dialogs/pluginmanager.cpp:358
+#: client/dialogs/pluginmanager.cpp:322 client/dialogs/pluginmanager.cpp:363
 #: client/dialogs/revertdialog.cpp:85 client/dialogs/sellsuppliesdialog.cpp:61
 #: client/dialogs/shipspeeddialog.cpp:68 client/dialogs/taxationdialog.cpp:608
 #: client/dialogs/turnlistdialog.cpp:114
@@ -3334,10 +3334,6 @@ msgstr "Dark-Sense-Mission"
 msgid "Dark sense"
 msgstr "Dark Sense"
 
-#: client/screens/playerscreen.cpp:131
-msgid "Data Transfer"
-msgstr "Datenübertragung"
-
 #: game/msg/mailbox.cpp:99
 msgid "Data can be received"
 msgstr "Daten können empfangen werden"
@@ -3473,7 +3469,7 @@ msgstr "Diplomatie"
 msgid "Directory name"
 msgstr "Verzeichnisname"
 
-#: client/dialogs/pluginmanager.cpp:480
+#: client/dialogs/pluginmanager.cpp:485
 msgid "Disable Plugin"
 msgstr "Plugin deaktivieren"
 
@@ -3578,11 +3574,11 @@ msgstr "Möchtest du wirklich alle Ebenen löschen?"
 msgid "Do you want to clear this selection layer?"
 msgstr "Soll diese Ebene gelöscht werden?"
 
-#: client/dialogs/pluginmanager.cpp:480
+#: client/dialogs/pluginmanager.cpp:485
 msgid "Do you want to disable plugin '%s'?"
 msgstr "Möchtest du das Plugin '%s' deaktivieren?"
 
-#: client/dialogs/pluginmanager.cpp:450
+#: client/dialogs/pluginmanager.cpp:455
 msgid "Do you want to enable plugin '%s'?"
 msgstr "Möchtest du das Plugin '%s' aktivieren?"
 
@@ -3594,7 +3590,7 @@ msgstr "Möchtest du PCC2 verlassen?"
 msgid "Do you want to exit? There are unsaved changes."
 msgstr "Möchtest du beenden? Es gibt ungespeicherte Änderungen."
 
-#: client/dialogs/pluginmanager.cpp:377 util/plugin/dialogapplication.cpp:95
+#: client/dialogs/pluginmanager.cpp:382 util/plugin/dialogapplication.cpp:95
 msgid "Do you want to install plugin \"%s\" (%s)?)"
 msgstr "Möchtest du das Plugin \"%s\" (%s) installieren?"
 
@@ -3610,16 +3606,16 @@ msgstr "Möchtest du alle Eingeborenen-Steuersätze optimieren?"
 msgid "Do you want to optimize all tax rates?"
 msgstr "Möchtest du alle Steuersätze optimieren?"
 
-#: client/dialogs/pluginmanager.cpp:352
+#: client/dialogs/pluginmanager.cpp:357
 msgid "Do you want to proceed anyway?"
 msgstr "Möchtest du dennoch fortsetzen?"
 
-#: client/dialogs/pluginmanager.cpp:309
+#: client/dialogs/pluginmanager.cpp:314
 msgid "Do you want to proceed with the original file, or use the *.c2p file?"
 msgstr ""
 "Möchtest du mit der Originaldatei fortsetzen, oder die *.c2p-Datei benutzen?"
 
-#: client/dialogs/pluginmanager.cpp:421
+#: client/dialogs/pluginmanager.cpp:426
 msgid "Do you want to remove plugin '%s'?"
 msgstr "Möchtest du das Plugin '%s' entfernen?"
 
@@ -3635,7 +3631,7 @@ msgstr ""
 msgid "Do you want to stop (terminate) that script?"
 msgstr "Soll dieses Script abgebrochen werden?"
 
-#: client/dialogs/pluginmanager.cpp:376 util/plugin/dialogapplication.cpp:94
+#: client/dialogs/pluginmanager.cpp:381 util/plugin/dialogapplication.cpp:94
 msgid "Do you want to update plugin \"%s\" (%s)?)"
 msgstr "Möchtest du das Plugin \"%s\" (%s) aktualisieren?"
 
@@ -3836,7 +3832,7 @@ msgstr "Ausweichend"
 msgid "Email address"
 msgstr "Email-Adresse"
 
-#: client/dialogs/pluginmanager.cpp:450
+#: client/dialogs/pluginmanager.cpp:455
 msgid "Enable Plugin"
 msgstr "Plugin aktivieren"
 
@@ -4458,7 +4454,7 @@ msgstr "Dateiformat"
 msgid "File Name"
 msgstr "Dateiname"
 
-#: client/dialogs/pluginmanager.cpp:288
+#: client/dialogs/pluginmanager.cpp:293
 msgid ""
 "File cannot be installed.\n"
 "<small>The file you have chosen cannot be installed as a plugin. A plugin "
@@ -4469,7 +4465,7 @@ msgstr ""
 "Plugin wird typischerweise mit einer <tt>*.c2p</tt> oder <tt>*.c2z</tt>-"
 "Datei definiert."
 
-#: client/dialogs/pluginmanager.cpp:330
+#: client/dialogs/pluginmanager.cpp:335
 msgid ""
 "File cannot be installed.\n"
 "<small>There was trouble processing the alternative file.</small>"
@@ -4962,7 +4958,7 @@ msgstr "Raumschiff an anderes Volk übergeben"
 msgid "Global Actions"
 msgstr "Global-Aktionen"
 
-#: util/doc/application.cpp:673
+#: util/doc/application.cpp:672
 msgid ""
 "Global Options:\n"
 "--dir=DIR\tSet repository, directory mode\n"
@@ -5001,6 +4997,7 @@ msgid ""
 "-v\t(verify) Do not abbreviate messages\n"
 "--warn-only\t(verify) Show only warnings\n"
 "--info-only\t(verify) Show only information messages\n"
+"--error\t(verify) Report error status when any messages are created\n"
 "-l, --long\t(ls) Long format\n"
 "-t, --title\t(ls) Show titles\n"
 "-f, --forest, --tree\t(ls) Indent to show tree structure\n"
@@ -5047,6 +5044,7 @@ msgstr ""
 "-v\t(verify) Meldungen nicht abkürzen\n"
 "--warn-only\t(verify) Nur Warnungen anzeigen\n"
 "--info-only\t(verify) Nur Informationen anzeigen\n"
+"--error\t(verify) Fehlerstatus melden, wenn Meldungen erzeugt wurden\n"
 "-l, --long\t(ls) Langes Format\n"
 "-t, --title\t(ls) Seitentitel anzeigen\n"
 "-f, --forest, --tree\t(ls) Baumstruktur mittels Einrückung darstellen\n"
@@ -5471,19 +5469,19 @@ msgstr "Info 1"
 msgid "Info 2"
 msgstr "Info 2"
 
-#: util/doc/verifier.cpp:269
+#: util/doc/verifier.cpp:276
 msgid "Info: external links"
 msgstr "Info: externe Links"
 
-#: util/doc/verifier.cpp:270
+#: util/doc/verifier.cpp:277
 msgid "Info: site links"
 msgstr "Info: site-Links"
 
-#: util/doc/verifier.cpp:268
+#: util/doc/verifier.cpp:275
 msgid "Info: used CSS classes"
 msgstr "Info: verwendete CSS-Klassen"
 
-#: util/doc/verifier.cpp:267
+#: util/doc/verifier.cpp:274
 msgid "Info: used tags"
 msgstr "Info: verwendete Tags"
 
@@ -5511,6 +5509,10 @@ msgstr "Initiator benötigt Treibstoff"
 msgid "Initiator under tow"
 msgstr "Initiator wird abgeschleppt"
 
+#: util/doc/application.cpp:655
+msgid "Input data had warnings"
+msgstr "Eingabedateien enthielten Warnungen"
+
 #: client/dialogs/commandlistdialog.cpp:163 client/dialogs/export.cpp:151
 msgid "Ins"
 msgstr "Einfg"
@@ -5535,8 +5537,8 @@ msgstr "Insektoide"
 msgid "Insert Command"
 msgstr "Befehl einfügen"
 
-#: client/dialogs/pluginmanager.cpp:233 client/dialogs/pluginmanager.cpp:314
-#: client/dialogs/pluginmanager.cpp:356 client/dialogs/pluginmanager.cpp:383
+#: client/dialogs/pluginmanager.cpp:238 client/dialogs/pluginmanager.cpp:319
+#: client/dialogs/pluginmanager.cpp:361 client/dialogs/pluginmanager.cpp:388
 msgid "Install Plugin"
 msgstr "Plugin installieren"
 
@@ -5850,7 +5852,7 @@ msgstr "Ionensturm #%d"
 msgid "Ion storms"
 msgstr "Ionenstürme"
 
-#: client/dialogs/pluginmanager.cpp:346
+#: client/dialogs/pluginmanager.cpp:351
 msgid ""
 "It can be converted into a plugin. However, there are multiple plugin "
 "definition files (*.c2p) next to it. If %s is part of one of these, it is "
@@ -5861,7 +5863,7 @@ msgstr ""
 "dieser Plugins ist, solltest du die entsprechende *.c2p-Datei stattdessen "
 "installieren."
 
-#: client/dialogs/pluginmanager.cpp:302
+#: client/dialogs/pluginmanager.cpp:307
 msgid ""
 "It can be converted into a plugin. However, there is a plugin definition "
 "file (%s) next to it. If %s is part of that, it is strongly recommended to "
@@ -7588,7 +7590,7 @@ msgstr "PCC2 Schlachtsimulator v%s - (c) 2020-2026 Stefan Reuther"
 msgid "PCC2 Console v%s - (c) 2017-2026 Stefan Reuther"
 msgstr "PCC2 Konsole v%s - (c) 2017-2026 Stefan Reuther"
 
-#: util/doc/application.cpp:665
+#: util/doc/application.cpp:664
 msgid "PCC2 Documentation Manager v%s - (c) 2021-2026 Stefan Reuther"
 msgstr "PCC2 Dokumentations-Manager v%s - (c) 2021-2026 Stefan Reuther"
 
@@ -7949,25 +7951,25 @@ msgstr "Plugin '%s' ist nicht bekannt."
 msgid "Plugin '%s': %s"
 msgstr "Plugin '%s': %s"
 
-#: client/dialogs/pluginmanager.cpp:430
+#: client/dialogs/pluginmanager.cpp:435
 msgid "Plugin could not be completely uninstalled."
 msgstr "Plugin konnte nicht vollständig entfernt werden."
 
-#: client/dialogs/pluginmanager.cpp:457
+#: client/dialogs/pluginmanager.cpp:462
 msgid "Plugin could not be enabled."
 msgstr "Plugin konnte nicht aktiviert werden."
 
-#: client/dialogs/pluginmanager.cpp:489
+#: client/dialogs/pluginmanager.cpp:494
 msgid "Plugin could not be sucessfully disabled."
 msgstr "Plugin konnte nicht erfolgreich deaktiviert werden."
 
-#: client/dialogs/pluginmanager.cpp:287 client/dialogs/pluginmanager.cpp:329
-#: client/dialogs/pluginmanager.cpp:397
+#: client/dialogs/pluginmanager.cpp:292 client/dialogs/pluginmanager.cpp:334
+#: client/dialogs/pluginmanager.cpp:402
 msgid "Plugin not installed."
 msgstr "Das Plugin wurde nicht installiert."
 
 #: client/dialogs/pluginmanager.cpp:122 client/dialogs/pluginmanager.cpp:129
-#: client/dialogs/pluginmanager.cpp:512 client/dialogs/pluginmanager.cpp:534
+#: client/dialogs/pluginmanager.cpp:517 client/dialogs/pluginmanager.cpp:539
 #: client/screens/browserscreen.cpp:218
 msgid "Plugins"
 msgstr "Plugins"
@@ -8126,7 +8128,7 @@ msgstr "Primärziel: %s"
 msgid "Priority"
 msgstr "Priorität"
 
-#: client/dialogs/pluginmanager.cpp:312 client/dialogs/pluginmanager.cpp:355
+#: client/dialogs/pluginmanager.cpp:317 client/dialogs/pluginmanager.cpp:360
 msgid "Proceed"
 msgstr "Fortsetzen"
 
@@ -9744,7 +9746,7 @@ msgstr "Sternkarten-Zeichnungen"
 msgid "Starchart borders"
 msgstr "Sternkarten-Grenzen"
 
-#: client/dialogs/shipcostcalculator.cpp:56 client/screens/playerscreen.cpp:139
+#: client/dialogs/shipcostcalculator.cpp:56
 msgid "Starship Cost Calculator"
 msgstr "Schiffskostenrechner"
 
@@ -10165,7 +10167,7 @@ msgstr ""
 "Das Verzeichnis \"%s\" ist nicht beschreibbar und kann nicht verwendet "
 "werden."
 
-#: client/dialogs/pluginmanager.cpp:300 client/dialogs/pluginmanager.cpp:344
+#: client/dialogs/pluginmanager.cpp:305 client/dialogs/pluginmanager.cpp:349
 msgid "The file you have selected is not a plugin file."
 msgstr "Die gewählte Datei ist keine Plugin-Datei."
 
@@ -10735,10 +10737,6 @@ msgstr ""
 msgid "Time: %3d:%02d"
 msgstr "Zeit: %3d:%02d"
 
-#: client/screens/playerscreen.cpp:152
-msgid "Tip of the Day"
-msgstr "Tip des Tages"
-
 #: client/dialogs/specbrowserdialog.cpp:83
 msgid "To"
 msgstr "Bis"
@@ -11173,7 +11171,7 @@ msgstr "Systemobjekte können nicht angelegt werden."
 msgid "Unable to determine derived information."
 msgstr "Abgeleitete Informationen nicht ermittelbar."
 
-#: client/dialogs/pluginmanager.cpp:475
+#: client/dialogs/pluginmanager.cpp:480
 msgid "Unable to disable plugin."
 msgstr "Plugin kann nicht deaktiviert werden."
 
@@ -11181,7 +11179,7 @@ msgstr "Plugin kann nicht deaktiviert werden."
 msgid "Unable to download result file"
 msgstr "Result kann nicht heruntergeladen werden"
 
-#: client/dialogs/pluginmanager.cpp:445
+#: client/dialogs/pluginmanager.cpp:450
 msgid "Unable to enable plugin."
 msgstr "Plugin kann nicht aktiviert werden."
 
@@ -11189,7 +11187,7 @@ msgstr "Plugin kann nicht aktiviert werden."
 msgid "Unable to find a free file name for screenshot"
 msgstr "Kann keinen Namen für Bildschirmfoto generieren"
 
-#: client/dialogs/pluginmanager.cpp:369 client/dialogs/pluginmanager.cpp:397
+#: client/dialogs/pluginmanager.cpp:374 client/dialogs/pluginmanager.cpp:402
 msgid "Unable to install plugin."
 msgstr "Plugin kann nicht installiert werden."
 
@@ -11267,7 +11265,7 @@ msgstr ""
 msgid "Unable to save: %s"
 msgstr "Kann nicht gespeichert werden: %s"
 
-#: client/dialogs/pluginmanager.cpp:416
+#: client/dialogs/pluginmanager.cpp:421
 msgid "Unable to uninstall plugin."
 msgstr "Plugin kann nicht entfernt werden."
 
@@ -11339,7 +11337,7 @@ msgstr "Unicode (UTF-8)"
 msgid "Unicode: U+%04X (%0$0d)"
 msgstr "Unicode: U+%04X (%0$0d)"
 
-#: client/dialogs/pluginmanager.cpp:421
+#: client/dialogs/pluginmanager.cpp:426
 msgid "Uninstall Plugin"
 msgstr "Plugin entfernen"
 
@@ -11840,7 +11838,7 @@ msgstr ""
 "%s\n"
 "Fehler bitte melden an <Streu@gmx.de>"
 
-#: util/doc/application.cpp:667
+#: util/doc/application.cpp:666
 msgid ""
 "Usage:\n"
 "  %s [-h]\n"
@@ -12069,7 +12067,7 @@ msgstr "Aufruf: c2ng [-optionen] spielverz [spieler]"
 msgid "Use \"OK\" to review and correct the expression."
 msgstr "Nutze \"OK\", um den Ausdruck zu überprüfen und korrigieren."
 
-#: client/dialogs/pluginmanager.cpp:313
+#: client/dialogs/pluginmanager.cpp:318
 msgid "Use *.c2p"
 msgstr "Nutze *.c2p"
 
@@ -12264,36 +12262,36 @@ msgstr "Warte einen Zug"
 msgid "Waiting"
 msgstr "Wartet"
 
-#: util/doc/verifier.cpp:264
+#: util/doc/verifier.cpp:271
 msgid "Warning: 'asset:' content cannot be resolved (blob does not exist)"
 msgstr "Warnung: 'asset:' kann nicht aufgelöst werden (Blob existiert nicht)"
 
-#: util/doc/verifier.cpp:262
+#: util/doc/verifier.cpp:269
 msgid "Warning: 'asset:' used in <a href> link"
 msgstr "Warnung: 'asset:' in <a href> verwendet"
 
-#: util/doc/verifier.cpp:266
+#: util/doc/verifier.cpp:273
 msgid "Warning: bad anchor ('#link')"
 msgstr "Warnung: ungültiger Anker ('#link')"
 
-#: util/doc/verifier.cpp:261
+#: util/doc/verifier.cpp:268
 msgid "Warning: comment in renderer output (invalid tag in input)"
 msgstr ""
 "Warnung: Renderer-Ausgabe enthält Kommentare (ungültiges Tag in Eingabe)"
 
-#: util/doc/verifier.cpp:260
+#: util/doc/verifier.cpp:267
 msgid "Warning: content error (cannot be parsed)"
 msgstr "Warnung: Fehler in Inhalt (kann nicht geparsed werden)"
 
-#: util/doc/verifier.cpp:265
+#: util/doc/verifier.cpp:272
 msgid "Warning: dead link"
 msgstr "Warnung: toter Link"
 
-#: util/doc/verifier.cpp:263
+#: util/doc/verifier.cpp:270
 msgid "Warning: document name used in <img src> link"
 msgstr "Warnung: Dokument-Name in <img src> verwendet"
 
-#: util/doc/verifier.cpp:259
+#: util/doc/verifier.cpp:266
 msgid "Warning: duplicate address"
 msgstr "Warnung: doppelte Adresse"
 
@@ -12305,29 +12303,29 @@ msgstr ""
 "Warnung: Ausführen dieser Aktion erzeugte %d Fehler, der letzte war \"%s\". "
 "Das sollte nicht passieren und deutet auf einen Fehler in PCC2 hin."
 
-#: util/doc/verifier.cpp:258
+#: util/doc/verifier.cpp:265
 msgid "Warning: nesting error (child node of page is not a page)"
 msgstr ""
 "Warnung: Verschachtelungsfehler (Unterknoten einer Seite ist keine Seite)"
 
-#: util/doc/verifier.cpp:256
+#: util/doc/verifier.cpp:263
 msgid "Warning: node content cannot be resolved (blob does not exist)"
 msgstr ""
 "Warnung: Knoten-Inhalt kann nicht aufgelöst werden (Blob existiert nicht)"
 
-#: util/doc/verifier.cpp:253
+#: util/doc/verifier.cpp:260
 msgid "Warning: node has no Id"
 msgstr "Warnung: Knoten hat keine Id"
 
-#: util/doc/verifier.cpp:254
+#: util/doc/verifier.cpp:261
 msgid "Warning: node has no title"
 msgstr "Warnung: Knoten hat keinen Titel"
 
-#: util/doc/verifier.cpp:257
+#: util/doc/verifier.cpp:264
 msgid "Warning: node has unique secondary Id"
 msgstr "Warnung: Knoten hat einmalige Sekundär-Id"
 
-#: util/doc/verifier.cpp:255
+#: util/doc/verifier.cpp:262
 msgid "Warning: node is empty (no children and no content)"
 msgstr "Warnung: Knoten ist leer (keine Unterknoten und kein Inhalt)"
 
@@ -12806,7 +12804,7 @@ msgstr "Benötigt"
 msgid "You need %d mc"
 msgstr "Es werden %d weitere mc"
 
-#: client/dialogs/pluginmanager.cpp:534
+#: client/dialogs/pluginmanager.cpp:539
 msgid "You should restart PCC2 for the changes to take effect."
 msgstr "Du solltest PCC2 neu starten, damit die Änderungen wirksam werden."
 
@@ -14033,7 +14031,7 @@ msgstr "zu lange"
 #: game/v3/check/application.cpp:69 game/v3/maketurnapplication.cpp:79
 #: game/v3/trn/dumperapplication.cpp:104 game/v3/unpackapplication.cpp:111
 #: gfx/codec/application.cpp:162 server/play/consoleapplication.cpp:134
-#: util/doc/application.cpp:441 util/doc/application.cpp:635
+#: util/doc/application.cpp:441 util/doc/application.cpp:638
 msgid "too many arguments"
 msgstr "zu viele Parameter"
 
@@ -14316,6 +14314,12 @@ msgstr "▶ Gesamt"
 #: client/dialogs/scores.cpp:1386
 msgid "▶▶ Totals"
 msgstr "▶▶ Gesamt"
+
+#~ msgid "Data Transfer"
+#~ msgstr "Datenübertragung"
+
+#~ msgid "Tip of the Day"
+#~ msgstr "Tip des Tages"
 
 #~ msgid "PCC2 Database Export v%s - (c) 2017-2026 Stefan Reuther"
 #~ msgstr "PCC2 Datenbank-Export v%s - (c) 2017-2026 Stefan Reuther"

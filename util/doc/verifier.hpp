@@ -65,6 +65,10 @@ namespace util { namespace doc {
             @param blobStore Blob store */
         void verify(const Index& idx, const BlobStore& blobStore);
 
+        /** Get reported messages.
+            @return set of all reported message types */
+        Messages_t getReportedMessages() const;
+
         /** Get node name.
             Like Index::getNodeName(), but tries to deal with erroneous nodes in a sensible way:
             tries to uniquely name nameless or ambiguous nodes.
@@ -73,6 +77,14 @@ namespace util { namespace doc {
             @param node Node
             @return node name */
         String_t getNodeName(const Index& idx, Index::Handle_t node) const;
+
+        /** Print summary. Called after verify().
+            Derived classes must override this.
+            @param idx Index
+            @param verbose true for verbose logging
+            @param tx Translator
+            @param out Output target */
+        virtual void printSummary(const Index& idx, bool verbose, afl::string::Translator& tx, afl::io::TextWriter& out) const = 0;
 
         /** Get message type as string.
             @param msg Message type
@@ -176,6 +188,9 @@ namespace util { namespace doc {
 
         /** Enabled messages. */
         Messages_t m_enabledMessages;
+
+        /** Reported messages. */
+        Messages_t m_reportedMessages;
 
         /*
          *  Link tracking

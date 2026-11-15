@@ -188,6 +188,7 @@ util::doc::Verifier::Visitor::verifyLink(String_t s, bool isLink)
 
 util::doc::Verifier::Verifier()
     : m_enabledMessages(allMessages()),
+      m_reportedMessages(),
       m_usedAddresses(),
       m_secondaryIds(),
       m_usedAnchors()
@@ -216,6 +217,12 @@ util::doc::Verifier::verify(const Index& idx, const BlobStore& blobStore)
     // Report messages that need whole-world knowledge
     reportSecondaryIds(idx);
     reportBadAnchors(idx);
+}
+
+util::doc::Verifier::Messages_t
+util::doc::Verifier::getReportedMessages() const
+{
+    return m_reportedMessages;
 }
 
 String_t
@@ -323,6 +330,7 @@ void
 util::doc::Verifier::addMessage(Message msg, const Index& idx, Index::Handle_t refNode, String_t info)
 {
     if (m_enabledMessages.contains(msg)) {
+        m_reportedMessages += msg;
         reportMessage(msg, idx, refNode, info);
     }
 }

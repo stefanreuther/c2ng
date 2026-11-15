@@ -21,6 +21,8 @@ namespace util { namespace doc {
         /** Destructor. */
         ~LoggingVerifier();
 
+        void printSummary(const Index& idx, bool verbose, afl::string::Translator& tx, afl::io::TextWriter& out) const;
+
      protected:
         void reportMessage(Message msg, const Index& idx, Index::Handle_t refNode, String_t info);
 

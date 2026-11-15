@@ -31,6 +31,8 @@ namespace {
 
         virtual void reportMessage(Message msg, const Index& /*idx*/, Index::Handle_t refNode, String_t info)
             { msgs.push_back(Msg(msg, refNode, info)); }
+        virtual void printSummary(const Index& /*idx*/, bool /*verbose*/, afl::string::Translator& /*tx*/, afl::io::TextWriter& /*out*/) const
+            { }
 
         std::vector<Msg> msgs;
     };
@@ -101,6 +103,7 @@ AFL_TEST("util.doc.Verifier:Warn_NodeHasNoId:normal", a)
     /*Index::Handle_t doc =*/ h.idx.addDocument(h.idx.root(), "a,b,c", "Title", h.addBlob("x"));
     h.verify();
     a.checkEqual("01. num msgs", h.tester.msgs.size(), 0U);
+    a.check("02. reported", h.tester.getReportedMessages().empty());
 }
 
 // Error case
@@ -112,6 +115,7 @@ AFL_TEST("util.doc.Verifier:Warn_NodeHasNoId:error", a)
     a.checkEqual("01. num msgs", h.tester.msgs.size(), 1U);
     a.checkEqual("02. msg", h.tester.msgs[0].msg, Verifier::Warn_NodeHasNoId);
     a.checkEqual("03. doc", h.tester.msgs[0].handle, doc);
+    a.checkEqual("04. reported", h.tester.getReportedMessages(), Verifier::Messages_t() + Verifier::Warn_NodeHasNoId);
 }
 
 /*
@@ -136,6 +140,7 @@ AFL_TEST("util.doc.Verifier:Warn_NodeHasNoTitle:error", a)
     a.checkEqual("01. num msgs", h.tester.msgs.size(), 1U);
     a.checkEqual("02. msg", h.tester.msgs[0].msg, Verifier::Warn_NodeHasNoTitle);
     a.checkEqual("03. doc", h.tester.msgs[0].handle, doc);
+    a.checkEqual("04. reported", h.tester.getReportedMessages(), Verifier::Messages_t() + Verifier::Warn_NodeHasNoTitle);
 }
 
 /*
@@ -164,6 +169,7 @@ AFL_TEST("util.doc.Verifier:Warn_NodeIsEmpty:error", a)
     a.checkEqual("01. num msgs", h.tester.msgs.size(), 1U);
     a.checkEqual("02. msg", h.tester.msgs[0].msg, Verifier::Warn_NodeIsEmpty);
     a.checkEqual("03. doc", h.tester.msgs[0].handle, p2);
+    a.checkEqual("04. reported", h.tester.getReportedMessages(), Verifier::Messages_t() + Verifier::Warn_NodeIsEmpty);
 }
 
 /*

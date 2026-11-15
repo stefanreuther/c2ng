@@ -615,6 +615,7 @@ util::doc::Application::verifyContent(DataParameters& data, afl::sys::CommandLin
     bool option;
     bool all = false;
     bool verbose = false;
+    bool error = false;
     Verifier::Messages_t msg = Verifier::allMessages();
     while (parser.getNext(option, text)) {
         if (option) {
@@ -628,6 +629,8 @@ util::doc::Application::verifyContent(DataParameters& data, afl::sys::CommandLin
                 msg = Verifier::warningMessages();
             } else if (text == "info-only") {
                 msg = Verifier::infoMessages();
+            } else if (text == "error") {
+                error = true;
             } else {
                 errorExitBadOption();
             }
@@ -639,21 +642,17 @@ util::doc::Application::verifyContent(DataParameters& data, afl::sys::CommandLin
     // Operate
     DataReference ref;
     loadData(ref, data);
+    std::auto_ptr<Verifier> verif;
     if (all) {
-        LoggingVerifier log(translator(), standardOutput());
-        log.setEnabledMessages(msg);
-        log.verify(ref.index, *ref.blobStore);
+        verif.reset(new LoggingVerifier(translator(), standardOutput()));
     } else {
-        SummarizingVerifier sum;
-        sum.setEnabledMessages(msg);
-        sum.verify(ref.index, *ref.blobStore);
-        for (size_t i = 0; i < Verifier::MAX_MESSAGE; ++i) {
-            const Verifier::Message msg = static_cast<Verifier::Message>(i);
-            if (sum.hasMessage(msg)) {
-                bool brief = Verifier::summaryMessages().contains(msg) && !verbose;
-                sum.printMessage(msg, ref.index, brief, translator(), standardOutput());
-            }
-        }
+        verif.reset(new SummarizingVerifier());
+    }
+    verif->setEnabledMessages(msg);
+    verif->verify(ref.index, *ref.blobStore);
+    verif->printSummary(ref.index, verbose, translator(), standardOutput());
+    if (!verif->getReportedMessages().empty() && error) {
+        errorExit(translator()("Input data had warnings"));
     }
 }
 
@@ -699,6 +698,7 @@ util::doc::Application::help()
                                                 "-v\t(verify) Do not abbreviate messages\n"
                                                 "--warn-only\t(verify) Show only warnings\n"
                                                 "--info-only\t(verify) Show only information messages\n"
+                                                "--error\t(verify) Report error status when any messages are created\n"
                                                 "-l, --long\t(ls) Long format\n"
                                                 "-t, --title\t(ls) Show titles\n"
                                                 "-f, --forest, --tree\t(ls) Indent to show tree structure\n"

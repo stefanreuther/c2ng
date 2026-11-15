@@ -24,6 +24,18 @@ util::doc::SummarizingVerifier::hasMessage(Message msg) const
 }
 
 void
+util::doc::SummarizingVerifier::printSummary(const Index& idx, bool verbose, afl::string::Translator& tx, afl::io::TextWriter& out) const
+{
+    for (size_t i = 0; i < MAX_MESSAGE; ++i) {
+        const Message msg = static_cast<Message>(i);
+        if (hasMessage(msg)) {
+            bool brief = summaryMessages().contains(msg) && !verbose;
+            printMessage(msg, idx, brief, tx, out);
+        }
+    }
+}
+
+void
 util::doc::SummarizingVerifier::printMessage(Message msg,
                                              const Index& idx,
                                              bool brief,
