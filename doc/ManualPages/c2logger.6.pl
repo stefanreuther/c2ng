@@ -60,4 +60,4 @@ section('Author',
         paragraph_default_author());
 
 section('See Also',
-        paragraph_link_list('pcc2 (6)'));
+        paragraph_link_list('pcc2(6)'));

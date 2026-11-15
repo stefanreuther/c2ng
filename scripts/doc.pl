@@ -267,7 +267,7 @@ foreach (@ARGV) {
 # Assign links
 print STDERR "Assigning links...\n";
 foreach my $b (sort keys %byBasename) {
-    push @{$byLowercaseBasename{$b}}, @{$byBasename{$b}};
+    push @{$byLowercaseBasename{lc $b}}, @{$byBasename{$b}};
 }
 foreach my $bb (sort keys %byLowercaseBasename) {
     my @items = @{$byLowercaseBasename{$bb}};
@@ -731,13 +731,19 @@ sub generateDisambiguation {
     print "   <h1>".escape(properName($_[0], $n))." - Disambiguation</h1>\n";
     print "   <p>There are multiple items with this name:</p>\n";
     print "   <ul class=\"compact\">\n";
+    my %lines;
     foreach (@_) {
         my $kind = join (', ', sort {length($a)<=>length($b) || $a cmp $b} keys %{$_->{kinds}});
+        my $line;
         if ($kind ne '') {
-            print "    <li><a href=\"".escape($_->{link})."\">".escape(properName($_, $n))."</a> (".escape($kind).")</li>\n";
+            $line = "    <li><a href=\"".escape($_->{link})."\">".escape(properName($_, $n))."</a> (".escape($kind).")</li>\n";
         } else {
-            print "    <li><a href=\"".escape($_->{link})."\">".escape(properName($_, $n))."</a></li>\n";
+            $line = "    <li><a href=\"".escape($_->{link})."\">".escape(properName($_, $n))."</a></li>\n";
         }
+        $lines{$kind} = $line;
+    }
+    foreach (sort {lc($a) cmp lc($b)} keys %lines) {
+        print $lines{$_};
     }
     print "   </ul>\n";
     print "  </page>\n";

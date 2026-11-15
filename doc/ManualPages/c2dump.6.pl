@@ -79,8 +79,8 @@ section('Output Format',
                            '  Unparsed = 2D 46 48 26 2C 2E 37 37 2A 34'));
 
 section('Notes',
-        paragraph_text("The <link>un-trn(6)</link> utility performs a similar operation to this one for turn files.",
-                       "However, <i>un-trn</i> has additional functions to manipulate and verify turn files which this one lacks.",
+        paragraph_text("The <link>c2untrn(6)</link> utility performs a similar operation to this one for turn files.",
+                       "However, <i>c2untrn</i> has additional functions to manipulate and verify turn files which this one lacks.",
                        "<i>c2dump</i> can only read files."));
 
 section('Environment', paragraph_default_environment());
