@@ -24,6 +24,10 @@ using game::config::HostConfiguration;
 using game::HostVersion;
 
 namespace {
+    // Dummy FCode used when resetting.
+    // The fancy spelling avoids accidentally hitting trigraph territory.
+    const char*const DUMMY_FCODE = "?""?""?";
+
     int sgn(double d)
     {
         return d < 0 ? -1 : d > 0 ? +1 : 0;
@@ -647,7 +651,7 @@ namespace {
         pred.setPosition(moveFrom);
         pred.setWaypoint(moveTo);
         pred.setWarpFactor(warp);
-        pred.setFriendlyCode("?""?""?");
+        pred.setFriendlyCode(DUMMY_FCODE);
         pred.computeMovement();
         return pred.getNumTurns();
     }
@@ -1034,7 +1038,7 @@ game::map::ShipPredictor::computeTurn()
         m_ship.warpFactor = 0;
         normalizePosition(m_ship, m_mapConfig);
         if (m_hostVersion.hasAutomaticHyperjumpReset()) {
-            m_ship.friendlyCode = String_t("?""?""?");
+            m_ship.friendlyCode = String_t(DUMMY_FCODE);
         }
         // FIXME: gravity wells?
     } else if (dist2 > 0 && m_ship.warpFactor.orElse(0) > 0) {
@@ -1285,6 +1289,17 @@ game::map::ShipPredictor::getFriendlyCode() const
 {
     // ex GShipTurnPredictor::getFCode
     return m_ship.friendlyCode.orElse(String_t());
+}
+
+// Get used friendly code.
+String_t
+game::map::ShipPredictor::getUsedFriendlyCode() const
+{
+    if (const Ship* sh = m_universe.ships().get(m_shipId)) {
+        return sh->getFriendlyCode().orElse(DUMMY_FCODE);
+    } else {
+        return DUMMY_FCODE;
+    }
 }
 
 // Get name of towed ship.

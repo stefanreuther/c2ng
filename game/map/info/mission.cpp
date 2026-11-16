@@ -85,7 +85,7 @@ game::map::info::renderShipPredictorUsedProperties(TagNode& list, const ShipPred
         TagNode& item = makeListItem(list);
         makeText(item, tx("Ship friendly code"));
 
-        String_t shipFC = pred.getFriendlyCode();
+        String_t shipFC = pred.getUsedFriendlyCode();
         const game::spec::FriendlyCodeList& fcl = pred.shipList().friendlyCodes();
         game::spec::FriendlyCodeList::Iterator_t it = fcl.findCodeByName(shipFC);
         if (it != fcl.end()) {

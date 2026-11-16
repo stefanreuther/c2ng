@@ -1310,6 +1310,9 @@ AFL_TEST("game.map.ShipPredictor:hyperjump:normal", a)
     a.checkEqual("14. getPosition", p.getPosition().getX(), X + 350);
     a.checkEqual("15. getPosition", p.getPosition().getY(), Y);
     a.checkEqual("16. Neutronium", p.getCargo(Element::Neutronium), 10);
+
+    a.checkEqual("21. getFriendlyCode", p.getFriendlyCode(), "?""?""?");
+    a.checkEqual("22. getUsedFriendlyCode", p.getUsedFriendlyCode(), "HYP");
 }
 
 /** Test hyperjump: direct (exact) jump. */

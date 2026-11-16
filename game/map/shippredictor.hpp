@@ -188,6 +188,12 @@ namespace game { namespace map {
             \return friendly code */
         String_t getFriendlyCode() const;
 
+        /** Get used friendly code.
+            Some missions cause the friendly code to be reset.
+            Therefore, this function returns the ship's original friendly code.
+            \return friendly code */
+        String_t getUsedFriendlyCode() const;
+
         /** Get name of towed ship.
             \return name; empty if none */
         String_t getTowedShipName() const;
