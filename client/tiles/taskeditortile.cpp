@@ -130,15 +130,10 @@ class client::tiles::TaskEditorTile::ListWidget : public ui::widgets::AbstractLi
                                 || m_status.isInSubroutineCall != status.isInSubroutineCall);
 
             m_status = status;
-
-            // FIXME: deal with cursors
-            // if (new_task) {
-            //     /* Entirely new task */
-            //     setTop(0);
             if (getCurrentItem() != status.cursor) {
                 setCurrentItem(status.cursor);
             }
-            // }
+
             if (majorChange) {
                 handleModelChange();
             } else if (minorChange) {

@@ -74,7 +74,6 @@ util::RequestThread::run()
         }
 
         // Process tasks
-        // FIXME: check termination requests between tasks?
         for (size_t i = 0, n = tasks.size(); i < n; ++i) {
             // Request delay. This is a testing feature, so no need to check for termination here.
             if (m_delay > 0) {

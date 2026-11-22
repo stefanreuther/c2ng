@@ -36,6 +36,5 @@ interpreter::FileCommandSource::setCharsetNew(afl::charset::Charset* cs)
 void
 interpreter::FileCommandSource::addTraceTo(Error& e, afl::string::Translator& tx)
 {
-    // FIXME: PCC2 uses basename of file here
     e.addTrace(afl::string::Format(tx.translateString("in file '%s', line %d").c_str(), m_textFile.getName(), getLineNumber()));
 }

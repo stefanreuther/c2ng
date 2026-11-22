@@ -233,7 +233,6 @@ client::widgets::CostSummaryList::drawFooter(gfx::Context<util::SkinColor::Color
 
     ctx.useFont(*font);
     ctx.setColor(SkinColor::Static);
-    // FIXME -> drawBackground(ctx, getExtent());
 
     // Divider
     y++;

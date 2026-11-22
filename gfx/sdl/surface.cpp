@@ -235,7 +235,6 @@ gfx::sdl::Surface::isClipped(Rectangle r)
 void
 gfx::sdl::Surface::setPalette(Color_t start, afl::base::Memory<const ColorQuad_t> colorDefinitions, afl::base::Memory<Color_t> colorHandles)
 {
-    // ensureUnlocked(); -- FIXME: why?
     if (m_surface->format->BytesPerPixel == 1) {
         // Palettized surface.
         // Fetch color key. Everything that has an alpha of 0 will be converted to color key.
@@ -300,7 +299,6 @@ gfx::sdl::Surface::setPalette(Color_t start, afl::base::Memory<const ColorQuad_t
         colorHandles.fill(0);
     } else {
         // RGB(A) surface.
-        // FIXME: handle color keying for 16/24 bit
         while (Color_t* out = colorHandles.eat()) {
             if (const ColorQuad_t* in = colorDefinitions.eat()) {
                 *out = SDL_MapRGBA(m_surface->format, RED_FROM_COLORQUAD(*in), GREEN_FROM_COLORQUAD(*in), BLUE_FROM_COLORQUAD(*in), ALPHA_FROM_COLORQUAD(*in));
@@ -314,8 +312,6 @@ gfx::sdl::Surface::setPalette(Color_t start, afl::base::Memory<const ColorQuad_t
 void
 gfx::sdl::Surface::decodeColors(afl::base::Memory<const Color_t> colorHandles, afl::base::Memory<ColorQuad_t> colorDefinitions)
 {
-    // ensureUnlocked(); -- FIXME: why?
-
     // Check color key
     bool haveColorKey = false;
     Color_t colorKey = 0;
@@ -340,8 +336,6 @@ gfx::sdl::Surface::decodeColors(afl::base::Memory<const Color_t> colorHandles, a
 void
 gfx::sdl::Surface::encodeColors(afl::base::Memory<const ColorQuad_t> colorDefinitions, afl::base::Memory<Color_t> colorHandles)
 {
-    // ensureUnlocked(); -- FIXME: why?
-
     // Check color key
     bool haveColorKey = false;
     Color_t colorKey = 0;

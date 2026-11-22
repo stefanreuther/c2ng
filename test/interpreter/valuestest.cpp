@@ -70,8 +70,6 @@ AFL_TEST("interpreter.Values:toString:StringValue", a)
         a.checkEqual("15", interpreter::toString(&sv, false), "a\nb");
         a.checkEqual("16", interpreter::toString(&sv, true), "\"a\\nb\"");
     }
-
-    // FIXME: verify serialisation
 }
 
 /** Test toString with others (BaseValue). */

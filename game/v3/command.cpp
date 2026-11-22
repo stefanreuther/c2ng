@@ -337,7 +337,7 @@ game::v3::Command::parseCommand(String_t text, bool fromFile, bool acceptProto)
             stringMatch("Planet", arg) ? ShowPlanet :
             stringMatch("Minefield", arg) ? ShowMinefield : Other;
         if (t != Other) {
-            /* FIXME? PCC 1.x 20080301 would here merge this command with an existing
+            /* Note that PCC 1.x 20080301 would here merge this command with an existing
                one of the same type, e.g. "show ship 1 to 2" and "show ship 1 to 5"
                would put "show ship 1 to 2 5" into our list. This matches PHost
                behaviour more closely, but makes an ugly back-dependency of

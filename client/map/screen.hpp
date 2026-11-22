@@ -115,7 +115,6 @@ namespace client { namespace map {
 
         void run(client::si::InputState& in, client::si::OutputState& out);
 
-        // FIXME: should this be here?
         game::proxy::DrawingProxy& drawingProxy()
             { return m_drawingProxy; }
         game::proxy::MapLocationProxy& locationProxy()

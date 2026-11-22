@@ -143,7 +143,6 @@ server::play::PlanetPacker::buildValue() const
         }
 
         // Hulls
-        // FIXME: can we implement this without knowing the owner?
         const int owner = pPlanet->getOwner().orElse(0);
         const int numHullSlots = sl.hullAssignments().getMaxIndex(r.hostConfiguration(), owner);
         {

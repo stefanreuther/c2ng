@@ -107,7 +107,7 @@ client::si::IFWidgetRun(game::Session& /*session*/, ScriptSide& ss, const Widget
             { dialogHandleEndDialog(link, code, m_outputState, m_loop, code); }
         virtual void handlePopupConsole(RequestLink2 link)
             {
-                // FIXME
+                // Cannot open console from here
                 interface().continueProcess(link);
             }
         virtual void handleScanKeyboardMode(client::si::RequestLink2 link)

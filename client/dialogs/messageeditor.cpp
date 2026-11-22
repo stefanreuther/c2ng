@@ -212,7 +212,6 @@ client::dialogs::MessageEditor::run()
     // FIXME: missing PCC1 functionality:
     //   Alt-S   save-as-template (conflict with send!)
     //   Ctrl-W  save-to-file
-    //   Ctrl-R  load-from-file
     //   PgUp    first line, then home
     //   PgDn    last line, then end
     ui::widgets::KeyDispatcher& disp = del.addNew(new ui::widgets::KeyDispatcher());

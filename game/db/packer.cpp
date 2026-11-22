@@ -295,7 +295,7 @@ game::db::Packer::packPlanet(structures::Planet& out, const game::map::Planet& i
     }
 
     // Known-to-have-natives flag
-    // FIXME: reconsider? This differs from PCC2. PCC writes the raw "isKnownToHaveNatives" flag, we write the processed value.
+    // This differs from PCC2. PCC writes the raw "isKnownToHaveNatives" flag, we write the processed value.
     out.knownToHaveNatives = in.isKnownToHaveNatives();
 
     // Base flag

@@ -413,7 +413,6 @@ interpreter::Process::pushNewValue(afl::data::Value* v)
 void
 interpreter::Process::dropValue()
 {
-    // FIXME: only required by TaskEditor::save
     m_valueStack.popBack();
 }
 
@@ -671,7 +670,6 @@ interpreter::Process::run(Observer* pObserver)
 
     // Notify observers.
     // This general mechanism is used to invalidate ProcessObserverContexts when their parent process runs.
-    // FIXME: Can we make this more elegant?
     sig_invalidate.raise();
 
     m_state = Running;
@@ -844,9 +842,6 @@ interpreter::Process::executeInstruction()
                 break;
              case Opcode::jDecZero:
                 // "jdz", decrement and jump if zero
-                // FIXME: optimized execution: when encountering value N here, and
-                // there are more than N 'jdz' instructions, jump directly without
-                // generating the intermediate results.
                 if (handleDecrement()) {
                     f.pc = f.bco->getJumpTarget(op.minor, op.arg);
                 }

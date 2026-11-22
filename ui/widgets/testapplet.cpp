@@ -599,8 +599,7 @@ ui::widgets::TestApplet::makeEditor()
 
                 Filter f;
                 util::editor::Editor ed;
-                util::syntax::KeywordTable tab;
-                util::syntax::ScriptHighlighter sh(tab);
+                util::syntax::ScriptHighlighter sh;
                 Editor edWidget(ed, root);
                 ed.setLengthLimit(40);
                 edWidget.setPreferredSizeInCells(40, 20);

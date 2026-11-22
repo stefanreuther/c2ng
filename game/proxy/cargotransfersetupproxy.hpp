@@ -18,8 +18,7 @@ namespace game { namespace proxy {
         These objects can be used to set up cargo transfer. */
     class CargoTransferSetupProxy {
      public:
-        /** Prepared information about a conflict.
-            FIXME: this needs additional handling for transfer to planet */
+        /** Prepared information about a conflict. */
         struct ConflictInfo {
             Id_t fromId;                 /**< Originating unit Id. */
             Id_t toId;                   /**< Target unit Id. */

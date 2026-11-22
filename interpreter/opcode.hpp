@@ -64,7 +64,6 @@ namespace interpreter {
         };
 
         /** Jump flags. Used as minor opcode for Jump. */
-        // FIXME: should be const uint8_t
         enum {
             // Regular jumps:
             jIfTrue    = 1,            ///< Jump if true.

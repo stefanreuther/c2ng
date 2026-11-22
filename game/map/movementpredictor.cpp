@@ -210,7 +210,6 @@ game::map::MovementPredictor::moveShips(const Universe& univ,
     // loop if the above loop did not modify anything [#371].
     if (!moved && unresolved_sid != 0) {
         // Find all ships that are part of the loop
-        // FIXME: we can probably simplify this by using an 'Info*' instead of an 'int sid'.
         int sid = unresolved_sid;
         while (1) {
             Info* pInfo = m_info.get(sid);

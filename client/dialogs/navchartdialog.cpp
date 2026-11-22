@@ -77,7 +77,7 @@ namespace {
      */
     class NavChartDialog {
      public:
-        friend class NavChartOverlay;  // FIXME: merge? Give them a NavChartState only?
+        friend class NavChartOverlay;
 
         NavChartDialog(ui::Root& root, client::si::UserSide& us, afl::string::Translator& tx, NavChartState& state, NavChartResult& result);
 

@@ -341,7 +341,6 @@ client::widgets::ControlScreenHeader::setChildPosition(ui::Widget* widget, int x
 ui::FrameType
 client::widgets::getFrameTypeFromTaskStatus(game::Session::TaskStatus st)
 {
-    // FIXME: where to place this?
     using game::Session;
     switch (st) {
      case Session::NoTask:      return ui::NoFrame;

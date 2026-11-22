@@ -517,7 +517,6 @@ game::vcr::classic::PVCRAlgorithm::doneBattle(Object& left, Object& right)
         visualizer().killObject(*this, RightSide);
 
     if (m_result.empty())
-        /* FIXME: can we guarantee that every status not caught by the above is a stalemate? */
         m_result += Stalemate;
 
     left = m_status[LeftSide].r.obj;

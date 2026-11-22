@@ -45,7 +45,7 @@ gfx::anim::Controller::tick()
     }
 
     // Remove deleted sprites and collect dirty rectangles
-    // FIXME: GfxSpriteManager3D jumped through some hoops to do multi-region clipping, claiming it is needed to bring FLAK to performance.
+    // The PCC2 version (GfxSpriteManager3D) jumped through some hoops to do multi-region clipping, claiming it is needed to bring FLAK to performance.
     // Do we still need that?
     //   SDL2: "chances are modern hardware can just swallow the whole framebuffer without much trouble"
     // A FullHD framebuffer is around 8 MByte.

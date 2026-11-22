@@ -57,7 +57,7 @@ util::syntax::Factory::create(String_t name, afl::base::Deleter& del)
         return del.addNew(new IniHighlighter(m_table, String_t()));
     }
     if (name == "q" || name == "ccscript") {
-        return del.addNew(new ScriptHighlighter(m_table));
+        return del.addNew(new ScriptHighlighter());
     }
     if (name == "c") {
         return del.addNew(new CHighlighter(CHighlighter::LangC));

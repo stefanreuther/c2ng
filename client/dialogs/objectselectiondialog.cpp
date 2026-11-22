@@ -190,7 +190,6 @@ namespace {
 
         void attach(game::proxy::ObjectObserver& oop)
             {
-                // FIXME: move this into a separate class
                 class Updater : public util::Request<DialogControl> {
                  public:
                     Updater(int id)

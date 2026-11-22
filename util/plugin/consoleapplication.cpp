@@ -141,7 +141,7 @@ class util::plugin::ConsoleApplication::ManagerOperation {
             // Create plugin manager
             Manager mgr(app.translator(), app.log());
 
-            // FIXME: this relies on us being able to create a Directory instance for a nonexistant directory.
+            // This relies on us being able to create a Directory instance for a nonexistant directory.
             Ref<Directory> dir = app.profile.open()->openDirectory("plugins");
             mgr.findPlugins(*dir);
 

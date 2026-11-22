@@ -1,10 +1,6 @@
 /**
   *  \file ui/widgets/scrollbar.cpp
   *  \brief Class ui::widgets::Scrollbar
-  *
-  *  FIXME: For now, this is the good old simple PCC2 scrollbar.
-  *  It cannot handle clicks into the scroll area or dragging the scroll box.
-  *  It would also make sense to allow a horizontal mode.
   */
 
 #include "ui/widgets/scrollbar.hpp"

@@ -53,7 +53,6 @@ util::MessageCollector::handleMessage(const Message& msg)
         }
 
         // If this overflows the buffer, clean up.
-        // FIXME: make a nicer cleanup scheme
         if (m_messages.size() > MAX_SIZE) {
             m_messages.erase(m_messages.begin(), m_messages.begin() + MAX_SIZE - MIN_SIZE);
             m_firstMessageNumber += MAX_SIZE - MIN_SIZE;

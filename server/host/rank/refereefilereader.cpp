@@ -28,7 +28,6 @@ server::host::rank::RefereeFileReader::handleLine(const String_t& /*fileName*/, 
     /* Must be an assignment */
     String_t::size_type p = line.find('=');
     if (p == line.npos) {
-        // FIXME: log it?
         return;
     }
 
@@ -47,8 +46,7 @@ server::host::rank::RefereeFileReader::handleLine(const String_t& /*fileName*/, 
             m_ranks[player-1] = val;
         }
     } else {
-        // FIXME: "turns"
-        // FIXME: warning?
+        // Ignore
     }
 }
 

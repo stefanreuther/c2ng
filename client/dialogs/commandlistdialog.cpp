@@ -314,14 +314,6 @@ client::dialogs::editCommands(ui::Root& root,
                               afl::string::Translator& tx)
 {
     // ex client/dialogs/commandedit.cc:editCommands, phost.pas:EditCommands
-    // FIXME: ObscureFeature warning:
-    // IF NOT ObscureFeature(obs_Commands,
-    //                       'This window will list auxiliary commands. Those are used with '+
-    //                       'the PHost command processor, for example.'#13+
-    //                       'You can review, edit and delete these commands here. Please read '+
-    //                       'the help screen before changing anything here.',
-    //                       hcEditCommands)
-    //   THEN Exit;
     CommandListDialog dialog(iface, root, tx, outputState);
     if (!dialog.init()) {
         ui::dialogs::MessageBox(tx("Auxiliary commands are not supported for this host."),

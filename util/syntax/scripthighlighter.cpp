@@ -107,9 +107,8 @@ namespace {
 }
 
 
-util::syntax::ScriptHighlighter::ScriptHighlighter(const KeywordTable& table)
+util::syntax::ScriptHighlighter::ScriptHighlighter()
     : Highlighter(),
-      m_table(table),
       m_text(),
       m_state(sDefaultBOL),
       m_parenLevel(0)

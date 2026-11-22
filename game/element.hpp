@@ -10,7 +10,7 @@
 
 namespace game {
 
-    // Must predeclare ShipList because otherwise we'll end up with a cyclic include dependency. FIXME.
+    // Must predeclare ShipList because otherwise we'll end up with a cyclic include dependency.
     namespace spec { class ShipList; }
 
     /** Element (cargo type).

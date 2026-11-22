@@ -133,10 +133,6 @@ ui::Root::handleKey(util::Key_t key, int prefix)
         }
         return true;
 
-     case 'l':
-        // FIXME: pending_layout_query = !pending_layout_query;
-        return true;
-
      case 'r':
         m_filter->add(getExtent());
         return true;
@@ -250,7 +246,6 @@ void
 ui::Root::centerWidget(Widget& widget)
 {
     // ex UIRoot::centerWidget
-    // FIXME: could be member of Widget
     gfx::Rectangle widgetPos = widget.getExtent();
     widgetPos.centerWithin(getExtent());
     widget.setExtent(widgetPos);
@@ -261,7 +256,6 @@ void
 ui::Root::moveWidgetToEdge(Widget& widget, gfx::HorizontalAlignment xPos, gfx::VerticalAlignment yPos, int offset)
 {
     // ex UIRoot::moveWidgetToEdge
-    // FIXME: could be member of Widget
     gfx::Rectangle widgetPos = widget.getExtent();
     widgetPos.moveToEdge(getExtent(), xPos, yPos, offset);
     widget.setExtent(widgetPos);

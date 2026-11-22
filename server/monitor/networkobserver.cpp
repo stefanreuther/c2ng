@@ -30,7 +30,6 @@ namespace {
             afl::async::Controller ctl;
             afl::async::SendOperation sendOp(afl::string::toBytes(request));
             if (!sock->send(ctl, sendOp, NETWORK_TIMEOUT)) {
-                // FIXME: report broken, not down?
                 return false;
             }
             if (useShutdown) {
@@ -43,7 +42,6 @@ namespace {
                 uint8_t buffer[LIMIT];
                 afl::async::ReceiveOperation recvOp(buffer);
                 if (!sock->receive(ctl, recvOp, NETWORK_TIMEOUT)) {
-                    // FIXME: report broken, not down?
                     return false;
                 }
                 if (recvOp.getReceivedBytes().empty()) {

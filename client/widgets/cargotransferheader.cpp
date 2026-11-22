@@ -14,7 +14,6 @@ client::widgets::CargoTransferHeader::CargoTransferHeader(ui::Root& root, afl::s
       m_translator(tx),
       m_leftName(leftName),
       m_rightName(rightName)
-      // FIXME: header(requestPixmap("greentile"))
 {
     // ex WCargoHeader::WCargoHeader
     setState(DisabledState, true);
@@ -73,7 +72,6 @@ client::widgets::CargoTransferHeader::drawHeader(gfx::Canvas& can, gfx::Rectangl
     ctx.useFont(*font);
     ui::drawFrameDown(ctx, area);
     area.grow(-1, -1);
-    // FIXME -> drawTiledArea(can, toprect, header, standard_colors[COLOR_GREENSCALE+4], 0 /* alteration */);
     drawSolidBar(ctx, area, ui::Color_GreenScale+4);
 
     // Leave room on sides

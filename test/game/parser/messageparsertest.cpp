@@ -18,7 +18,6 @@
 #include "util/stringparser.hpp"
 
 namespace {
-    // FIXME: duplicated/extended from _messagetemplate.cpp
     class MockDataInterface : public game::parser::DataInterface {
      public:
         MockDataInterface()

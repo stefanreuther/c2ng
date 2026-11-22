@@ -260,9 +260,6 @@ namespace {
 
     /**************************** HOST Simulation ****************************/
 
-    /* FIXME: these functions make up a host version.
-       There should be a way to use the actual host version to simulate the version used in the game. */
-
     int getFCodeValueTHost(const Object& a)
     {
         HostVersion host(HostVersion::Host, MKVERSION(3,22,48));

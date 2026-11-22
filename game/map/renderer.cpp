@@ -40,9 +40,6 @@ class game::map::Renderer::State {
             }
         }
 
-    // FIXME: make a distinction between rectangular images (getFirstImage, getNextImage, getSimplePointAlias)
-    // and point images (for planets/ships/markers, getPointAlias).
-
     /** Get index of first visible map image.
         \return index, or -1 if none */
     int getFirstImage() const

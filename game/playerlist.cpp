@@ -6,8 +6,6 @@
 #include "game/playerlist.hpp"
 #include "util/string.hpp"
 
-// FIXME: simplification: refuse player numbers > MAX_PLAYERS. Keep m_players at MAX_PLAYERS+1 slots all the time.
-
 // Default constructor.
 game::PlayerList::PlayerList()
     : m_players()

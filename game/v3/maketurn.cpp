@@ -116,7 +116,7 @@ namespace {
             { }
         virtual void addMessage(String_t text, game::PlayerSet_t receivers)
             {
-                // FIXME: this is not very efficient, and it mangles the message through our whole normalisation process.
+                // This is not very efficient, and it mangles the message through our whole normalisation process.
                 // It would be more efficient to send messages directly, but that would need a way to deal with recipient headers.
                 game::msg::Outbox out;
                 out.addMessage(m_turnFile.getPlayer(), text, receivers);

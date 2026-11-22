@@ -124,7 +124,8 @@ game::map::MinefieldType::addMessageInformation(const game::parser::MessageInfor
     } else if (info.getValue(gp::mi_Radius).get(size)) {
         sizeType = Minefield::RadiusKnown;
     } else {
-        // FIXME: can we deal with mi_MineUnitsRemoved?
+        // Some messages only have a mi_MineUnitsRemoved; for now, we cannot deal with those.
+        // Host should always send a mine scan message with a mi_MineUnits attribute in the same turn.
         return;
     }
 

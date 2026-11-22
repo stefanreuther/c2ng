@@ -223,7 +223,7 @@ bool
 game::TeamSettings::hasAnyTeams() const
 {
     // ex game/team.h:isTeamConfigured
-    // FIXME: this does not consider m_passcode, m_sendConfig, m_receiveConfig.
+    // Note that this does not consider m_passcode, m_sendConfig, m_receiveConfig.
     // '!hasAnyTeams()' therefore is not sufficient to determine whether to save team.cc.
     for (int i = 1; i <= MAX_PLAYERS; ++i) {
         if (m_playerTeams.get(i) != i || !m_teamNames.get(i).empty()) {

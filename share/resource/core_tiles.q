@@ -178,7 +178,6 @@ Sub Tile.PlanetOverview
   % Line 3: Native
   t = RAdd(t, RAlign(Translate("Nat:"), 35))
   If Natives.Race$ Then
-    % FIXME: clansToString
     t = RAdd(t, RAlign(CCVP.ClansToString(Natives), 70, 2), " ", RAlign(Natives.Race, 95))
     t = RAdd(t, RAlign(Format("%d%%", Natives.Tax), 30, 2), Format(" "&Chr(8594)&" %s (%d)", Natives.Happy, Natives.Happy$), "\n\n")
   Else

@@ -159,8 +159,6 @@ game::map::Fleet::countFleetMembers() const
     return result;
 }
 
-// FIXME: I'm not entirely happy with the placement of this function.
-// It would make sense to put this into FleetMember, but then we'd have a call chain FleetMember -> Fleet -> FleetMember.
 void
 game::map::Fleet::synchronizeFleetMember(Universe& univ, Id_t sid,
                                          const Configuration& mapConfig,

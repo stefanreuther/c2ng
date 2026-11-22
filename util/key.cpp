@@ -101,7 +101,7 @@ namespace {
         { "NUM*",      util::Key_NumMultiply },
         { "NUM/",      util::Key_NumDivide },
         //             util::Key_NumPeriod
-        //             util::Key_NumEnter: PCC2 maps this to Key_Return, PCC1 maps it to "LFD"/"NUMRET". FIXME: determine best way.
+        //             util::Key_NumEnter: PCC2 maps this to Key_Return, PCC1 maps it to "LFD"/"NUMRET"
         //             util::Key_NumEquals
 
         // Misc

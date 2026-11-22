@@ -226,7 +226,6 @@ util::editor::Editor::handleCommand(Flags_t flags, Command c)
 
      case cMoveLineDown:
         // Move down: simple
-        // FIXME: decide upon rules when lines are created.
         // For now, a line is created when the cursor moves to it (the getLine() call).
         // Alternatives:
         // - only allow cInsertNewline/cInsertNewlineAbove to insert newlines and limit cursor to m_lines.size()

@@ -32,8 +32,7 @@ namespace {
 /** Test behaviour with strings. */
 AFL_TEST("util.syntax.ScriptHighlighter:string", a)
 {
-    util::syntax::KeywordTable table;
-    util::syntax::ScriptHighlighter testee(table);
+    util::syntax::ScriptHighlighter testee;
     util::syntax::Segment r;
 
     // x := "foo\"mod" % xy"
@@ -66,8 +65,7 @@ AFL_TEST("util.syntax.ScriptHighlighter:string", a)
 /** Test declaration commands. */
 AFL_TEST("util.syntax.ScriptHighlighter:declarations", a)
 {
-    util::syntax::KeywordTable table;
-    util::syntax::ScriptHighlighter testee(table);
+    util::syntax::ScriptHighlighter testee;
     util::syntax::Segment r;
 
     // sub foo(bar, optional baz)
@@ -170,8 +168,7 @@ AFL_TEST("util.syntax.ScriptHighlighter:declarations", a)
 /** Test commands. */
 AFL_TEST("util.syntax.ScriptHighlighter:commands", a)
 {
-    util::syntax::KeywordTable table;
-    util::syntax::ScriptHighlighter testee(table);
+    util::syntax::ScriptHighlighter testee;
     util::syntax::Segment r;
 
     // if this then that

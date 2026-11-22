@@ -15,7 +15,6 @@
 AFL_TEST("util.MessageNotifier", a)
 {
     // Simple RequestDispatcher implementation for single-threaded execution.
-    // FIXME: make this a re-usable component?
     class MyDispatcher : public util::RequestDispatcher {
      public:
         virtual void postNewRunnable(afl::base::Runnable* p)

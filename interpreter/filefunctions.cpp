@@ -547,7 +547,7 @@ namespace {
         // execute
         while (args.getNumArgs() != 0) {
             // read argument
-            // FIXME: PCC1 checks ranges (0..255 for SetByte, -32768..+32767 for SetWord)
+            // PCC1 checks ranges (0..255 for SetByte, -32768..+32767 for SetWord); PCC2 never did that
             int32_t theValue;
             if (!checkIntegerArg(theValue, args.getNext())) {
                 return afl::data::Value::cloneOf(first);

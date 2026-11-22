@@ -60,7 +60,6 @@ void
 game::interface::BaseTaskPredictor::advanceTurn()
 {
     // ex WBaseTaskPredictor::advanceTurn, autotask.pas:PredictBaseBuild
-    // FIXME: consider merging this with PlanetPredictor
     // Ship building
     if (int hullSlot = m_planet.getBaseBuildOrder().getHullIndex()) {
         // What are we building?

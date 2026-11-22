@@ -1422,7 +1422,6 @@ game::proxy::SimulationSetupProxy::Trampoline::update(Setup& setup, Object& obj,
                 sh->setFlags(sh->getFlags() & ~Ship::fl_Cloaked);
                 if (const Ship* target = setup.findShipById(sh->getInterceptId())) {
                     // Pick correct PE.
-                    // FIXME: if we have a standing 'enemies' order, and a nonzero PE, we don't need to change here.
                     sh->setAggressiveness(target->getOwner());
                 } else {
                     const GameInterface* gi = getGameInterface();

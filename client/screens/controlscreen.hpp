@@ -58,14 +58,13 @@ namespace client { namespace screens {
         void run(client::si::InputState& in, client::si::OutputState& out);
 
      public:
-        /* FIXME: as of 20180827, this object is shared between threads but not modified.
-           Can we replace it by a by-value, not by-reference object? */
+        /* This object is shared between threads but not modified. */
         class State : public afl::base::RefCounted {
          public:
-            int screenNumber;
-            client::si::OutputState::Target ownTarget;
-            interpreter::Process::ProcessKind taskType;
-            String_t keymapName;
+            const int screenNumber;
+            const client::si::OutputState::Target ownTarget;
+            const interpreter::Process::ProcessKind taskType;
+            const String_t keymapName;
 
             State(int screenNumber, client::si::OutputState::Target ownTarget, interpreter::Process::ProcessKind taskType, const String_t& keymapName)
                 : screenNumber(screenNumber), ownTarget(ownTarget), taskType(taskType), keymapName(keymapName)

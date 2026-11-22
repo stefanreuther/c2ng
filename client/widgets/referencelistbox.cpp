@@ -38,7 +38,6 @@ void
 client::widgets::ReferenceListbox::setContent(const game::ref::UserList& list)
 {
     // ex WObjectList::handleListChange (sort-of)
-    // FIXME: optimize for common case of just one item changed (=selection toggle)?
     // Find new position
     size_t newPos = 0;
     if (const Item_t* pItem = getItem(getCurrentItem())) {
@@ -127,7 +126,6 @@ client::widgets::ReferenceListbox::handlePositionChange()
 ui::layout::Info
 client::widgets::ReferenceListbox::getLayoutInfo() const
 {
-    // FIXME: different in UIListbox::getLayoutInfo
     gfx::Point size(m_width, m_root.provider().getFont(gfx::FontRequest())->getCellSize().getY() * m_numLines);
     return ui::layout::Info(size, ui::layout::Info::GrowBoth);
 }
@@ -162,13 +160,11 @@ client::widgets::ReferenceListbox::drawItem(gfx::Context<util::SkinColor::Color>
             area.consumeX(5);
         }
         ctx.setColor(item.color);
-        // FIXME: PCC2 allows to draw an info text
         outTextF(ctx, area, item.name);
         break;
 
      case UserList::DividerItem:
      case UserList::SubdividerItem:
-        // FIXME: this is incomplete
         ctx.useFont(*provider.getFont(gfx::FontRequest().addWeight(1)));
         ctx.setColor(util::SkinColor::Faded);
         ui::drawDivider(ctx, area, item.name, item.type == UserList::DividerItem);

@@ -1,9 +1,6 @@
 /**
   *  \file game/proxy/buildqueueproxy.cpp
   *  \brief Class game::proxy::BuildQueueProxy
-  *
-  *  FIXME: we use slot numbers to identify items, but slot numbers change between calls.
-  *  We should use a more stable identifier so that 2x increasePriority() can apply to the same item.
   */
 
 #include "game/proxy/buildqueueproxy.hpp"

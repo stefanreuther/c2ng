@@ -302,7 +302,6 @@ gfx::sdl2::Surface::setPalette(Color_t start, afl::base::Memory<const ColorQuad_
         colorHandles.fill(0);
     } else {
         // RGB(A) surface.
-        // FIXME: handle color keying for 16/24 bit
         while (Color_t* out = colorHandles.eat()) {
             if (const ColorQuad_t* in = colorDefinitions.eat()) {
                 *out = SDL_MapRGBA(m_surface->format, RED_FROM_COLORQUAD(*in), GREEN_FROM_COLORQUAD(*in), BLUE_FROM_COLORQUAD(*in), ALPHA_FROM_COLORQUAD(*in));
@@ -316,8 +315,6 @@ gfx::sdl2::Surface::setPalette(Color_t start, afl::base::Memory<const ColorQuad_
 void
 gfx::sdl2::Surface::decodeColors(afl::base::Memory<const Color_t> colorHandles, afl::base::Memory<ColorQuad_t> colorDefinitions)
 {
-    // ensureUnlocked(); -- FIXME: why?
-
     // Check color key
     bool haveColorKey = false;
     Uint32 colorKey = 0;
@@ -341,8 +338,6 @@ gfx::sdl2::Surface::decodeColors(afl::base::Memory<const Color_t> colorHandles, 
 void
 gfx::sdl2::Surface::encodeColors(afl::base::Memory<const ColorQuad_t> colorDefinitions, afl::base::Memory<Color_t> colorHandles)
 {
-    // ensureUnlocked(); -- FIXME: why?
-
     // Check color key
     bool haveColorKey = false;
     Uint32 colorKey = 0;

@@ -104,7 +104,7 @@ game::proxy::PlanetInfoProxy::Response::handle(PlanetInfoProxy& proxy)
 /*
  *  Trampoline - Game-side state
  *
- *  FIXME: as of 20191220, we do NOT forward game-side changes.
+ *  As of 20191220, we do NOT forward game-side changes.
  *  We would have to subscribe to...
  *  - session state
  *  - configuration changes

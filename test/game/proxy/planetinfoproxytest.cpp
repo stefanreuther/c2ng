@@ -52,8 +52,7 @@ namespace {
         pl.addMessageInformation(info);
     }
 
-    /** Quick and dirty stringification of a node list.
-        FIXME: dupe from t_game_map_planetinfo */
+    /** Quick and dirty stringification of a node list. */
     String_t toString(const afl::io::xml::Nodes_t& nodes)
     {
         class Visitor : public afl::io::xml::Visitor {

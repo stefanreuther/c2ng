@@ -225,7 +225,7 @@ game::sim::Transfer::copyShipToGame(game::map::Ship& out, const Ship& in, game::
     out.setName(in.getName());
 
     // Ammo
-    // FIXME: in case we handle mkt/lfm someday, we would have to revert it here
+    // In case we handle mkt/lfm someday, we would have to revert it here
     int simAmmo = in.getAmmo();
     int shipAmmo = out.getAmmo().orElse(simAmmo);
     game::map::Point pt;

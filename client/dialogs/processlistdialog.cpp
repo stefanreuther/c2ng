@@ -226,7 +226,7 @@ namespace {
 
         virtual void handlePopupConsole(client::si::RequestLink2 link)
             {
-                // FIXME
+                // Cannot open console from here
                 interface().continueProcess(link);
             }
 
@@ -624,7 +624,7 @@ ProcessListDialog::handleEndDialog(client::si::RequestLink2 link, int code)
 void
 ProcessListDialog::handlePopupConsole(client::si::RequestLink2 link)
 {
-    // FIXME
+    // Cannot open console from here
     interface().continueProcess(link);
 }
 

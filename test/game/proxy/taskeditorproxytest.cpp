@@ -114,7 +114,6 @@ namespace {
 AFL_TEST("game.proxy.TaskEditorProxy:empty", a)
 {
     // Environment
-    /* FIXME: this crashes when the declarations of disp and s are swapped - why? */
     SimpleRequestDispatcher disp;
     SessionThread s;
     TaskEditorProxy testee(s.gameSender(), disp);

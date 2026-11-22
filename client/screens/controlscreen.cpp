@@ -316,7 +316,6 @@ class client::screens::ControlScreen::ContextProvider : public game::interface::
         { }
     virtual void createContext(game::Session& session, interpreter::ContextReceiver& recv)
         {
-            // FIXME: make a function
             game::map::Object* obj = m_state->getObject(session);
             if (interpreter::Context* ctx = game::interface::createObjectContext(obj, session)) {
                 recv.pushNewContext(ctx);
@@ -554,7 +553,6 @@ client::screens::ControlScreen::Proprietor::set(game::interface::UserInterfacePr
         }
 
      default:
-        // FIXME: reconsider: PCC2 threw directly (but didn't have a stack).
         return false;
     }
 }

@@ -14,17 +14,14 @@ namespace util { namespace syntax {
     /** Highlighter for CCScript (*.q files). */
     class ScriptHighlighter : public Highlighter {
      public:
-        /** Constructor.
-            \param table Syntax table. Must live as long as this highlighter. */
-        // FIXME: the KeywordTable is currently not used.
-        explicit ScriptHighlighter(const KeywordTable& table);
+        /** Constructor. */
+        ScriptHighlighter();
         ~ScriptHighlighter();
 
         virtual void init(afl::string::ConstStringMemory_t text);
         virtual bool scan(Segment& result);
 
      private:
-        const KeywordTable& m_table;
         afl::string::ConstStringMemory_t m_text;
 
         enum State {

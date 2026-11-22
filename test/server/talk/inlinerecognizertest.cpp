@@ -165,9 +165,9 @@ AFL_TEST("server.talk.InlineRecognizer:find:url", a)
 
     // URL preceded by word is not recognized
     a.check("191", !testee.find("see nothttp://foo/ for more", 0, InlineRecognizer::Kinds_t(InlineRecognizer::Link), result));
-    // FIXME: should this be rejected? Right now it is recognized.
-    // It makes no difference in practical use because no search leaves off at the given place.
-    // a.check("192", !testee.find("see nothttp://foo/ for more", 7, InlineRecognizer::Kinds_t(InlineRecognizer::Link), result));
+
+    // However, if we specifically start at the word/url non-divider, we will find it.
+    a.check("192", testee.find("see nothttp://foo/ for more", 7, InlineRecognizer::Kinds_t(InlineRecognizer::Link), result));
 }
 
 /** Test recognition of smileys. */

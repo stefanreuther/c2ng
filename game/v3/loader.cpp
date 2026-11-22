@@ -165,7 +165,6 @@ game::v3::Loader::prepareTurn(Turn& turn, const Root& root, Session& session, in
     // ex GGameTurn::postprocess (part)
     // FIXME: design problem? We have one reverter, one set of alliances.
     // This needs revision if we want to load multiple turns into one instance.
-    // FIXME: merge with prepareUniverse()?
 
     // Reverter
     turn.universe().setNewReverter(new Reverter(turn, session));
@@ -186,7 +185,7 @@ void
 game::v3::Loader::loadPlanets(game::map::Universe& univ, afl::io::Stream& file, int count, LoadMode mode, PlayerSet_t source) const
 {
     // ex game/load.cc:loadPlanets
-    m_log.write(LogListener::Debug, LOG_NAME, afl::string::Format(m_translator("Loading %d planet%!1{s%}..."), count));
+    m_log.write(LogListener::Debug, LOG_NAME, Format(m_translator("Loading %d planet%!1{s%}..."), count));
     Reverter* pReverter = dynamic_cast<Reverter*>(univ.getReverter());
     while (count > 0) {
         gt::Planet rawPlanet;
@@ -195,7 +194,7 @@ game::v3::Loader::loadPlanets(game::map::Universe& univ, afl::io::Stream& file, 
         const int planetId = rawPlanet.planetId;
         map::Planet* p = univ.planets().get(planetId);
         if (!p) {
-            throw afl::except::FileFormatException(file, afl::string::Format(m_translator("Invalid planet Id #%d"), planetId));
+            throw afl::except::FileFormatException(file, Format(m_translator("Invalid planet Id #%d"), planetId));
         }
 
         // Unpack the planet
@@ -218,7 +217,7 @@ void
 game::v3::Loader::loadPlanetCoordinates(game::map::Universe& univ, afl::io::Stream& file) const
 {
     // ex game/load.h:loadPlanetXY
-    m_log.write(LogListener::Debug, LOG_NAME, afl::string::Format(m_translator("Loading up to %d planet position%!1{s%}..."), gt::NUM_PLANETS));
+    m_log.write(LogListener::Debug, LOG_NAME, Format(m_translator("Loading up to %d planet position%!1{s%}..."), gt::NUM_PLANETS));
     gt::Int16_t data[gt::NUM_PLANETS * 3];
     file.fullRead(afl::base::fromObject(data));
     for (int planetId = 1; planetId <= gt::NUM_PLANETS; ++planetId) {
@@ -228,7 +227,7 @@ game::v3::Loader::loadPlanetCoordinates(game::map::Universe& univ, afl::io::Stre
         game::map::Point pt(data[3*planetId-3], data[3*planetId-2]);
         game::map::Planet* p = univ.planets().get(planetId);
         if (!p) {
-            throw afl::except::FileFormatException(file, afl::string::Format(m_translator("Invalid planet Id #%d"), planetId));
+            throw afl::except::FileFormatException(file, Format(m_translator("Invalid planet Id #%d"), planetId));
         }
         p->setPosition(pt);
     }
@@ -239,13 +238,13 @@ void
 game::v3::Loader::loadPlanetNames(game::map::Universe& univ, afl::io::Stream& file) const
 {
     // ex game/load.h:loadPlanetNames
-    m_log.write(LogListener::Debug, LOG_NAME, afl::string::Format(m_translator("Loading %d planet name%!1{s%}..."), gt::NUM_PLANETS));
+    m_log.write(LogListener::Debug, LOG_NAME, Format(m_translator("Loading %d planet name%!1{s%}..."), gt::NUM_PLANETS));
     gt::String20_t data[gt::NUM_PLANETS];
     file.fullRead(afl::base::fromObject(data));
     for (int planetId = 1; planetId <= gt::NUM_PLANETS; ++planetId) {
         game::map::Planet* p = univ.planets().get(planetId);
         if (!p) {
-            throw afl::except::FileFormatException(file, afl::string::Format(m_translator("Invalid planet Id #%d"), planetId));
+            throw afl::except::FileFormatException(file, Format(m_translator("Invalid planet Id #%d"), planetId));
         }
         p->setName(m_charset.decode(data[planetId-1]));
     }
@@ -256,13 +255,13 @@ void
 game::v3::Loader::loadIonStormNames(game::map::Universe& univ, afl::io::Stream& file) const
 {
     // ex game/load.h:loadStormNames, ccload.pas:LoadStormNames
-    m_log.write(LogListener::Debug, LOG_NAME, afl::string::Format(m_translator("Loading %d ion storm name%!1{s%}..."), gt::NUM_ION_STORMS));
+    m_log.write(LogListener::Debug, LOG_NAME, Format(m_translator("Loading %d ion storm name%!1{s%}..."), gt::NUM_ION_STORMS));
     gt::String20_t data[gt::NUM_ION_STORMS];
     file.fullRead(afl::base::fromObject(data));
     for (int stormId = 1; stormId <= gt::NUM_ION_STORMS; ++stormId) {
         game::map::IonStorm* p = univ.ionStorms().get(stormId);
         if (!p) {
-            throw afl::except::FileFormatException(file, afl::string::Format(m_translator("Invalid ion storm Id #%d"), stormId));
+            throw afl::except::FileFormatException(file, Format(m_translator("Invalid ion storm Id #%d"), stormId));
         }
         p->setName(m_charset.decode(data[stormId-1]));
     }
@@ -273,7 +272,7 @@ void
 game::v3::Loader::loadBases(game::map::Universe& univ, afl::io::Stream& file, int count, LoadMode mode, PlayerSet_t source) const
 {
     // ex game/load.h:loadBases, ccload.pas:LoadBases
-    m_log.write(LogListener::Debug, LOG_NAME, afl::string::Format(m_translator("Loading %d starbase%!1{s%}..."), count));
+    m_log.write(LogListener::Debug, LOG_NAME, Format(m_translator("Loading %d starbase%!1{s%}..."), count));
     Reverter* pReverter = dynamic_cast<Reverter*>(univ.getReverter());
     while (count > 0) {
         gt::Base rawBase;
@@ -282,7 +281,7 @@ game::v3::Loader::loadBases(game::map::Universe& univ, afl::io::Stream& file, in
         const int baseId = rawBase.baseId;
         map::Planet* p = univ.planets().get(baseId);
         if (!p) {
-            throw afl::except::FileFormatException(file, afl::string::Format(m_translator("Invalid starbase Id #%d"), baseId));
+            throw afl::except::FileFormatException(file, Format(m_translator("Invalid starbase Id #%d"), baseId));
         }
 
         // Unpack the base
@@ -309,7 +308,7 @@ game::v3::Loader::loadShipXY(game::map::Universe& univ, afl::io::Stream& file, a
     // Compute size of file
     static_assert(gt::NUM_SHIPS == 999, "NUM_SHIPS");
     size_t numShips = (bytes != 0 && bytes >= 999 * sizeof(gt::ShipXY)) ? 999 : 500;
-    m_log.write(LogListener::Debug, LOG_NAME, afl::string::Format(m_translator("Loading up to %d ship position%!1{s%}..."), numShips));
+    m_log.write(LogListener::Debug, LOG_NAME, Format(m_translator("Loading up to %d ship position%!1{s%}..."), numShips));
 
     // Read file in chunks
     const size_t CHUNK_SIZE = 100;
@@ -347,7 +346,7 @@ game::v3::Loader::loadShipXY(game::map::Universe& univ, afl::io::Stream& file, a
 void
 game::v3::Loader::loadShips(game::map::Universe& univ, afl::io::Stream& file, int count, LoadMode mode, bool remapExplore, PlayerSet_t source) const
 {
-    m_log.write(LogListener::Debug, LOG_NAME, afl::string::Format(m_translator("Loading %d ship%!1{s%}..."), count));
+    m_log.write(LogListener::Debug, LOG_NAME, Format(m_translator("Loading %d ship%!1{s%}..."), count));
     Reverter* pReverter = dynamic_cast<Reverter*>(univ.getReverter());
     while (count > 0) {
         gt::Ship rawShip;
@@ -356,7 +355,7 @@ game::v3::Loader::loadShips(game::map::Universe& univ, afl::io::Stream& file, in
         const int shipId = rawShip.shipId;
         map::Ship* s = univ.ships().get(shipId);
         if (!s) {
-            throw afl::except::FileFormatException(file, afl::string::Format(m_translator("Invalid ship Id #%d"), shipId));
+            throw afl::except::FileFormatException(file, Format(m_translator("Invalid ship Id #%d"), shipId));
         }
 
         // Unpack the ship
@@ -380,7 +379,7 @@ void
 game::v3::Loader::loadTargets(game::map::Universe& univ, afl::io::Stream& file, int count, TargetFormat fmt, PlayerSet_t source, int turnNumber) const
 {
     // ex game/load.cc:loadTargets, ccmain.pas:LoadTargets, ccmain.pas:LoadTargetFile
-    m_log.write(LogListener::Debug, LOG_NAME, afl::string::Format(m_translator("Loading %d visual contact%!1{s%}..."), count));
+    m_log.write(LogListener::Debug, LOG_NAME, Format(m_translator("Loading %d visual contact%!1{s%}..."), count));
     while (count > 0) {
         gt::ShipTarget target;
         file.fullRead(afl::base::fromObject(target));
@@ -403,7 +402,7 @@ game::v3::Loader::addTarget(game::map::Universe& univ, const game::v3::structure
     const int shipId = target.shipId;
     map::Ship* s = univ.ships().get(shipId);
     if (!s) {
-        m_log.write(LogListener::Warn, LOG_NAME, afl::string::Format(m_translator("Invalid ship Id #%d for visual contact. Target will be ignored"), shipId));
+        m_log.write(LogListener::Warn, LOG_NAME, Format(m_translator("Invalid ship Id #%d for visual contact. Target will be ignored"), shipId));
     } else {
         // Convert to message information
         namespace gp = game::parser;
@@ -434,7 +433,7 @@ void
 game::v3::Loader::loadKoreMinefields(game::map::Universe& univ, afl::io::Stream& file, int count, int player, int turnNumber) const
 {
     // ex game/load.cc:loadKoreMinefields
-    m_log.write(LogListener::Debug, LOG_NAME, afl::string::Format(m_translator("Loading up to %d minefield%!1{s%}..."), count));
+    m_log.write(LogListener::Debug, LOG_NAME, Format(m_translator("Loading up to %d minefield%!1{s%}..."), count));
 
     // We're loading a KORE file, so all minefields for this player are known.
     game::map::MinefieldType& ty = univ.minefields();
@@ -472,14 +471,14 @@ void
 game::v3::Loader::loadKoreIonStorms(game::map::Universe& univ, afl::io::Stream& file, int count) const
 {
     // ex game/load.cc:loadKoreIonStorms
-    m_log.write(LogListener::Debug, LOG_NAME, afl::string::Format(m_translator("Loading up to %d ion storm%!1{s%}..."), count));
+    m_log.write(LogListener::Debug, LOG_NAME, Format(m_translator("Loading up to %d ion storm%!1{s%}..."), count));
     for (int i = 1; i <= count; ++i) {
         gt::KoreStorm st;
         file.fullRead(afl::base::fromObject(st));
         if (st.voltage > 0 && st.radius > 0) {
             game::map::IonStorm* s = univ.ionStorms().get(i);
             if (!s) {
-                m_log.write(LogListener::Warn, LOG_NAME, afl::string::Format(m_translator("Invalid ion storm Id #%d. Storm will be ignored"), i));
+                m_log.write(LogListener::Warn, LOG_NAME, Format(m_translator("Invalid ion storm Id #%d. Storm will be ignored"), i));
             } else {
                 s->setPosition(game::map::Point(st.x, st.y));
                 s->setRadius(st.radius);
@@ -496,7 +495,7 @@ void
 game::v3::Loader::loadKoreExplosions(game::map::Universe& univ, afl::io::Stream& file, int count) const
 {
     // ex game/load.cc:loadKoreExplosions
-    m_log.write(LogListener::Debug, LOG_NAME, afl::string::Format(m_translator("Loading up to %d explosion%!1{s%}..."), count));
+    m_log.write(LogListener::Debug, LOG_NAME, Format(m_translator("Loading up to %d explosion%!1{s%}..."), count));
 
     for (int i = 1; i <= count; ++i) {
         gt::KoreExplosion kx;
@@ -514,7 +513,7 @@ game::v3::Loader::loadInbox(game::msg::Inbox& inbox, afl::io::Stream& file, int 
 {
     InboxFile parser(file, m_charset, m_translator);
     const size_t n = parser.getNumMessages();
-    m_log.write(LogListener::Debug, LOG_NAME, afl::string::Format(m_translator("Loading %d incoming message%!1{s%}..."), n));
+    m_log.write(LogListener::Debug, LOG_NAME, Format(m_translator("Loading %d incoming message%!1{s%}..."), n));
     for (size_t i = 0; i < n; ++i) {
         String_t msgText(parser.loadMessage(i));
         int msgTurn = turn;
@@ -531,7 +530,7 @@ game::v3::Loader::loadBattles(game::Turn& turn, afl::io::Stream& file, const gam
     afl::base::Ptr<game::vcr::classic::Database> db = new game::vcr::classic::Database();
     db->load(file, config, m_charset);
     if (db->getNumBattles() != 0) {
-        m_log.write(LogListener::Debug, LOG_NAME, afl::string::Format(m_translator("Loaded %d combat recording%!1{s%}..."), db->getNumBattles()));
+        m_log.write(LogListener::Debug, LOG_NAME, Format(m_translator("Loaded %d combat recording%!1{s%}..."), db->getNumBattles()));
         turn.setBattles(db);
     }
 }
@@ -545,7 +544,7 @@ game::v3::Loader::loadFlakBattles(game::Turn& turn, afl::io::Directory& gameDir,
         return;
     }
 
-    String_t fileName = afl::string::Format("flak%d.dat", playerNr);
+    String_t fileName = Format("flak%d.dat", playerNr);
     afl::base::Ptr<afl::io::Stream> s = gameDir.openFileNT(fileName, FileSystem::OpenRead);
     if (s.get() == 0) {
         // No FLAK combat
@@ -556,11 +555,11 @@ game::v3::Loader::loadFlakBattles(game::Turn& turn, afl::io::Directory& gameDir,
     try {
         db->load(*s, m_charset, m_translator);
         if (db->getTimestamp() != turn.getTimestamp()) {
-            m_log.write(LogListener::Warn, LOG_NAME, afl::string::Format(m_translator("%s is from a different turn. File will be ignored."), fileName));
+            m_log.write(LogListener::Warn, LOG_NAME, Format(m_translator("%s is from a different turn. File will be ignored."), fileName));
             return;
         }
         if (db->getNumBattles() != 0) {
-            m_log.write(LogListener::Debug, LOG_NAME, afl::string::Format(m_translator("Loaded %d combat recording%!1{s%} (FLAK)..."), db->getNumBattles()));
+            m_log.write(LogListener::Debug, LOG_NAME, Format(m_translator("Loaded %d combat recording%!1{s%} (FLAK)..."), db->getNumBattles()));
             turn.setBattles(db);
         }
     }
@@ -608,13 +607,13 @@ game::v3::Loader::loadPConfig(Root& root, afl::io::Stream& pconfig, afl::base::P
     parser.setCharsetNew(m_charset.clone());
 
     // Load pconfig.src (mandatory)
-    m_log.write(LogListener::Info, LOG_NAME, afl::string::Format(m_translator("Reading configuration from %s..."), pconfig.getName()));
+    m_log.write(LogListener::Info, LOG_NAME, Format(m_translator("Reading configuration from %s..."), pconfig.getName()));
     parser.setSection("phost", true);
     parser.parseFile(pconfig);
 
     // Load shiplist.txt (optional)
     if (shiplist.get() != 0) {
-        m_log.write(LogListener::Info, LOG_NAME, afl::string::Format(m_translator("Reading configuration from %s..."), shiplist->getName()));
+        m_log.write(LogListener::Info, LOG_NAME, Format(m_translator("Reading configuration from %s..."), shiplist->getName()));
         parser.setSection("phost", false);
         parser.parseFile(*shiplist);
     }
@@ -626,7 +625,7 @@ game::v3::Loader::loadPConfig(Root& root, afl::io::Stream& pconfig, afl::base::P
     HostVersion& host = root.hostVersion();
     if (host.getKind() == HostVersion::Unknown) {
         host.set(HostVersion::PHost, DEFAULT_PHOST_VERSION);
-        m_log.write(LogListener::Info, LOG_NAME, afl::string::Format(m_translator("Host version not known, assuming %s"), host.toString()));
+        m_log.write(LogListener::Info, LOG_NAME, Format(m_translator("Host version not known, assuming %s"), host.toString()));
     }
 }
 
@@ -635,12 +634,12 @@ game::v3::Loader::loadHConfig(Root& root, afl::io::Stream& hconfig, game::config
 {
     // ex game/config.cc:loadHConfig, Config::assignFromHConfigImage
     if (hconfig.getSize() > 10*sizeof(gt::HConfig)) {
-        // FIXME: log only?
-        throw afl::except::FileFormatException(hconfig, m_translator("File has invalid size"));
+        m_log.write(LogListener::Warn, LOG_NAME, Format("%s: %s", hconfig.getName(), m_translator("File has invalid size")));
+        return;
     }
 
     // Read hconfig
-    m_log.write(LogListener::Info, LOG_NAME, afl::string::Format(m_translator("Reading configuration from %s..."), hconfig.getName()));
+    m_log.write(LogListener::Info, LOG_NAME, Format(m_translator("Reading configuration from %s..."), hconfig.getName()));
 
     gt::HConfig image;
     size_t size = hconfig.read(afl::base::fromObject(image));
@@ -653,7 +652,7 @@ game::v3::Loader::loadHConfig(Root& root, afl::io::Stream& hconfig, game::config
     HostVersion& host = root.hostVersion();
     if (host.getKind() == HostVersion::Unknown) {
         host.set(HostVersion::Host, DEFAULT_HOST_VERSION);
-        m_log.write(LogListener::Info, LOG_NAME, afl::string::Format(m_translator("Host version not known, assuming %s"), host.toString()));
+        m_log.write(LogListener::Info, LOG_NAME, Format(m_translator("Host version not known, assuming %s"), host.toString()));
     }
 }
 
@@ -676,7 +675,7 @@ game::v3::Loader::loadRaceMapping(Root& root, afl::io::Stream& file, game::confi
         HostVersion& host = root.hostVersion();
         if (host.getKind() == HostVersion::Unknown) {
             host.set(HostVersion::SRace, DEFAULT_HOST_VERSION);
-            m_log.write(LogListener::Info, LOG_NAME, afl::string::Format(m_translator("Host version not known, assuming %s"), host.toString()));
+            m_log.write(LogListener::Info, LOG_NAME, Format(m_translator("Host version not known, assuming %s"), host.toString()));
         }
     }
 }
@@ -686,7 +685,6 @@ game::v3::Loader::loadCommonFiles(afl::io::Directory& gameDir, afl::io::Director
 {
     // xyplan.dat
     // ex ccload.pas:LoadPlanetXY
-    // FIXME: PCC1 shows a warning if there's a possible conflict between xyplan.dat/xyplanX.dat
     {
         afl::base::Ptr<Stream> file = gameDir.openFileNT(Format("xyplan%d.dat", player), FileSystem::OpenRead);
         if (file.get() == 0) {
@@ -769,8 +767,7 @@ game::v3::Loader::loadResult(Turn& turn, const Root& root, Game& game, afl::io::
         loadKoreMinefields(turn.universe(), file, 500, player, turn.getTurnNumber());
         loadKoreIonStorms(turn.universe(), file, 50);
         loadKoreExplosions(turn.universe(), file, 50);
-//         player_racenames.load(s); /* FIXME: configurable? */
-//         host_racenames = player_racenames;
+        // No need to load race names. Those have been unpacked by AttachmentUnpacker if user wants it.
         file.setPos(pos + 500*8+600+50*4+682);
         loadUfos(turn.universe(), file, 1, 100);
 
@@ -1070,9 +1067,6 @@ game::v3::Loader::loadConfiguration(Root& root, afl::io::Directory& dir)
 {
     game::config::HostConfiguration& config = root.hostConfiguration();
     config.setDefaultValues();
-
-    // FIXME: PCC1 shows warning if fewer than 70 pconfig keys
-    // FIXME: PCC1 shows warning if both PCONFIG.SRC and FRIDAY.DAT
 
     // Check pconfig.src
     afl::base::Ptr<afl::io::Stream> file = dir.openFileNT("pconfig.src", FileSystem::OpenRead);
