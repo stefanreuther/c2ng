@@ -89,7 +89,7 @@ game::browser::TestApplet::run(util::Application& app, afl::sys::Environment::Co
 
     Client client;
     Thread clientThread("http", client);
-    client.setNewConnectionProvider(new util::ConnectionProvider(client, m_networkStack));
+    client.setNewConnectionProvider(new util::ConnectionProvider(client, m_networkStack, log, tx));
     clientThread.start();
     Manager httpManager(client);
 

@@ -14,6 +14,8 @@
 #include "afl/net/internalnetworkstack.hpp"
 #include "afl/net/protocolhandlerfactory.hpp"
 #include "afl/net/server.hpp"
+#include "afl/string/nulltranslator.hpp"
+#include "afl/sys/log.hpp"
 #include "afl/sys/thread.hpp"
 #include "afl/test/testrunner.hpp"
 
@@ -25,6 +27,8 @@ using afl::net::Url;
 using afl::net::http::Client;
 using afl::net::http::Manager;
 using afl::net::http::SimpleDownloadListener;
+using afl::string::NullTranslator;
+using afl::sys::Log;
 using afl::sys::Thread;
 
 /* Simple smoke test: pass a single HTTP transaction through our ConnectionProvider */
@@ -32,6 +36,8 @@ AFL_TEST("util.ConnectionProvider", a)
 {
     Ref<InternalNetworkStack> net = InternalNetworkStack::create();
     Name name("host", "444");
+    Log log;
+    NullTranslator tx;
 
     // Server side
     class DispatcherImpl : public afl::net::http::Dispatcher {
@@ -52,7 +58,7 @@ AFL_TEST("util.ConnectionProvider", a)
 
     // Client side including object under test
     Client client;
-    client.setNewConnectionProvider(new util::ConnectionProvider(client, *net));
+    client.setNewConnectionProvider(new util::ConnectionProvider(client, *net, log, tx));
     Thread clientThread("Client", client);
 
     // Start

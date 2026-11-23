@@ -8,11 +8,20 @@
 #include "afl/net/securenetworkstack.hpp"
 #include "afl/string/messages.hpp"
 #include "afl/sys/mutexguard.hpp"
+#include "afl/string/format.hpp"
 
-util::ConnectionProvider::ConnectionProvider(afl::net::http::Client& client, afl::net::NetworkStack& stack)
+namespace {
+    const char*const LOG_NAME = "util.ConnectionProvider";
+}
+
+using afl::string::Format;
+
+util::ConnectionProvider::ConnectionProvider(afl::net::http::Client& client, afl::net::NetworkStack& stack, afl::sys::LogListener& log, afl::string::Translator& tx)
     : m_client(client),
       m_networkStack(stack),
       m_secureNetworkStack(),
+      m_log(log),
+      m_translator(tx),
       m_wake(0),
       m_mutex(),
       m_stop(false),
@@ -38,7 +47,7 @@ util::ConnectionProvider::run()
         m_secureNetworkStack.reset(new afl::net::SecureNetworkStack(m_networkStack));
     }
     catch (std::exception& e) {
-        // FIXME: log it
+        m_log.write(afl::sys::LogListener::Warn, LOG_NAME, m_translator("Unable to set up HTTPS support"), e);
     }
     while (1) {
         // Wait for something to happen
@@ -91,12 +100,14 @@ util::ConnectionProvider::tryConnect(afl::net::NetworkStack& stack, const afl::n
     }
     catch (std::exception& e) {
         // Regular failure case
+        m_log.write(afl::sys::LogListener::Warn, LOG_NAME, Format(m_translator("Unable to connect to %s"), name.toString()), e);
         m_client.cancelRequestsByTarget(name, scheme,
                                         afl::net::http::ClientRequest::ConnectionFailed,
                                         e.what());
     }
     catch (...) {
         // Irregular failure case; avoid that exceptions kill the thread
+        m_log.write(afl::sys::LogListener::Warn, LOG_NAME, Format(m_translator("Unable to connect to %s"), name.toString()));
         m_client.cancelRequestsByTarget(name, scheme,
                                         afl::net::http::ClientRequest::ConnectionFailed,
                                         afl::string::Messages::unknownError());

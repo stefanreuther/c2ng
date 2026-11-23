@@ -600,7 +600,7 @@ client::Application::appMain(gfx::Engine& engine)
     log().write(afl::sys::Log::Debug, LOG_NAME, translator()("Starting network..."));
     afl::net::http::Client client;
     afl::sys::Thread clientThread("http", client);
-    client.setNewConnectionProvider(new util::ConnectionProvider(client, net));
+    client.setNewConnectionProvider(new util::ConnectionProvider(client, net, log(), translator()));
     clientThread.start();
     afl::net::http::Manager httpManager(client);
 
