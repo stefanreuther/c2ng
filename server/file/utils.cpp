@@ -11,11 +11,13 @@
 #include "afl/io/directoryentry.hpp"
 #include "afl/io/inflatetransform.hpp"
 #include "afl/io/transformreaderstream.hpp"
+#include "server/common/util.hpp"
 #include "server/errors.hpp"
 #include "server/file/directoryhandler.hpp"
 
 using server::file::DirectoryHandler;
 using server::file::ReadOnlyDirectoryHandler;
+using server::common::splitExtension;
 
 namespace {
     /** Comparator for DirectoryHandler::Info; sort by name. */
@@ -23,26 +25,6 @@ namespace {
         bool operator()(const DirectoryHandler::Info& a, const DirectoryHandler::Info& b)
             { return a.name < b.name; }
     };
-
-    /** Split extension off a file name.
-        \param fullName [in] Full file name (without directory etc.)
-        \param ext      [in] Expected extension
-        \param baseName [out] Basename
-        \retval true Extension matched, baseName has been set
-        \retval false Extension did not match */
-    bool splitExtension(const String_t& fullName, const char* ext, String_t& baseName)
-    {
-        // FIXME: duplicated in server/host/exporter.cpp
-        size_t n = std::strlen(ext);
-        if (fullName.size() > n) {
-            size_t splitPoint = fullName.size() - n;
-            if (fullName.compare(splitPoint, n, ext, n) == 0) {
-                baseName.assign(fullName, 0, splitPoint);
-                return true;
-            }
-        }
-        return false;
-    }
 
     /** Copy a file.
         \param out Output directory

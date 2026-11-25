@@ -15,19 +15,21 @@
 #include "afl/net/redis/stringfield.hpp"
 #include "afl/string/format.hpp"
 #include "afl/sys/time.hpp"
+#include "server/common/util.hpp"
 #include "server/file/clientdirectoryhandler.hpp"
 #include "server/file/filesystemhandler.hpp"
 #include "server/file/utils.hpp"
 #include "server/host/game.hpp"
 #include "server/host/root.hpp"
-#include "server/interface/filebaseclient.hpp"
 #include "server/interface/baseclient.hpp"
+#include "server/interface/filebaseclient.hpp"
 
 using afl::base::Ptr;
 using afl::base::Ref;
 using afl::io::Directory;
 using afl::io::DirectoryEntry;
 using afl::string::Format;
+using server::common::splitExtension;
 
 namespace {
     const char*const LOG_NAME = "host.export";
@@ -53,25 +55,6 @@ namespace {
     {
         server::file::FileSystemHandler handler(fs, fsDirName);
         removeDirectoryContent(handler);
-    }
-
-    /** Split extension off a file name.
-        \param fullName [in] Full file name (without directory etc.)
-        \param ext      [in] Expected extension
-        \param baseName [out] Basename
-        \retval true Extension matched, baseName has been set
-        \retval false Extension did not match */
-    bool splitExtension(const String_t& fullName, const char* ext, String_t& baseName)
-    {
-        size_t n = std::strlen(ext);
-        if (fullName.size() > n) {
-            size_t splitPoint = fullName.size() - n;
-            if (fullName.compare(splitPoint, n, ext, n) == 0) {
-                baseName.assign(fullName, 0, splitPoint);
-                return true;
-            }
-        }
-        return false;
     }
 }
 

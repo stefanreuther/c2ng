@@ -10,6 +10,12 @@
 
 namespace server { namespace talk { namespace render {
 
+    /** Render a message subject.
+        @param s Subject
+        @return text to show to user */
+    String_t renderSubject(const String_t s);
+
+
     /** Render node as plaintext.
 
         This function is mainly used for generating abstracts.

@@ -8,6 +8,7 @@
 #include "afl/test/testrunner.hpp"
 
 using server::talk::render::renderPlainText;
+using server::talk::render::renderSubject;
 using server::talk::TextNode;
 
 namespace {
@@ -34,6 +35,17 @@ namespace {
         virtual afl::base::Optional<String_t> parseUserLink(String_t text) const
             { if (text == "bad_user") { return afl::base::Nothing; } else { return String_t("u"); } }
     };
+}
+
+/** renderSubject variations. */
+AFL_TEST("server.talk.render.TextRenderer:renderSubject", a)
+{
+    a.checkEqual("01", renderSubject("text"), "text");
+    a.checkEqual("02", renderSubject(""), "(no subject)");
+    a.checkEqual("03", renderSubject("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"),    "xxxxxxxxxxxxxxxxxxxxxxxxxxxx...");
+    a.checkEqual("04", renderSubject("aaaa aaaa aaaa aaaa aaaa aaaa aaaa aaaa"),     "aaaa aaaa aaaa aaaa aaaa aaa...");
+    a.checkEqual("05", renderSubject("aaaaa aaaaa aaaaa aaaa aaaa aaaa aaaa aaaa"),  "aaaaa aaaaa aaaaa aaaa aaaa...");
+    a.checkEqual("06", renderSubject("aaaaa aaaaa aaaaa aaaa \xef\x82\x82\x82\x82\x82\x82\x82"),  "aaaaa aaaaa aaaaa aaaa...");
 }
 
 /** Render plaintext. */

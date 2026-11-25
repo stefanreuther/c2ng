@@ -14,6 +14,14 @@ namespace server { namespace common {
         @return Simplified name: lowercased, runs of invalid characters replaced by '_' */
     String_t simplifyUserName(const String_t s);
 
+    /** Split extension off a file name.
+        @param fullName [in] Full file name (without directory etc.)
+        @param ext      [in] Expected extension
+        @param baseName [out] Basename
+        @retval true Extension matched, baseName has been set
+        @retval false Extension did not match */
+    bool splitExtension(const String_t& fullName, const char* ext, String_t& baseName);
+
 } }
 
 #endif

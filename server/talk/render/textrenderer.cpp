@@ -13,24 +13,7 @@
 namespace {
     using server::talk::LinkParser;
     using server::talk::Root;
-
-    String_t hackSubject(const String_t s)
-    {
-        if (s.empty()) {
-            return "(no subject)";
-        } else if (s.size() > 30) {
-            size_t i = 28;
-            while (i > 0 && (s[i-1] == ' ' || afl::charset::Utf8::isContinuationByte(s[i]))) {
-                // Yes, this is intended to check i-1 for spaces, and i for continuation:
-                // - if [i-1] is a space, remove it
-                // - if [i] is a continuation, we must at least remove [i-1] to not leave a partial rune
-                --i;
-            }
-            return String_t(s, 0, i) + "...";
-        } else {
-            return s;
-        }
-    }
+    using server::talk::render::renderSubject;
 
     String_t makeGameName(const String_t& text, const LinkParser& lp)
     {
@@ -56,7 +39,7 @@ namespace {
     {
         afl::base::Optional<LinkParser::Result_t> r = lp.parseMessageLink(text);
         if (const LinkParser::Result_t* p = r.get()) {
-            return hackSubject(p->second);
+            return renderSubject(p->second);
         } else {
             return text;
         }
@@ -66,12 +49,31 @@ namespace {
     {
         afl::base::Optional<LinkParser::Result_t> r = lp.parseTopicLink(text);
         if (const LinkParser::Result_t* p = r.get()) {
-            return hackSubject(p->second);
+            return renderSubject(p->second);
         } else {
             return text;
         }
     }
 
+}
+
+String_t
+server::talk::render::renderSubject(const String_t s)
+{
+    if (s.empty()) {
+        return "(no subject)";
+    } else if (s.size() > 30) {
+        size_t i = 28;
+        while (i > 0 && (s[i-1] == ' ' || afl::charset::Utf8::isContinuationByte(s[i]))) {
+            // Yes, this is intended to check i-1 for spaces, and i for continuation:
+            // - if [i-1] is a space, remove it
+            // - if [i] is a continuation, we must at least remove [i-1] to not leave a partial rune
+            --i;
+        }
+        return String_t(s, 0, i) + "...";
+    } else {
+        return s;
+    }
 }
 
 String_t
