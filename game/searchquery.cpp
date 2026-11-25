@@ -1,10 +1,6 @@
 /**
   *  \file game/searchquery.cpp
   *  \brief Class game::SearchQuery
-  *
-  *  FIXME: as of 20190710, the code this generates swallows all exceptions.
-  *  PCC1/PCC2 capture error messages and try to identify a common one
-  *  (i.e. "Unknown identifier: MISION").
   */
 
 #include <memory>
@@ -45,21 +41,30 @@ namespace {
 
     /** Bottom half of a 'Try xxx' instruction.
         \param[out] bco Target BCO
-        \param[in] catchLabel result of startTry() */
-    void endTry(interpreter::BytecodeObject& bco, BytecodeObject::Label_t catchLabel)
+        \param[in] catchLabel result of startTry()
+        \param[in] trackError true to report error for user */
+    void endTry(interpreter::BytecodeObject& bco, BytecodeObject::Label_t catchLabel, bool trackError)
     {
-        // This is almost the regular 'Try xxx' sequence.
-        // However, we don't preserve the error.
+        // With trackError=true, this is the regular 'Try xxx' sequence,
+        // and we save the error in SYSTEM.ERR, which CCUI$Search catches.
+        // (PCC1 does the same, catching the error in FPError_Last)
+        // trackError=false ignores the error, used with internally-created code
+        // that cannot generate useful error messages (in particular, the code will
+        // test properties ID, NAME, COMMENT that will not exist for every object).
         //     suncatch
         //     j L2
         //   L1:
-        //     drop 1       (would normally be 'popvar SYSTEM.ERR')
+        //     popvar SYSTEM.ERR || sdrop 1
         //   L2:
         BytecodeObject::Label_t endLabel = bco.makeLabel();
         bco.addInstruction(Opcode::maSpecial, Opcode::miSpecialUncatch, 0);
         bco.addJump(Opcode::jAlways, endLabel);
         bco.addLabel(catchLabel);
-        bco.addInstruction(Opcode::maStack, Opcode::miStackDrop, 1);
+        if (trackError) {
+            bco.addInstruction(Opcode::maPop, Opcode::sNamedVariable, bco.addName("SYSTEM.ERR"));
+        } else {
+            bco.addInstruction(Opcode::maStack, Opcode::miStackDrop, 1);
+        }
         bco.addLabel(endLabel);
     }
 
@@ -94,7 +99,7 @@ namespace {
         bco.addInstruction(Opcode::maUnary, interpreter::unIsEmpty, 0);
         bco.addInstruction(Opcode::maUnary, interpreter::unNot, 0);
         bco.addInstruction(Opcode::maSpecial, Opcode::miSpecialReturn, 1);
-        endTry(bco, catchLabel);
+        endTry(bco, catchLabel, false);
 
         // Return true if we do not have an Owner attribute.
         // This applies to Ufos and Ion Storms.
@@ -120,7 +125,7 @@ namespace {
             bco.addPushLiteral(&iv);
             bco.addInstruction(Opcode::maBinary, interpreter::biCompareEQ_NC, 0);
             checkMatch(bco);
-            endTry(bco, catchLabel);
+            endTry(bco, catchLabel, false);
         }
 
         // Match name:
@@ -131,7 +136,7 @@ namespace {
         bco.addPushLiteral(&sv);
         bco.addInstruction(Opcode::maBinary, interpreter::biFindStr_NC, 0);
         checkMatch(bco);
-        endTry(bco, catchLabel);
+        endTry(bco, catchLabel, false);
 
         // Match comment:
         //   Try If InStr(obj->Comment, <word>) Then Return True
@@ -140,7 +145,7 @@ namespace {
         bco.addPushLiteral(&sv);
         bco.addInstruction(Opcode::maBinary, interpreter::biFindStr_NC, 0);
         checkMatch(bco);
-        endTry(bco, catchLabel);
+        endTry(bco, catchLabel, false);
     }
 
     /** Compile a "match expression" query.
@@ -171,7 +176,7 @@ namespace {
 
         checkMatch(bco);
         bco.addInstruction(Opcode::maSpecial, Opcode::miSpecialEndWith, 0);
-        endTry(bco, catchLabel);
+        endTry(bco, catchLabel, true);
     }
 
     /** Compile a "match location" query.
@@ -194,7 +199,7 @@ namespace {
         bco.addInstruction(Opcode::maPush, Opcode::sNamedShared, bco.addName("OBJECTISAT"));
         bco.addInstruction(Opcode::maIndirect, Opcode::miIMLoad, 3);
         bco.addInstruction(Opcode::maSpecial, Opcode::miSpecialReturn, 1);
-        endTry(bco, catchLabel);
+        endTry(bco, catchLabel, false);
     }
 }
 

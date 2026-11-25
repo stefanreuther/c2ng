@@ -1289,7 +1289,7 @@ EndSub
 % This function must not throw; throw means irregular failure with scary error message
 % @since PCC2 2.40.7
 Function CCUI$Search(flags, match)
-  Dim obj, own, result, hasObjects=0
+  Dim obj, own, result, hasObjects=0, System.Err
   result := ReferenceList()
   own := (InStr(flags, 'm'))
 
@@ -1345,7 +1345,7 @@ Function CCUI$Search(flags, match)
   % If we have no results, check why
   If Dim(result->Objects)=0 Then
     If Not hasObjects Then Return Translate("There are no objects of the requested kind.")
-    % FIXME: deal with runtime errors from e.g. misspelled property names, and report those to north side
+    If System.Err Then Return System.Err
   EndIf
 
   Return result
