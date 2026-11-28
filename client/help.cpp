@@ -113,9 +113,21 @@ client::loadHelpPage(game::Session& session,
                 Parser(rdr).parseNodes(result);
 
                 // Add origin reference
-                if (n != 1 || nodes[i]->file.origin != "(PCC2)") {
-                    // FIXME: custom tag, renders as right-justified + small + faded
-                    result.pushBackNew(makeTextInTag("p-info", afl::string::Format(tx("from %s"), fs.getFileName(fileName))));
+                const String_t& origin = nodes[i]->file.origin;
+                if (n != 1 || !origin.empty()) {
+                    // Let's use the same format as for script manual origin references:
+                    //   <p><font color="dim"><small>(from interpreter/statementcompiler.cpp:747)</small></font></p>
+                    // For plugins, we show the plugin ID as origin.
+                    // An empty origin means this file was added by a script outside a plugin, so we show the file name.
+                    std::auto_ptr<Node> p(makeTextInTag("small", afl::string::Format(tx("(from %s)"), origin.empty() ? fs.getFileName(fileName) : origin)));
+                    std::auto_ptr<TagNode> pp(new TagNode("font"));
+                    pp->setAttribute("color", "dim");
+                    pp->addNewChild(p.release());
+
+                    std::auto_ptr<TagNode> ppp(new TagNode("p"));
+                    ppp->addNewChild(pp.release());
+
+                    result.pushBackNew(ppp.release());
                 }
             }
         }

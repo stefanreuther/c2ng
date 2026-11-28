@@ -363,9 +363,10 @@ namespace {
     PluginContext findPluginContext(RequestLink1 link)
     {
         // ex getPluginContext(IntExecutionContext& exc)
+        // Default is all-empty. This used to be name="Script".
+        // The name is shown on help pages, where empty makes more sense
+        // to allow the renderer to distinguish plugin help from others.
         PluginContext result;
-        result.name = "Script";
-        result.directory = "";
 
         const afl::container::PtrVector<interpreter::Context>& ctxs = link.getProcess().getContexts();
         for (size_t i = ctxs.size(); i > 0; --i) {
