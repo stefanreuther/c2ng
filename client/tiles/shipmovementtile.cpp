@@ -39,21 +39,14 @@ namespace {
                          const game::spec::ShipList& shipList,
                          int eta)
     {
-        // FIXME: similar function in ShipPredictor.
-        // FIXME: use Hull::getCloakFuelUsage, make separate function
-        if (shipList.missions().isMissionCloaking(ship.getMission().orElse(0), ship.getRealOwner().orElse(0), config)
+        const int owner = ship.getRealOwner().orElse(0);
+        if (shipList.missions().isMissionCloaking(ship.getMission().orElse(0), owner, config)
             && (ship.hasSpecialFunction(BasicHullFunction::Cloak, scoreDefinitions, shipList, config)
                 || ship.hasSpecialFunction(BasicHullFunction::HardenedCloak, scoreDefinitions, shipList, config))
             && !ship.hasSpecialFunction(BasicHullFunction::AdvancedCloak, scoreDefinitions, shipList, config))
         {
             if (game::spec::Hull* h = shipList.hulls().get(ship.getHull().orElse(0))) {
-                // Regular cloaking that burns fuel
-                // PHost/HOST 3.22.20 formula
-                const int cfb = config[config.CloakFuelBurn](ship.getRealOwner().orElse(0));
-                int fuel = h->getMass() * cfb / 100;
-                if (fuel < cfb) {
-                    fuel = cfb;
-                }
+                int fuel = h->getCloakFuelUsage(owner, config);
                 if (eta != 0) {
                     fuel *= eta;
                 }
@@ -71,10 +64,9 @@ namespace {
                         const game::spec::ShipList& shipList,
                         int eta)
     {
-        // FIXME: use Hull::getTurnFuelUsage
         const game::spec::Hull* hull = shipList.hulls().get(ship.getHull().orElse(0));
         int fuel = (hull != 0
-                    ? (int32_t(config[config.FuelUsagePerTurnFor100KT](ship.getRealOwner().orElse(0))) * hull->getMass() + 99) / 100
+                    ? hull->getTurnFuelUsage(ship.getRealOwner().orElse(0), false, config)
                     : 0);
         if (eta != 0) {
             fuel *= eta;
@@ -281,9 +273,11 @@ client::tiles::ShipMovementTile::attach(game::proxy::ObjectObserver& oop)
                     // Load
                     int towee_mass = 0;
                     if (sh->getMission().orElse(0) == game::spec::Mission::msn_Tow) {
-                        // FIXME: self-tow?
-                        if (game::map::Ship* towee = g->viewpointTurn().universe().ships().get(sh->getMissionParameter(game::TowParameter).orElse(0))) {
-                            towee->getMass(*shipList).get(towee_mass);
+                        int toweeId = sh->getMissionParameter(game::TowParameter).orElse(0);
+                        if (toweeId != sh->getId()) {
+                            if (game::map::Ship* towee = g->viewpointTurn().universe().ships().get(toweeId)) {
+                                towee->getMass(*shipList).get(towee_mass);
+                            }
                         }
                     }
                     job->data.text[Data::EngineLoad] = afl::string::Format(tx("%d kt"), root->userConfiguration().formatNumber(sh->getMass(*shipList).orElse(0) + towee_mass));
