@@ -1053,7 +1053,8 @@ void
 BuildStructuresDialog::onTaxes()
 {
     client::dialogs::doTaxationDialog(m_planetId,
-                                      m_status.buildings[game::MineBuilding].have + m_status.buildings[game::FactoryBuilding].have,
+                                      m_status.buildings[game::MineBuilding].have,
+                                      m_status.buildings[game::FactoryBuilding].have,
                                       m_root, m_translator, m_gameSender);
 }
 

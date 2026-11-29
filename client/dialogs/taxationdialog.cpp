@@ -461,7 +461,7 @@ TaxationWidget::TaxationWidget(afl::base::Deleter& del, afl::string::Translator&
     g1.add(*m_pInfo);
     add(g1);
 
-    add(del.addNew(new ui::Spacer())); // FIXME: this should not be needed
+    m_pTitle->setIsFlexible(true);
 
     ui::Group& g2 = del.addNew(new ui::Group(ui::layout::VBox::instance5));
     ui::widgets::Button& btnInc = del.addNew(new ui::widgets::Button("+", '+', root));
@@ -789,7 +789,8 @@ TaxationDialog::handleKey(util::Key_t key, int /*prefix*/)
  */
 void
 client::dialogs::doTaxationDialog(game::Id_t planetId,
-                                  afl::base::Optional<int> numBuildings,
+                                  afl::base::Optional<int> numMines,
+                                  afl::base::Optional<int> numFactories,
                                   ui::Root& root,
                                   afl::string::Translator& tx,
                                   util::RequestSender<game::Session> gameSender)
@@ -797,8 +798,10 @@ client::dialogs::doTaxationDialog(game::Id_t planetId,
     // ex doTaxation, pdata.pas:TaxRates
     // Set up proxy
     TaxationProxy proxy(root.engine().dispatcher(), gameSender, planetId);
-    if (const int* p = numBuildings.get()) {
-        proxy.setNumBuildings(*p);
+    if (const int* pm = numMines.get()) {
+        if (const int* pf = numFactories.get()) {
+            proxy.setNumBuildings(*pm + *pf);
+        }
     }
 
     // Check status
@@ -813,12 +816,11 @@ client::dialogs::doTaxationDialog(game::Id_t planetId,
     PlanetPredictorProxy ppProxy(root.engine().dispatcher(), gameSender, planetId);
     ppProxy.setNumTurns(NUM_TURNS);
     setTaxes(ppProxy, st);
-    if (const int* p = numBuildings.get()) {
-        // FIXME: we have to set buildings correctly but only have a sum here; split arbitrarily.
-        // This can indirectly affect predictions to a small extent (different decay behaviour).
-        int mines = *p/2;
-        ppProxy.setNumBuildings(game::MineBuilding, mines);
-        ppProxy.setNumBuildings(game::FactoryBuilding, *p - mines);
+    if (const int* p = numMines.get()) {
+        ppProxy.setNumBuildings(game::MineBuilding, *p);
+    }
+    if (const int* p = numFactories.get()) {
+        ppProxy.setNumBuildings(game::FactoryBuilding, *p);
     }
     PlanetPredictorProxy::Status ppStatus;
     ppProxy.getStatus(link, ppStatus);

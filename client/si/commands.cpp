@@ -1389,7 +1389,7 @@ client::si::IFCCChangeTaxes(game::Session& session, ScriptSide& si, RequestLink1
         virtual void handle(Control& ctl, RequestLink2 link)
             {
                 UserSide& iface = ctl.interface();
-                client::dialogs::doTaxationDialog(m_pid, afl::base::Nothing, ctl.root(), ctl.translator(), iface.gameSender());
+                client::dialogs::doTaxationDialog(m_pid, afl::base::Nothing, afl::base::Nothing, ctl.root(), ctl.translator(), iface.gameSender());
                 iface.continueProcess(link);
             }
      private:

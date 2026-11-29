@@ -15,12 +15,14 @@ namespace client { namespace dialogs {
 
     /** Taxation dialog.
         \param planetId      Planet Id to work on
-        \param numBuildings  Number of buildings (mines + factories) override
+        \param numMines      Number of mines override
+        \param numFactories  Number of factories override
         \param root          UI root
         \param tx            Translator
         \param gameSender    Game sender */
     void doTaxationDialog(game::Id_t planetId,
-                          afl::base::Optional<int> numBuildings,
+                          afl::base::Optional<int> numMines,
+                          afl::base::Optional<int> numFactories,
                           ui::Root& root,
                           afl::string::Translator& tx,
                           util::RequestSender<game::Session> gameSender);
