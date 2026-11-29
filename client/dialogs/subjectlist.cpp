@@ -5,6 +5,7 @@
 
 #include "client/dialogs/subjectlist.hpp"
 #include "client/downlink.hpp"
+#include "client/widgets/helpwidget.hpp"
 #include "game/proxy/configurationproxy.hpp"
 #include "gfx/context.hpp"
 #include "ui/draw.hpp"
@@ -101,12 +102,13 @@ namespace {
             IdFilter
         };
 
-        SubjectListDialog(game::proxy::MailboxProxy& proxy, ui::Root& root, const game::msg::Browser::Summary_t& summary, util::NumberFormatter fmt, afl::string::Translator& tx);
+        SubjectListDialog(game::proxy::MailboxProxy& proxy, util::RequestSender<game::Session>& gameSender, ui::Root& root, const game::msg::Browser::Summary_t& summary, util::NumberFormatter fmt, afl::string::Translator& tx);
         void run(size_t index);
 
      private:
         // Links
         game::proxy::MailboxProxy& m_proxy;
+        util::RequestSender<game::Session>& m_gameSender;
         ui::Root& m_root;
         afl::string::Translator& m_translator;
 
@@ -128,11 +130,13 @@ namespace {
  */
 
 SubjectListDialog::SubjectListDialog(game::proxy::MailboxProxy& proxy,
-                  ui::Root& root,
-                  const game::msg::Browser::Summary_t& summary,
-                  util::NumberFormatter fmt,
-                  afl::string::Translator& tx)
+                                     util::RequestSender<game::Session>& gameSender,
+                                     ui::Root& root,
+                                     const game::msg::Browser::Summary_t& summary,
+                                     util::NumberFormatter fmt,
+                                     afl::string::Translator& tx)
     : m_proxy(proxy),
+      m_gameSender(gameSender),
       m_root(root),
       m_translator(tx),
       m_list(summary, root, fmt),
@@ -162,10 +166,12 @@ SubjectListDialog::run(size_t index)
                                                 del.addNew(new ui::widgets::ScrollbarContainer(m_list, m_root))));
     win.add(m_options);
 
+    client::widgets::HelpWidget help(m_root, m_translator, m_gameSender, "pcc2:msgin");
     ui::widgets::StandardDialogButtons& buttons = del.addNew(new ui::widgets::StandardDialogButtons(m_root, m_translator));
+    buttons.addHelp(help);
     win.add(buttons);
+    win.add(help);
 
-    // FIXME: help
     ui::EventLoop loop(m_root);
     buttons.addStop(loop);
 
@@ -226,6 +232,6 @@ client::dialogs::doSubjectListDialog(game::proxy::MailboxProxy& proxy, ui::Root&
     util::NumberFormatter fmt = game::proxy::ConfigurationProxy(gameSender).getNumberFormatter(link);
 
     // Build dialog
-    SubjectListDialog dlg(proxy, root, sum, fmt, tx);
+    SubjectListDialog dlg(proxy, gameSender, root, sum, fmt, tx);
     dlg.run(index);
 }
