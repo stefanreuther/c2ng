@@ -222,7 +222,8 @@ Dialog::run()
     topGroup.add(rightGroup);
 
     ui::widgets::StandardDialogButtons& btn = del.addNew(new ui::widgets::StandardDialogButtons(m_root, m_translator));
-    // FIXME: help: ui::Widget& help = del.addNew(new client::widgets::HelpWidget(m_root, m_translator, m_gameSender, "?");
+    ui::Widget& help = del.addNew(new client::widgets::HelpWidget(m_root, m_translator, m_gameSender, "pcc2:buildammo"));
+    btn.addHelp(help);
 
     win.add(topGroup);
     win.add(del.addNew(new StaticText(m_translator("Total Cost"), SkinColor::Heading, "+", m_root.provider())));

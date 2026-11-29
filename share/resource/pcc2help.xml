@@ -773,7 +773,14 @@
         <ki key="A">Change ship's waypoint using <a href="pcc2:navchart">Navigation Chart</a>;</ki>
         <ki key="C"><a href="pcc2:cargo">Cargo transfer</a>;</ki>
         <ki key="D"><a href="pcc2:multicargo">Multi-ship cargo transfer</a>;</ki>
-        <ki key="B">Open menu listing starbase commands applicable to this ship;</ki>
+        <ki key="B">Open menu listing starbase commands applicable to this ship
+        <dl>
+          <di term="Starbase screen">Go to <a href="pcc2:basescreen">starbase screen</a>;</di>
+          <di term="Fix/recycle this ship">Have the starbase fix or recycle the ship;</di>
+          <di term="Build torpedoes/fighters"><a href="pcc2:buildammo">Build torpedoes/fighters</a> and load them onto the ship;</di>
+          <di term="Clone ship">Have the starbase clone this ship (build it normally if you can do so);</di>
+        </dl>
+        </ki>
         <ki key="R">Allow&#47;forbid&#47;drop remote control for this ship (PHost feature);</ki>
         <ki key="G">Give ship away (PHost feature);</ki>
         <ki key="S">Show ship <a href="pcc2:specsheet">specification sheet</a>;</ki>
@@ -1033,7 +1040,7 @@
         <ki key="Q"><a href="pcc2:queuemanager">Manage build queue</a>;</ki>
         <ki key="M">Change base mission;</ki>
         <ki key="R">Fix&#47;recycle a ship;</ki>
-        <ki key="A">Build torpedoes&#47;fighters.</ki>
+        <ki key="A"><a href="pcc2:buildammo">Build torpedoes&#47;fighters</a>.</ki>
       </kl>
 
       <p>The current ship build order will be shown on the control screen,
@@ -3148,6 +3155,35 @@
       <h2>Reference</h2>
       <dl>
         <di term="Keys:"> <kbd>Q</kbd> from <a href="pcc2:basescreen">starbase screen</a>.</di>
+      </dl>
+    </page>
+
+    <!-- Build ammo -->
+    <page id="pcc2:buildammo">
+      <h1>Build Torpedoes/Fighters</h1>
+
+      <p>This dialog allows you to build torpedoes or fighters.
+        When invoked from a starbase, allows you to build all types and put them into starbase storage
+        from where they can be loaded onto ships later.
+        Fighters (and, with appropriate configuration in PHost, torpedoes) will also aid the planet in combat.
+        When this function is invoked from a ship, only the ship's type can be built and loaded into the ship's cargo.</p>
+      <p>In any case, the starbase needs to have appropriate tech levels.
+        Minerals and money to build will be taken from the planet.</p>
+      <p>You cannot sell components.
+        However, PCC2 will let you undo building for torpedoes/fighters built this turn.</p>
+
+      <kl>
+        <ki key="+, -">Build/cancel one. With <a href="prefixarg">prefix</a>, build that many.
+          With <kbd>Ctrl</kbd>, build 100. With <kbd>Alt</kbd>, build as many as possible;</ki>
+        <ki key="&#x2191;, &#x2193;">Select type to build;</ki>
+        <ki key="Enter">Confirm;</ki>
+        <ki key="ESC">Cancel.</ki>
+      </kl>
+
+      <h2>Reference</h2>
+      <dl>
+        <di term="Keys:"> <kbd>A</kbd> from <a href="pcc2:basescreen">starbase screen</a>,
+          <kbd>B</kbd> menu from <a href="pcc2:shipscreen">ship screen</a>.</di>
       </dl>
     </page>
 
