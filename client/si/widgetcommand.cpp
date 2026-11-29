@@ -396,12 +396,11 @@ client::si::IFListboxDialogRunMenu(game::Session& /*session*/, ScriptSide& ss, c
     };
 
     // Do it
+    // We accept a null anchor, this means the function was involved NOT in response to a keypress,
+    // but the menu shall still be shown.
     String_t anchor;
     args.checkArgumentCount(1);
-    if (!interpreter::checkStringArg(anchor, args.getNext())) {
-        return;
-    }
-
+    interpreter::checkStringArg(anchor, args.getNext());
     ss.postNewTask(RequestLink1(proc, false), new RunTask(ref, anchor));
 }
 

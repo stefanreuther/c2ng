@@ -1,7 +1,7 @@
 # Language file created by ../scripts/extract_text.pl
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-11-15 18:46+0100\n"
+"PO-Revision-Date: 2026-11-29 12:53+0100\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
 #: util/plugin/consoleapplication.cpp:513
@@ -124,11 +124,11 @@ msgstr "  Code    Literale    Total   Routine"
 msgid "  remaining"
 msgstr "  verbleibend:"
 
-#: share/resource/core_tiles.q:617 share/resource/core_tiles.q:897
+#: share/resource/core_tiles.q:616 share/resource/core_tiles.q:896
 msgid " (%d EP)"
 msgstr " (%d EP)"
 
-#: share/resource/core_tiles.q:606
+#: share/resource/core_tiles.q:605
 msgid " (%d EP, +%d)"
 msgstr " (%d EP, +%d)"
 
@@ -136,11 +136,11 @@ msgstr " (%d EP, +%d)"
 msgid " (%s starship)"
 msgstr " (%s Raumschiff)"
 
-#: client/tiles/shipmovementtile.cpp:262 share/resource/core_tiles.q:424
+#: client/tiles/shipmovementtile.cpp:262 share/resource/core_tiles.q:423
 msgid " (+%d kt cloak)"
 msgstr " (+%d kt Tarnung)"
 
-#: client/tiles/shipmovementtile.cpp:264 share/resource/core_tiles.q:422
+#: client/tiles/shipmovementtile.cpp:264 share/resource/core_tiles.q:421
 msgid " (+%d kt)"
 msgstr " (+%d kt)"
 
@@ -224,8 +224,8 @@ msgstr "%!d%!1{%0$d × %}%1$s"
 
 #: client/tiles/historymovementtile.cpp:110
 #: client/tiles/shipmovementtile.cpp:184 client/widgets/scanresult.cpp:147
-#: share/resource/core_tiles.q:115 share/resource/core_tiles.q:382
-#: share/resource/core_tiles.q:841
+#: share/resource/core_tiles.q:115 share/resource/core_tiles.q:381
+#: share/resource/core_tiles.q:840
 msgid "%.2f ly"
 msgstr "%.2f ly"
 
@@ -273,7 +273,7 @@ msgstr "%d Verteid."
 msgid "%d MeV"
 msgstr "%d MeV"
 
-#: share/resource/core_tiles.q:733
+#: share/resource/core_tiles.q:732
 msgid "%d bay%!1{s%}, %d fighter%!1{s%}"
 msgstr "%d Startrampe%!1{n%}, %d Raumjäger%!1{n%}"
 
@@ -290,7 +290,7 @@ msgstr "%d Bytes Daten"
 msgid "%d bytes debug information"
 msgstr "%d Bytes Debug-Information"
 
-#: share/resource/core_tiles.q:288
+#: share/resource/core_tiles.q:287
 msgid "%d capital ship%!1{s%}"
 msgstr "%d Kampfschiff%!1{e%}"
 
@@ -306,11 +306,11 @@ msgstr "%d Clan%1{ überlebt%|s überleben%}."
 msgid "%d colonist%!1{s%}, %d mc, %d suppl%1{y%|ies%}"
 msgstr "%d Kolonist%!1{en%}, %d mc, %d kt Vorräte"
 
-#: share/resource/core_tiles.q:760
+#: share/resource/core_tiles.q:759
 msgid "%d crew"
 msgstr "%d Crew"
 
-#: share/resource/core_tiles.q:758
+#: share/resource/core_tiles.q:757
 msgid "%d crew (of %d)"
 msgstr "%d von %d Crew"
 
@@ -318,7 +318,7 @@ msgstr "%d von %d Crew"
 msgid "%d database record%!1{s have%| has%} been ignored"
 msgstr "%d Datenbank-%!1{Einträge wurden%|Eintrag wurde%} ignoriert"
 
-#: game/vcr/objectinfo.cpp:204 share/resource/core_tiles.q:683
+#: game/vcr/objectinfo.cpp:204 share/resource/core_tiles.q:682
 msgid "%d engine%!1{s%}"
 msgstr "%d Triebwerk%!1{e%}"
 
@@ -331,8 +331,8 @@ msgstr "%d Fabrik%!1{en%}"
 #: client/widgets/simulationobjectinfo.cpp:364 game/map/planetinfo.cpp:983
 #: game/shipbuildorder.cpp:66 game/spec/info/info.cpp:157
 #: game/vcr/objectinfo.cpp:137 game/vcr/objectinfo.cpp:144
-#: share/resource/core_tiles.q:506 share/resource/core_tiles.q:541
-#: share/resource/core_tiles.q:735 share/resource/core_tiles.q:745
+#: share/resource/core_tiles.q:505 share/resource/core_tiles.q:540
+#: share/resource/core_tiles.q:734 share/resource/core_tiles.q:744
 msgid "%d fighter bay%!1{s%}"
 msgstr "%d Startrampe%!1{n%}"
 
@@ -345,7 +345,7 @@ msgstr "%d Startrampe%!1{n%} mit %d Raumjäger%!1{n%}"
 msgid "%d fighter%!1{s%}"
 msgstr "%d Raumjäger"
 
-#: share/resource/core_tiles.q:512 share/resource/core_tiles.q:547
+#: share/resource/core_tiles.q:511 share/resource/core_tiles.q:546
 msgid "%d fighter%!1{s%} ready"
 msgstr "%d Raumjäger bereit"
 
@@ -357,11 +357,11 @@ msgstr "%d Datei%!1{en%} gelöscht."
 msgid "%d file%1{ has%|s have%} been deleted."
 msgstr "%d Datei%1{ wurde%|en wurden%} gelöscht."
 
-#: share/resource/core_tiles.q:290
+#: share/resource/core_tiles.q:289
 msgid "%d fleet member%1{ is%|s are%} being towed."
 msgstr "%d Flotten-Mitglied%1{ wird%|er werden%} geschleppt"
 
-#: share/resource/core_tiles.q:289
+#: share/resource/core_tiles.q:288
 msgid "%d freighter%!1{s%}"
 msgstr "%d Frachter"
 
@@ -369,7 +369,7 @@ msgstr "%d Frachter"
 msgid "%d friendly code%!1{s%} changed."
 msgstr "%d Kommandocode%!1{s%} geändert"
 
-#: share/resource/core_tiles.q:681
+#: share/resource/core_tiles.q:680
 msgid "%d grav. engine%!1{s%}"
 msgstr "%d grav. Triebwerk%!1{e%}"
 
@@ -381,7 +381,7 @@ msgstr "%d grav. Triebwerk%!1{e%}"
 #: game/spec/info/info.cpp:144 game/spec/info/info.cpp:310
 #: game/spec/info/info.cpp:344 game/spec/info/info.cpp:375
 #: game/vcr/objectinfo.cpp:179 game/vcr/objectinfo.cpp:181
-#: game/vcr/objectinfo.cpp:195 share/resource/core_tiles.q:863
+#: game/vcr/objectinfo.cpp:195 share/resource/core_tiles.q:862
 msgid "%d kt"
 msgstr "%d kt"
 
@@ -429,7 +429,7 @@ msgstr "%d kt/Zug, %d kt/Kampf"
 msgid "%d launcher%!1{s%}"
 msgstr "%d Rohr%!1{e%}"
 
-#: share/resource/core_tiles.q:725
+#: share/resource/core_tiles.q:724
 msgid "%d launcher%!1{s%}, %d torpedo%!1{es%}"
 msgstr "%d Rohr%!1{e%} mit %d Torpedo%!1{s%}"
 
@@ -447,11 +447,11 @@ msgstr "%d ly (%d Torpedo%!1{s%})"
 msgid "%d ly (+%d)"
 msgstr "%d ly (+%d)"
 
-#: client/dialogs/minefieldinfo.cpp:477
+#: client/dialogs/minefieldinfo.cpp:492
 msgid "%d ly - %.1f%%"
 msgstr "%d ly - %.1f%%"
 
-#: client/dialogs/minefieldinfo.cpp:478
+#: client/dialogs/minefieldinfo.cpp:493
 msgid "%d ly - %.1f%% (cloaked)"
 msgstr "%d ly - %.1f%% (getarnt)"
 
@@ -483,7 +483,7 @@ msgstr "%d mc übrig"
 msgid "%d mc too little"
 msgstr "%d mc zu wenig"
 
-#: share/resource/core_tiles.q:190 share/resource/core_tiles.q:210
+#: share/resource/core_tiles.q:189 share/resource/core_tiles.q:209
 msgid "%d mc; %d kt supplies"
 msgstr "%d mc; %d kt Vorräte"
 
@@ -503,7 +503,7 @@ msgstr "%d Minen"
 msgid "%d mines, %d webs"
 msgstr "%d Minen, %d Fangminen"
 
-#: share/resource/core_tiles.q:595
+#: share/resource/core_tiles.q:594
 msgid "%d of %d"
 msgstr "%d von %d"
 
@@ -582,7 +582,7 @@ msgstr "%d bis %d ihrer Clans überleben."
 
 #: client/widgets/hullspecificationsheet.cpp:137 game/map/planetinfo.cpp:998
 #: game/spec/info/info.cpp:154 game/vcr/object.cpp:334
-#: share/resource/core_tiles.q:727
+#: share/resource/core_tiles.q:726
 msgid "%d torpedo launcher%!1{s%}"
 msgstr "%d Torpedorohr%!1{e%}"
 
@@ -591,7 +591,7 @@ msgstr "%d Torpedorohr%!1{e%}"
 msgid "%d torpedo%!1{es%}"
 msgstr "%d Torpedo%!1{s%}"
 
-#: share/resource/core_tiles.q:496 share/resource/core_tiles.q:531
+#: share/resource/core_tiles.q:495 share/resource/core_tiles.q:530
 msgid "%d torpedo%!1{es%} aboard"
 msgstr "%d Torpedo%!1{s%} geladen"
 
@@ -599,7 +599,7 @@ msgstr "%d Torpedo%!1{s%} geladen"
 msgid "%d torpedo%!1{es%} and %d %1{fighter%|fighters%}"
 msgstr "%d Torpedo%!1{s%} und %d Jäger"
 
-#: client/tiles/shipmovementtile.cpp:238 share/resource/core_tiles.q:851
+#: client/tiles/shipmovementtile.cpp:238 share/resource/core_tiles.q:850
 msgid "%d turn%!1{s%}"
 msgstr "%d %1{Zug%|Züge%}"
 
@@ -607,7 +607,7 @@ msgstr "%d %1{Zug%|Züge%}"
 msgid "%d turn%!1{s%} at warp %d"
 msgstr "%d %!1{Züge%|Zug%} bei Warp %d"
 
-#: share/resource/core_tiles.q:417
+#: share/resource/core_tiles.q:416
 msgid "%d turn%!1{s%}, %d kt fuel"
 msgstr "%d %!1{Züge%|Zug%}, %d kt Sprit"
 
@@ -666,12 +666,12 @@ msgstr "%d × Torpedorohr%!1{e%} mit %d Torpedo%!1{s%}"
 msgid "%d%% (%d mc)"
 msgstr "%d%% (%d mc)"
 
-#: share/resource/core_tiles.q:568
+#: share/resource/core_tiles.q:567
 msgid "%d%% (fixed by base)"
 msgstr "%d%% (durch Basis repariert)"
 
 #: client/widgets/hullspecificationsheet.cpp:152
-#: share/resource/core_tiles.q:771
+#: share/resource/core_tiles.q:770
 msgid "%d%% damage"
 msgstr "%d%% Schaden"
 
@@ -830,7 +830,7 @@ msgstr "%s-Rohre"
 msgid "%s natives"
 msgstr "%s Eingeborene"
 
-#: share/resource/core_tiles.q:1093
+#: share/resource/core_tiles.q:1092
 msgid "%s natives, %d clan%!1{s%}"
 msgstr "%s Eingeborene, %d Clan%!1{s%}"
 
@@ -871,7 +871,7 @@ msgstr "%s wurde erobert%s."
 msgid "%s won%s."
 msgstr "%s siegt%s."
 
-#: share/resource/core_tiles.q:1050
+#: share/resource/core_tiles.q:1049
 msgid "%s, %d clan%!1{s%}"
 msgstr "%s, %d Clan%!1{s%}"
 
@@ -1142,6 +1142,10 @@ msgstr "(Filter aktiviert)"
 msgid "(forbidden by default)"
 msgstr "(standardmäßig verboten)"
 
+#: client/help.cpp:122
+msgid "(from %s)"
+msgstr "(aus %s)"
+
 #: game/map/info/info.cpp:622
 msgid "(ground)"
 msgstr "(Boden)"
@@ -1207,7 +1211,7 @@ msgstr "(nicht angefordert)"
 msgid "(not set)"
 msgstr "(nicht gesetzt)"
 
-#: share/resource/core_tiles.q:1261
+#: share/resource/core_tiles.q:1260
 msgid "(press [F9] to add a note)"
 msgstr "(Notiz hinzufügen mit [F9])"
 
@@ -1824,7 +1828,7 @@ msgstr "Adjektiv"
 msgid "Affected units"
 msgstr "Betroffene Einheiten"
 
-#: client/dialogs/minefieldinfo.cpp:426
+#: client/dialogs/minefieldinfo.cpp:441
 msgid "After decay"
 msgstr "Nach Verfall"
 
@@ -2081,11 +2085,11 @@ msgstr "Automatisch"
 #: client/dialogs/commandlistdialog.cpp:207
 #: client/dialogs/commandlistdialog.cpp:264
 #: client/dialogs/commandlistdialog.cpp:271
-#: client/dialogs/commandlistdialog.cpp:328
+#: client/dialogs/commandlistdialog.cpp:320
 msgid "Auxiliary Commands"
 msgstr "Zusätzliche Befehle"
 
-#: client/dialogs/commandlistdialog.cpp:327
+#: client/dialogs/commandlistdialog.cpp:319
 msgid "Auxiliary commands are not supported for this host."
 msgstr "Zusatz-Kommandos werden mit diesem Host nicht unterstützt."
 
@@ -2207,7 +2211,7 @@ msgstr "Geschütz-Typ"
 msgid "Beam Weapon #%d"
 msgstr "Geschütz #%d"
 
-#: client/dialogs/techupgradedialog.cpp:103 share/resource/core_tiles.q:1185
+#: client/dialogs/techupgradedialog.cpp:103 share/resource/core_tiles.q:1184
 msgid "Beam Weapons"
 msgstr "Geschütze"
 
@@ -2298,7 +2302,7 @@ msgstr "Jägerbau-Mission"
 msgid "Build Fighters on ships"
 msgstr "Jäger auf Raumschiffen bauen"
 
-#: share/resource/core_tiles.q:1218
+#: share/resource/core_tiles.q:1217
 msgid "Build Fighters/Torpedoes..."
 msgstr "Raumjäger/Torpedos bauen"
 
@@ -2347,7 +2351,7 @@ msgstr "Torpedos bauen"
 msgid "Build Torpedoes/Fighters"
 msgstr "Raumjäger/Torpedos bauen"
 
-#: share/resource/core_tiles.q:1204
+#: share/resource/core_tiles.q:1203
 msgid "Build a new ship..."
 msgstr "Ein neues Schiff bauen..."
 
@@ -2379,7 +2383,7 @@ msgstr "Minen bauen"
 msgid "Build order rejected"
 msgstr "Bauauftrag abgelehnt"
 
-#: share/resource/core_tiles.q:966 share/resource/core_ui.q:2193
+#: share/resource/core_tiles.q:965 share/resource/core_ui.q:2193
 msgid "Build starbase"
 msgstr "Sternenbasis bauen"
 
@@ -2395,7 +2399,7 @@ msgstr "Diese Sternenbasis bauen?"
 msgid "Build torpedoes"
 msgstr "Torpedos bauen"
 
-#: share/resource/core_tiles.q:21 share/resource/core_tiles.q:224
+#: share/resource/core_tiles.q:21 share/resource/core_tiles.q:223
 msgid "Building a %s"
 msgstr "Baue ein %s"
 
@@ -2580,7 +2584,7 @@ msgstr "Fracht-Zusammenfassung (Vorhersage)"
 #: client/dialogs/cargotransferdialog.cpp:75
 #: client/dialogs/multitransfer.cpp:524 client/dialogs/multitransfer.cpp:729
 #: client/dialogs/multitransfer.cpp:736 client/dialogs/multitransfer.cpp:740
-#: client/si/commands.cpp:2755 share/resource/core_ui.q:336
+#: client/si/commands.cpp:2756 share/resource/core_ui.q:336
 msgid "Cargo Transfer"
 msgstr "Fracht-Transfer"
 
@@ -2616,7 +2620,7 @@ msgstr "Fracht: %d/%d kt"
 msgid "Carriers"
 msgstr "Trägerschiffe"
 
-#: share/resource/core_tiles.q:799
+#: share/resource/core_tiles.q:798
 msgid "Cash"
 msgstr "Geld"
 
@@ -2649,7 +2653,7 @@ msgstr "Kodierung ändern"
 msgid "Change File Type"
 msgstr "Dateityp ändern"
 
-#: client/si/commands.cpp:4251
+#: client/si/commands.cpp:4252
 msgid "Change Friendly Code"
 msgstr "Kommandocode ändern"
 
@@ -2751,7 +2755,7 @@ msgid "Choose player slots to clean"
 msgstr "Wähle aufzuräumende Spieler:"
 
 #: client/dialogs/navchartdialog.cpp:676 client/dialogs/navchartdialog.cpp:685
-#: client/si/commands.cpp:1513
+#: client/si/commands.cpp:1514
 msgid "Chunnel"
 msgstr "Chunnel"
 
@@ -2847,7 +2851,7 @@ msgstr "Schiff klonen"
 msgid "Clone this ship"
 msgstr "Dieses Schiff klonen"
 
-#: share/resource/core_tiles.q:221 share/resource/core_tiles.q:29
+#: share/resource/core_tiles.q:220 share/resource/core_tiles.q:29
 msgid "Cloning %s"
 msgstr "Klone %s"
 
@@ -2864,7 +2868,7 @@ msgstr "Klone, und baue ein %s"
 #: client/dialogs/hullspecification.cpp:188
 #: client/dialogs/imperialstats.cpp:279 client/dialogs/ionstormforecast.cpp:149
 #: client/dialogs/ionstorminfo.cpp:149 client/dialogs/keymapdialog.cpp:145
-#: client/dialogs/minefieldinfo.cpp:220 client/dialogs/planetinfodialog.cpp:107
+#: client/dialogs/minefieldinfo.cpp:232 client/dialogs/planetinfodialog.cpp:107
 #: client/dialogs/pluginmanager.cpp:143 client/dialogs/preferences.cpp:591
 #: client/dialogs/processlistdialog.cpp:723 client/dialogs/scores.cpp:736
 #: client/dialogs/searchdialog.cpp:336 client/dialogs/shipcostcalculator.cpp:73
@@ -2877,7 +2881,7 @@ msgstr "Klone, und baue ein %s"
 msgid "Close"
 msgstr "Schließen"
 
-#: share/resource/core_tiles.q:170 share/resource/core_tiles.q:798
+#: share/resource/core_tiles.q:170 share/resource/core_tiles.q:797
 msgid "Col"
 msgstr "Kol"
 
@@ -2907,7 +2911,7 @@ msgstr "Kolonisten"
 msgid "Colonists aboard"
 msgstr "Kolonisten an Bord"
 
-#: share/resource/core_tiles.q:903
+#: share/resource/core_tiles.q:902
 msgid "Colonists are"
 msgstr "Kolonisten sind"
 
@@ -3169,7 +3173,7 @@ msgstr "Control-Datei (Prüfsummen) wird nicht angelegt"
 msgid "Control screen scanner"
 msgstr "Scanner in Kontrollbildschirmen"
 
-#: client/dialogs/minefieldinfo.cpp:428
+#: client/dialogs/minefieldinfo.cpp:443
 msgid "Controlled by"
 msgstr "Gesteuert von"
 
@@ -3199,7 +3203,7 @@ msgstr "Kosten enthalten %d mc für Tech-Verbesserung."
 msgid "Count"
 msgstr "Anzahl"
 
-#: share/resource/core_tiles.q:388
+#: share/resource/core_tiles.q:387
 msgid "Course"
 msgstr "Kurs"
 
@@ -3216,7 +3220,7 @@ msgstr "Verzeichnis \"%s\" kann nicht erstellt werden: %s"
 #: client/widgets/simulationobjectinfo.cpp:274
 #: client/widgets/vcrobjectinfo.cpp:83 game/parser/messagevalue.cpp:185
 #: game/spec/info/info.cpp:146 game/spec/info/utils.cpp:25
-#: share/resource/core_tiles.q:589
+#: share/resource/core_tiles.q:588
 msgid "Crew"
 msgstr "Crew"
 
@@ -3296,8 +3300,8 @@ msgstr "D - Nicht ändern"
 #: client/dialogs/referencesortorder.cpp:43 client/dialogs/simulator.cpp:1018
 #: client/widgets/simulationobjectinfo.cpp:273
 #: client/widgets/vcrobjectinfo.cpp:86 game/parser/messagevalue.cpp:154
-#: game/sim/resultlist.cpp:294 share/resource/core_tiles.q:1185
-#: share/resource/core_tiles.q:561
+#: game/sim/resultlist.cpp:294 share/resource/core_tiles.q:1184
+#: share/resource/core_tiles.q:560
 msgid "Damage"
 msgstr "Schaden"
 
@@ -3371,8 +3375,8 @@ msgid "Default value"
 msgstr "Standardwert"
 
 #: client/dialogs/simulator.cpp:1024 client/dialogs/simulator.cpp:1311
-#: client/widgets/simulationobjectinfo.cpp:269 share/resource/core_tiles.q:1030
-#: share/resource/core_tiles.q:1183
+#: client/widgets/simulationobjectinfo.cpp:269 share/resource/core_tiles.q:1029
+#: share/resource/core_tiles.q:1182
 msgid "Defense"
 msgstr "Verteidigung"
 
@@ -3381,7 +3385,7 @@ msgid "Defense Lost"
 msgstr "Verteid. verloren"
 
 #: game/actions/buildstructures.cpp:292 game/map/info/info.cpp:648
-#: game/parser/messagevalue.cpp:215 share/resource/core_tiles.q:921
+#: game/parser/messagevalue.cpp:215 share/resource/core_tiles.q:920
 msgid "Defense Posts"
 msgstr "Verteidigungsposten"
 
@@ -3390,7 +3394,7 @@ msgstr "Verteidigungsposten"
 msgid "Del"
 msgstr "Entf"
 
-#: client/dialogs/minefieldinfo.cpp:222 client/dialogs/simulator.cpp:333
+#: client/dialogs/minefieldinfo.cpp:234 client/dialogs/simulator.cpp:333
 #: client/widgets/messageactionpanel.cpp:225
 msgid "Delete"
 msgstr "Löschen"
@@ -3399,7 +3403,7 @@ msgstr "Löschen"
 msgid "Delete Character"
 msgstr "Zeichen löschen"
 
-#: client/dialogs/minefieldinfo.cpp:499
+#: client/dialogs/minefieldinfo.cpp:514
 msgid "Delete Minefield"
 msgstr "Minenfeld löschen"
 
@@ -3503,7 +3507,7 @@ msgstr "Diese Flotte auflösen?"
 
 #: client/tiles/historymovementtile.cpp:81
 #: client/tiles/shipmovementtile.cpp:357 client/widgets/scanresult.cpp:38
-#: share/resource/core_tiles.q:841
+#: share/resource/core_tiles.q:840
 msgid "Distance"
 msgstr "Entfernung"
 
@@ -3619,7 +3623,7 @@ msgstr ""
 msgid "Do you want to remove plugin '%s'?"
 msgstr "Möchtest du das Plugin '%s' entfernen?"
 
-#: client/dialogs/minefieldinfo.cpp:496
+#: client/dialogs/minefieldinfo.cpp:511
 msgid ""
 "Do you want to remove this minefield from the starchart? Note that this will "
 "not sweep the field, you just won't see it any longer."
@@ -3696,8 +3700,8 @@ msgid "Duplicate plugin %s has been ignored"
 msgstr "Doppeltes Plugin %s wurde ignoriert"
 
 #: client/tiles/shipcargotile.cpp:110 client/widgets/costsummarylist.cpp:216
-#: share/resource/core_tiles.q:1002 share/resource/core_tiles.q:1165
-#: share/resource/core_tiles.q:799
+#: share/resource/core_tiles.q:1001 share/resource/core_tiles.q:1164
+#: share/resource/core_tiles.q:798
 msgid "Dur"
 msgstr "Dur"
 
@@ -3706,7 +3710,7 @@ msgstr "Dur"
 #: client/dialogs/planetinfodialog.cpp:147 client/widgets/costdisplay.cpp:25
 #: client/widgets/hullspecificationsheet.cpp:78
 #: client/widgets/itemcostdisplay.cpp:104 game/element.cpp:40
-#: share/resource/core_tiles.q:924 share/resource/core_ui.q:1813
+#: share/resource/core_tiles.q:923 share/resource/core_ui.q:1813
 msgid "Duranium"
 msgstr "Duranium"
 
@@ -3740,7 +3744,7 @@ msgstr "E - Aktivieren"
 msgid "E - Export"
 msgstr "E - Export"
 
-#: client/tiles/shipmovementtile.cpp:359 share/resource/core_tiles.q:853
+#: client/tiles/shipmovementtile.cpp:359 share/resource/core_tiles.q:852
 msgid "E.T.A."
 msgstr "Reisezeit"
 
@@ -3856,7 +3860,7 @@ msgstr "Ende-X"
 msgid "End Y"
 msgstr "Ende-Y"
 
-#: interpreter/process.cpp:2026
+#: interpreter/process.cpp:2021
 msgid "Ended"
 msgstr "Beendet"
 
@@ -3864,7 +3868,7 @@ msgstr "Beendet"
 msgid "Enemies"
 msgstr "Feinde"
 
-#: game/alliance/phosthandler.cpp:151 share/resource/core_tiles.q:362
+#: game/alliance/phosthandler.cpp:151 share/resource/core_tiles.q:361
 msgid "Enemy"
 msgstr "Feind"
 
@@ -3910,8 +3914,8 @@ msgstr "Triebwerk-Schild-Bonus-Rate"
 #: client/dialogs/techupgradedialog.cpp:101
 #: client/widgets/hullspecificationsheet.cpp:34
 #: client/widgets/vcrobjectinfo.cpp:82 game/spec/info/info.cpp:145
-#: game/spec/info/utils.cpp:30 share/resource/core_tiles.q:1183
-#: share/resource/core_tiles.q:452
+#: game/spec/info/utils.cpp:30 share/resource/core_tiles.q:1182
+#: share/resource/core_tiles.q:451
 msgid "Engines"
 msgstr "Triebwerke"
 
@@ -4134,7 +4138,7 @@ msgid "Event Callback"
 msgstr "Ereignis-Callback"
 
 #: game/proxy/buildstarbaseproxy.cpp:71 gfx/timerqueue.cpp:118
-#: util/requestthread.cpp:87
+#: util/requestthread.cpp:86
 msgid "Exception in background thread"
 msgstr "Ausnahme in Hintergrund-Thread"
 
@@ -4296,7 +4300,7 @@ msgstr "F7 - Suche"
 #: client/dialogs/buildqueuedialog.cpp:511
 #: client/dialogs/friendlycodedialog.cpp:77 client/tiles/fleetmembertile.cpp:51
 #: client/widgets/simulationobjectinfo.cpp:258 game/parser/messagevalue.cpp:134
-#: share/resource/core_tiles.q:365
+#: share/resource/core_tiles.q:364
 msgid "FCode"
 msgstr "Kommandocode"
 
@@ -4326,12 +4330,12 @@ msgid "FROM: %s"
 msgstr "VON: %s"
 
 #: game/actions/buildstructures.cpp:287 game/map/info/info.cpp:647
-#: game/parser/messagevalue.cpp:214 share/resource/core_tiles.q:1029
-#: share/resource/core_tiles.q:920
+#: game/parser/messagevalue.cpp:214 share/resource/core_tiles.q:1028
+#: share/resource/core_tiles.q:919
 msgid "Factories"
 msgstr "Fabriken"
 
-#: interpreter/process.cpp:2028
+#: interpreter/process.cpp:2023
 msgid "Failed"
 msgstr "Fehlgeschlagen"
 
@@ -4395,7 +4399,7 @@ msgstr "Jäger Räum-Rate"
 #: client/dialogs/simulator.cpp:1082 client/dialogs/simulator.cpp:891
 #: client/dialogs/simulator.cpp:973 client/dialogs/specbrowserdialog.cpp:629
 #: client/widgets/simulationobjectinfo.cpp:588 game/element.cpp:44
-#: game/map/info/info.cpp:1602 share/resource/core_tiles.q:1184
+#: game/map/info/info.cpp:1602 share/resource/core_tiles.q:1183
 msgid "Fighters"
 msgstr "Raumjäger"
 
@@ -4572,7 +4576,7 @@ msgstr "Datei zu kurz"
 msgid "File type"
 msgstr "Dateityp"
 
-#: client/si/commands.cpp:2477
+#: client/si/commands.cpp:2478
 msgid "File..."
 msgstr "Datei..."
 
@@ -4622,11 +4626,11 @@ msgstr "Flotte #%d"
 msgid "Fleet %d"
 msgstr "Flotte %d"
 
-#: game/map/fleet.cpp:238
+#: game/map/fleet.cpp:236
 msgid "Fleet %d: %s"
 msgstr "Flotte %d: %s"
 
-#: game/map/fleet.cpp:236
+#: game/map/fleet.cpp:234
 msgid "Fleet %d: led by %s"
 msgstr "Flotte %d: geführt von %s"
 
@@ -4724,12 +4728,12 @@ msgstr "Frei"
 msgid "Freighters"
 msgstr "Frachter"
 
-#: share/resource/core_tiles.q:1131 share/resource/core_tiles.q:1237
-#: share/resource/core_tiles.q:320 share/resource/core_tiles.q:950
+#: share/resource/core_tiles.q:1130 share/resource/core_tiles.q:1236
+#: share/resource/core_tiles.q:319 share/resource/core_tiles.q:949
 msgid "Friendly Code"
 msgstr "Kommandocode"
 
-#: share/resource/core_tiles.q:197
+#: share/resource/core_tiles.q:196
 msgid "Friendly Code: %s"
 msgstr "Kommandocode: %s"
 
@@ -4762,7 +4766,7 @@ msgstr "Von"
 msgid "From storage: %s"
 msgstr "Lagerbestand: %s"
 
-#: interpreter/process.cpp:2022
+#: interpreter/process.cpp:2017
 msgid "Frozen"
 msgstr "Eingefroren"
 
@@ -4780,7 +4784,7 @@ msgstr "Jäg"
 msgid "Fuel"
 msgstr "Treibstoff"
 
-#: client/tiles/shipmovementtile.cpp:360 share/resource/core_tiles.q:863
+#: client/tiles/shipmovementtile.cpp:360 share/resource/core_tiles.q:862
 msgid "Fuel Usage"
 msgstr "Sprit-Verbrauch"
 
@@ -4816,7 +4820,7 @@ msgstr "Voller Name"
 msgid "Functions"
 msgstr "Funktionen"
 
-#: share/resource/core_tiles.q:949
+#: share/resource/core_tiles.q:948
 msgid "Funds"
 msgstr "Geld"
 
@@ -5071,7 +5075,7 @@ msgstr "Gehe zu X/Y"
 #: client/dialogs/classicvcrobject.cpp:85
 #: client/dialogs/commandlistdialog.cpp:104 client/dialogs/flakvcrobject.cpp:95
 #: client/dialogs/helpdialog.cpp:229 client/dialogs/ionstorminfo.cpp:150
-#: client/dialogs/minefieldinfo.cpp:221 client/dialogs/searchdialog.cpp:335
+#: client/dialogs/minefieldinfo.cpp:233 client/dialogs/searchdialog.cpp:335
 #: client/dialogs/ufoinfo.cpp:179 client/widgets/messageactionpanel.cpp:204
 #: client/widgets/messageactionpanel.cpp:207
 msgid "Go to"
@@ -5085,11 +5089,11 @@ msgstr "Gehe zu Zeichen"
 msgid "Go to fleet leader"
 msgstr "Zum Flotten-Führer wechseln"
 
-#: share/resource/core_tiles.q:1248
+#: share/resource/core_tiles.q:1247
 msgid "Go to planet"
 msgstr "Zum Planeten wechseln"
 
-#: share/resource/core_tiles.q:962
+#: share/resource/core_tiles.q:961
 msgid "Go to starbase"
 msgstr "Zur Sternenbasis wechseln"
 
@@ -5105,7 +5109,7 @@ msgstr "Regierung: %s (%d%%)"
 msgid "Graph"
 msgstr "Grafik"
 
-#: share/resource/core_tiles.q:456 share/resource/core_tiles.q:675
+#: share/resource/core_tiles.q:455 share/resource/core_tiles.q:674
 msgid "Grav. %s"
 msgstr "Grav. %s"
 
@@ -5121,7 +5125,7 @@ msgstr "Grün"
 msgid "Grid"
 msgstr "Raster"
 
-#: share/resource/core_tiles.q:194 share/resource/core_tiles.q:999
+#: share/resource/core_tiles.q:193 share/resource/core_tiles.q:998
 msgid "Ground"
 msgstr "Boden"
 
@@ -5150,7 +5154,7 @@ msgstr "HConfig"
 msgid "HTML table"
 msgstr "HTML-Tabelle"
 
-#: share/resource/core_tiles.q:455 share/resource/core_tiles.q:674
+#: share/resource/core_tiles.q:454 share/resource/core_tiles.q:673
 msgid "Hard. %s"
 msgstr "Hard. %s"
 
@@ -5189,7 +5193,7 @@ msgstr "Höhe"
 #: client/dialogs/helpdialog.cpp:154 client/dialogs/hullfunctionview.cpp:206
 #: client/dialogs/imperialstats.cpp:278 client/dialogs/inboxdialog.cpp:91
 #: client/dialogs/ionstorminfo.cpp:152 client/dialogs/keymapdialog.cpp:150
-#: client/dialogs/messageeditor.cpp:197 client/dialogs/minefieldinfo.cpp:223
+#: client/dialogs/messageeditor.cpp:197 client/dialogs/minefieldinfo.cpp:235
 #: client/dialogs/newdrawing.cpp:84 client/dialogs/newdrawingtag.cpp:98
 #: client/dialogs/objectselectiondialog.cpp:373
 #: client/dialogs/outboxdialog.cpp:78 client/dialogs/pluginmanager.cpp:142
@@ -5291,7 +5295,7 @@ msgstr "Rumpfmasse: %d kt"
 msgid "Hull tech upgrade"
 msgstr "Rumpf-Tech-Upgrade"
 
-#: client/dialogs/techupgradedialog.cpp:102 share/resource/core_tiles.q:1184
+#: client/dialogs/techupgradedialog.cpp:102 share/resource/core_tiles.q:1183
 msgid "Hulls"
 msgstr "Rümpfe"
 
@@ -5303,11 +5307,11 @@ msgstr "Schiffstypen..."
 msgid "Humanoid"
 msgstr "Humanoide"
 
-#: share/resource/core_tiles.q:411
+#: share/resource/core_tiles.q:410
 msgid "Hyperdrive"
 msgstr "Hyperdrive"
 
-#: client/tiles/shipmovementtile.cpp:204 share/resource/core_tiles.q:395
+#: client/tiles/shipmovementtile.cpp:204 share/resource/core_tiles.q:394
 msgid "Hyperdrive (warp %d)"
 msgstr "Hyperdrive (Warp %d)"
 
@@ -5980,7 +5984,7 @@ msgstr "Frühere Befehle"
 msgid "Last expressions"
 msgstr "Frühere Ausdrücke"
 
-#: client/dialogs/minefieldinfo.cpp:427 client/dialogs/ufoinfo.cpp:340
+#: client/dialogs/minefieldinfo.cpp:442 client/dialogs/ufoinfo.cpp:340
 msgid "Last info"
 msgstr "Letzte Informationen"
 
@@ -6020,7 +6024,7 @@ msgstr "Rohre auf Schiff: %d (max %d)"
 msgid "Lay Web Mines mission"
 msgstr "Fangminen legen"
 
-#: share/resource/core_tiles.q:137 share/resource/core_tiles.q:255
+#: share/resource/core_tiles.q:137 share/resource/core_tiles.q:254
 msgid "Leader of fleet #%d"
 msgstr "Führer von Flotte #%d"
 
@@ -6044,12 +6048,12 @@ msgstr "Stufe %d"
 msgid "Line"
 msgstr "Linie"
 
-#: client/si/commands.cpp:4458
+#: client/si/commands.cpp:4459
 msgid "List Fleets"
 msgstr "Flotten-Liste"
 
 #: client/dialogs/navchartdialog.cpp:513
-#: client/dialogs/visualscandialog.cpp:1079 client/si/commands.cpp:4633
+#: client/dialogs/visualscandialog.cpp:1079 client/si/commands.cpp:4634
 msgid "List Ships"
 msgstr "Schiffe"
 
@@ -6199,7 +6203,7 @@ msgstr "Lade..."
 
 #: client/dialogs/searchdialog.cpp:69 client/dialogs/ufoinfo.cpp:335
 #: client/tiles/shipmovementtile.cpp:355 share/resource/core_tiles.q:106
-#: share/resource/core_tiles.q:262
+#: share/resource/core_tiles.q:261
 msgid "Location"
 msgstr "Position"
 
@@ -6427,7 +6431,7 @@ msgstr "Teil von Flotte #%d"
 msgid "Merge Selection"
 msgstr "Auswahl hinzufügen"
 
-#: client/si/commands.cpp:4740 client/si/commands.cpp:853
+#: client/si/commands.cpp:4741 client/si/commands.cpp:854
 #: share/resource/core.q:59
 msgid "Message"
 msgstr "Nachricht"
@@ -6520,11 +6524,11 @@ msgstr "Entfernte Mineneinheiten"
 msgid "Mine hit damage"
 msgstr "Minen-Schaden"
 
-#: client/dialogs/minefieldinfo.cpp:522
+#: client/dialogs/minefieldinfo.cpp:537
 msgid "Mine sweep information not available."
 msgstr "Keine Informationen über gefundene Minen verfügbar."
 
-#: share/resource/core_tiles.q:193 share/resource/core_tiles.q:999
+#: share/resource/core_tiles.q:192 share/resource/core_tiles.q:998
 msgid "Mined"
 msgstr "abgebaut"
 
@@ -6548,8 +6552,8 @@ msgstr "Tritanium abgebaut"
 msgid "Minefield #%d"
 msgstr "Minenfeld #%d"
 
-#: client/dialogs/minefieldinfo.cpp:170 client/dialogs/minefieldinfo.cpp:522
-#: client/dialogs/minefieldinfo.cpp:546
+#: client/dialogs/minefieldinfo.cpp:182 client/dialogs/minefieldinfo.cpp:537
+#: client/dialogs/minefieldinfo.cpp:561
 msgid "Minefield Information"
 msgstr "Minenfeld-Informationen"
 
@@ -6584,12 +6588,12 @@ msgid "Minefields visible"
 msgstr "Minenfeld-Sichtbarkeit"
 
 #: game/actions/buildstructures.cpp:282 game/map/info/info.cpp:646
-#: game/parser/messagevalue.cpp:213 share/resource/core_tiles.q:919
+#: game/parser/messagevalue.cpp:213 share/resource/core_tiles.q:918
 msgid "Mineral Mines"
 msgstr "Bergwerke"
 
 #: client/dialogs/planetinfodialog.cpp:100 game/map/info/browser.cpp:197
-#: game/map/info/info.cpp:619 share/resource/core_tiles.q:213
+#: game/map/info/info.cpp:619 share/resource/core_tiles.q:212
 msgid "Minerals"
 msgstr "Mineralien"
 
@@ -6597,7 +6601,7 @@ msgstr "Mineralien"
 msgid "Minerals & Funds"
 msgstr "Mineralien & Geld"
 
-#: share/resource/core_tiles.q:1028
+#: share/resource/core_tiles.q:1027
 msgid "Mines"
 msgstr "Minen"
 
@@ -6605,7 +6609,7 @@ msgstr "Minen"
 msgid "Mines swept"
 msgstr "Minen geräumt"
 
-#: share/resource/core_tiles.q:189
+#: share/resource/core_tiles.q:188
 msgid "Mines: %d; Factories: %d; Defense Posts: %d"
 msgstr "Minen: %d; Fabriken: %d; Verteidigung: %d"
 
@@ -6648,9 +6652,9 @@ msgid "Missing plugin name. '%s -h' for help."
 msgstr "Kein Plugin-Name angegeben. Nutze '%s -h' für Hilfe."
 
 #: client/tiles/tilefactory.cpp:50 game/parser/messagevalue.cpp:181
-#: share/resource/core_tiles.q:1215 share/resource/core_tiles.q:1236
-#: share/resource/core_tiles.q:266 share/resource/core_tiles.q:306
-#: share/resource/core_tiles.q:368
+#: share/resource/core_tiles.q:1214 share/resource/core_tiles.q:1235
+#: share/resource/core_tiles.q:265 share/resource/core_tiles.q:305
+#: share/resource/core_tiles.q:367
 msgid "Mission"
 msgstr "Mission"
 
@@ -6709,8 +6713,8 @@ msgid "Modify"
 msgstr "Ändern"
 
 #: client/tiles/shipcargotile.cpp:111 client/widgets/costsummarylist.cpp:217
-#: share/resource/core_tiles.q:1003 share/resource/core_tiles.q:1166
-#: share/resource/core_tiles.q:800
+#: share/resource/core_tiles.q:1002 share/resource/core_tiles.q:1165
+#: share/resource/core_tiles.q:799
 msgid "Mol"
 msgstr "Mol"
 
@@ -6718,7 +6722,7 @@ msgstr "Mol"
 #: client/dialogs/planetinfodialog.cpp:148 client/widgets/costdisplay.cpp:26
 #: client/widgets/hullspecificationsheet.cpp:79
 #: client/widgets/itemcostdisplay.cpp:105 game/element.cpp:42
-#: share/resource/core_tiles.q:925 share/resource/core_ui.q:1813
+#: share/resource/core_tiles.q:924 share/resource/core_ui.q:1813
 msgid "Molybdenum"
 msgstr "Molybdenum"
 
@@ -6742,7 +6746,7 @@ msgstr "Monarchie"
 #: client/widgets/hullspecificationsheet.cpp:76
 #: client/widgets/itemcostdisplay.cpp:106 game/element.cpp:50
 #: game/map/info/info.cpp:644 game/parser/messagevalue.cpp:210
-#: share/resource/core_tiles.q:1028 share/resource/core_tiles.q:1163
+#: share/resource/core_tiles.q:1027 share/resource/core_tiles.q:1162
 #: share/resource/core_ui.q:1813
 msgid "Money"
 msgstr "Geld"
@@ -6874,7 +6878,7 @@ msgstr "Eingeborenes Volk: %s"
 msgid "Natives"
 msgstr "Eingeborene"
 
-#: share/resource/core_tiles.q:882
+#: share/resource/core_tiles.q:881
 msgid "Natives are"
 msgstr "Eingeborene sind"
 
@@ -6898,14 +6902,14 @@ msgstr "Netzwerkfehler"
 msgid "Network name not found"
 msgstr "Netzwerkname nicht gefunden"
 
-#: client/tiles/shipcargotile.cpp:108 share/resource/core_tiles.q:1000
-#: share/resource/core_tiles.q:1163 share/resource/core_tiles.q:797
+#: client/tiles/shipcargotile.cpp:108 share/resource/core_tiles.q:1162
+#: share/resource/core_tiles.q:796 share/resource/core_tiles.q:999
 msgid "Neu"
 msgstr "Neu"
 
 #: client/dialogs/buildstructuresdialog.cpp:929
 #: client/dialogs/planetinfodialog.cpp:145 game/element.cpp:36
-#: share/resource/core_tiles.q:922 share/resource/core_ui.q:1813
+#: share/resource/core_tiles.q:921 share/resource/core_ui.q:1813
 msgid "Neutronium"
 msgstr "Neutronium"
 
@@ -7009,7 +7013,7 @@ msgstr "Keine Basis"
 msgid "No beams"
 msgstr "Keine Geschütze"
 
-#: game/map/planetinfo.cpp:744 share/resource/core_tiles.q:1043
+#: game/map/planetinfo.cpp:744 share/resource/core_tiles.q:1042
 msgid "No colonists."
 msgstr "Keine Kolonisten."
 
@@ -7081,7 +7085,7 @@ msgstr "Keine Nachrichten"
 msgid "No messages for this ship"
 msgstr "Keine Nachrichten für dieses Schiff"
 
-#: client/si/commands.cpp:2503
+#: client/si/commands.cpp:2504
 msgid "No messages sent so far"
 msgstr "Keine Nachrichten gesendet bisher"
 
@@ -7089,7 +7093,7 @@ msgstr "Keine Nachrichten gesendet bisher"
 msgid "No native population."
 msgstr "Keine Eingeborenen."
 
-#: share/resource/core_tiles.q:1087
+#: share/resource/core_tiles.q:1086
 msgid "No natives."
 msgstr "Keine Eingeborenen."
 
@@ -7117,7 +7121,7 @@ msgstr "Verzeichnis enthält keine Registrierung!"
 msgid "No ship effects considered"
 msgstr "Keine Schiffs-Effekte berücksichtigt"
 
-#: share/resource/core_tiles.q:1142
+#: share/resource/core_tiles.q:1141
 msgid "No starbase"
 msgstr "Keine Sternenbasis"
 
@@ -7162,7 +7166,7 @@ msgstr "Normale Punktetabelle"
 msgid "North-South"
 msgstr "Nord-Süd"
 
-#: share/resource/core_tiles.q:1230
+#: share/resource/core_tiles.q:1229
 msgid "Not building a ship"
 msgstr "Kein Schiff in Bau"
 
@@ -7174,7 +7178,7 @@ msgstr "Nicht angemeldet"
 msgid "Not moving"
 msgstr "bewegt sich nicht"
 
-#: share/resource/core_tiles.q:1233
+#: share/resource/core_tiles.q:1232
 msgid "Not working on a starship"
 msgstr "Kein Raumschiff im Dock"
 
@@ -7254,9 +7258,9 @@ msgstr "O - Optionen"
 #: client/dialogs/shipspeeddialog.cpp:67 client/dialogs/taxationdialog.cpp:607
 #: client/dialogs/turnlistdialog.cpp:113
 #: client/dialogs/visualscandialog.cpp:1080
-#: client/dialogs/visualscandialog.cpp:915 client/si/commands.cpp:2017
-#: client/si/commands.cpp:4457 client/si/commands.cpp:4521
-#: client/si/commands.cpp:4632 client/si/commands.cpp:4741
+#: client/dialogs/visualscandialog.cpp:915 client/si/commands.cpp:2018
+#: client/si/commands.cpp:4458 client/si/commands.cpp:4522
+#: client/si/commands.cpp:4633 client/si/commands.cpp:4742
 #: client/widgets/markercolorselector.cpp:80 share/resource/core.q:87
 #: share/resource/core_config.q:72 share/resource/core_ui.q:1056
 #: share/resource/core_ui.q:1228 share/resource/core_ui.q:1235
@@ -7547,7 +7551,7 @@ msgstr "Eigene Zeichnungen"
 msgid "Own ships"
 msgstr "Eigene Schiffe"
 
-#: client/dialogs/minefieldinfo.cpp:424
+#: client/dialogs/minefieldinfo.cpp:439
 #: client/dialogs/referencesortorder.cpp:39
 #: client/widgets/simulationobjectinfo.cpp:255 game/parser/messagevalue.cpp:153
 msgid "Owner"
@@ -7827,11 +7831,11 @@ msgstr "Planeten-Anweisungen #%d: %s"
 msgid "Planet alliance"
 msgstr "Planeten-Allianz"
 
-#: game/map/planetinfo.cpp:658 share/resource/core_tiles.q:1083
+#: game/map/planetinfo.cpp:658 share/resource/core_tiles.q:1082
 msgid "Planet has natives."
 msgstr "Planet hat Eingeborene."
 
-#: share/resource/core_tiles.q:1247 share/resource/core_tiles.q:960
+#: share/resource/core_tiles.q:1246 share/resource/core_tiles.q:959
 msgid "Planet overview"
 msgstr "Planeten-Überblick"
 
@@ -7839,7 +7843,7 @@ msgstr "Planeten-Überblick"
 msgid "Planetary Defense"
 msgstr "Planeten-Verteidigung"
 
-#: share/resource/core_tiles.q:238
+#: share/resource/core_tiles.q:237
 msgid "Planetary FCode: %s"
 msgstr "Planeten-Kommandocode: %s"
 
@@ -7903,7 +7907,7 @@ msgstr "Spieler"
 msgid "Players..."
 msgstr "Spieler..."
 
-#: client/si/commands.cpp:1508
+#: client/si/commands.cpp:1509
 msgid "Please fix the following problems to make the chunnel work"
 msgstr "Bitte behebe die folgenden Probleme, damit der Chunnel funktioniert"
 
@@ -7978,7 +7982,7 @@ msgstr "Plugins"
 msgid "Polygon: set of lines, starting here"
 msgstr "Polygon: Linien, hier beginnend"
 
-#: share/resource/core_tiles.q:880 share/resource/core_tiles.q:901
+#: share/resource/core_tiles.q:879 share/resource/core_tiles.q:900
 msgid "Population"
 msgstr "Bevölkerung"
 
@@ -8015,7 +8019,7 @@ msgstr "Vorhersage bis Cursor"
 msgid "Predict to end"
 msgstr "Vorhersage bis Ende"
 
-#: client/si/commands.cpp:2013
+#: client/si/commands.cpp:2014
 msgid "Prediction Details"
 msgstr "Vorhersage-Details"
 
@@ -8104,11 +8108,11 @@ msgid "Pri"
 msgstr "Pri"
 
 #: client/widgets/simulationobjectinfo.cpp:398
-#: client/widgets/vcrobjectinfo.cpp:77 share/resource/core_tiles.q:465
+#: client/widgets/vcrobjectinfo.cpp:77 share/resource/core_tiles.q:464
 msgid "Primary"
 msgstr "Primär"
 
-#: game/parser/messagevalue.cpp:184 share/resource/core_tiles.q:309
+#: game/parser/messagevalue.cpp:184 share/resource/core_tiles.q:308
 msgid "Primary Enemy"
 msgstr "Primärziel"
 
@@ -8195,7 +8199,7 @@ msgstr "RST"
 msgid "RST + TRN"
 msgstr "RST + TRN"
 
-#: share/resource/core_tiles.q:879
+#: share/resource/core_tiles.q:878
 msgid "Race"
 msgstr "Rasse"
 
@@ -8329,7 +8333,7 @@ msgstr "Raumschiff verschrotten"
 msgid "Recycle this ship"
 msgstr "Raumschiff verschrotten"
 
-#: share/resource/core_tiles.q:232 share/resource/core_tiles.q:39
+#: share/resource/core_tiles.q:231 share/resource/core_tiles.q:39
 msgid "Recycling %s"
 msgstr "Verschrotte %s"
 
@@ -8438,11 +8442,11 @@ msgstr "Raumschiff #%d umbenennen"
 msgid "Repair base"
 msgstr "Basis reparieren"
 
-#: share/resource/core_tiles.q:1212
+#: share/resource/core_tiles.q:1211
 msgid "Repair/recycle a starship..."
 msgstr "Raumschiff reparieren/verschrotten"
 
-#: share/resource/core_tiles.q:230 share/resource/core_tiles.q:37
+#: share/resource/core_tiles.q:229 share/resource/core_tiles.q:37
 msgid "Repairing %s"
 msgstr "Repariere %s"
 
@@ -8548,11 +8552,11 @@ msgstr "Ergebnisse nach %d Simulation%!1{en%}"
 msgid "Return to race selection"
 msgstr "Zurück zur Spielauswahl"
 
-#: client/dialogs/outboxdialog.cpp:355 client/si/commands.cpp:2501
+#: client/dialogs/outboxdialog.cpp:355 client/si/commands.cpp:2502
 msgid "Revise Messages"
 msgstr "Nachrichten überarbeiten"
 
-#: client/si/commands.cpp:2474
+#: client/si/commands.cpp:2475
 msgid "Revise..."
 msgstr "Überarbeiten..."
 
@@ -8592,11 +8596,11 @@ msgstr "Rund (kreisförmig, PWrap)"
 msgid "Run"
 msgstr "Ausführen"
 
-#: interpreter/process.cpp:2023
+#: interpreter/process.cpp:2018
 msgid "Runnable"
 msgstr "Auszuführen"
 
-#: interpreter/process.cpp:2024
+#: interpreter/process.cpp:2019
 msgid "Running"
 msgstr "Läuft"
 
@@ -8618,7 +8622,7 @@ msgstr "S - Serie"
 msgid "S - Starships"
 msgstr "S - Raumschiffe"
 
-#: share/resource/core_tiles.q:239
+#: share/resource/core_tiles.q:238
 msgid "SB Defense: %d; Fighters: %d; Damage: %d%%"
 msgstr "SB-Verteidigung: %d; Raumjäger: %d; Schaden: %d%%"
 
@@ -8825,7 +8829,7 @@ msgid "Search..."
 msgstr "Suche..."
 
 #: client/widgets/simulationobjectinfo.cpp:399
-#: client/widgets/vcrobjectinfo.cpp:78 share/resource/core_tiles.q:486
+#: client/widgets/vcrobjectinfo.cpp:78 share/resource/core_tiles.q:485
 msgid "Secondary"
 msgstr "Sekundär"
 
@@ -8866,7 +8870,7 @@ msgstr "Raumschiff auswählen"
 msgid "Select Starbase"
 msgstr "Sternenbasis auswählen"
 
-#: client/si/commands.cpp:1541
+#: client/si/commands.cpp:1542
 msgid "Select Waypoint"
 msgstr "Wähle Zielpunkt"
 
@@ -8908,7 +8912,7 @@ msgstr "Semikolon-getrennte Werte"
 msgid "Send"
 msgstr "Senden"
 
-#: client/si/commands.cpp:2469
+#: client/si/commands.cpp:2470
 msgid "Send Message"
 msgstr "Nachricht senden"
 
@@ -8917,7 +8921,7 @@ msgid "Send file with TRN (will echo back with next RST, PHost 4.0+)"
 msgstr ""
 "Datei mit dem TRN übertragen (wird mit dem RST zurückgesendet, PHost 4.0+)"
 
-#: client/si/commands.cpp:2511 client/si/commands.cpp:2515
+#: client/si/commands.cpp:2512 client/si/commands.cpp:2516
 msgid "Send message to file"
 msgstr "Nachricht in Datei senden"
 
@@ -9209,7 +9213,7 @@ msgstr "Schiffs-Liste"
 msgid "Ship Mission"
 msgstr "Schiffs-Mission"
 
-#: client/si/commands.cpp:4522
+#: client/si/commands.cpp:4523
 msgid "Ship Prediction"
 msgstr "Schiffs-Vorhersage"
 
@@ -9362,7 +9366,7 @@ msgstr "Raster anzeigen"
 msgid "Show minefield to an ally"
 msgstr "Minenfeld einem Verbündeten zeigen"
 
-#: client/si/commands.cpp:1917
+#: client/si/commands.cpp:1918
 msgid "Show minefield to..."
 msgstr "Zeige Minenfeld..."
 
@@ -9418,7 +9422,7 @@ msgstr "Zeige nur Torpedos"
 msgid "Show planet to an ally"
 msgstr "Planet einem Verbündeten zeigen"
 
-#: client/si/commands.cpp:1913
+#: client/si/commands.cpp:1914
 msgid "Show planet to..."
 msgstr "Zeige Planet..."
 
@@ -9426,7 +9430,7 @@ msgstr "Zeige Planet..."
 msgid "Show ship to an ally"
 msgstr "Schiff einem Verbündeten zeigen"
 
-#: client/si/commands.cpp:1915
+#: client/si/commands.cpp:1916
 msgid "Show ship to..."
 msgstr "Zeige Schiff..."
 
@@ -9459,7 +9463,7 @@ msgstr "Simulator"
 msgid "Simulator Options"
 msgstr "Simulator-Optionen"
 
-#: client/dialogs/chartconfig.cpp:337 client/dialogs/minefieldinfo.cpp:425
+#: client/dialogs/chartconfig.cpp:337 client/dialogs/minefieldinfo.cpp:440
 msgid "Size"
 msgstr "Größe"
 
@@ -9608,8 +9612,8 @@ msgid "Spc-Select"
 msgstr "Spc-Wählen"
 
 #: client/dialogs/goaldialog.cpp:223 client/dialogs/ufoinfo.cpp:337
-#: game/parser/messagevalue.cpp:156 share/resource/core_tiles.q:272
-#: share/resource/core_tiles.q:402
+#: game/parser/messagevalue.cpp:156 share/resource/core_tiles.q:271
+#: share/resource/core_tiles.q:401
 msgid "Speed"
 msgstr "Geschwindigkeit"
 
@@ -9698,15 +9702,15 @@ msgstr "Sternenbasis-Anweisungen #%d: %s"
 msgid "Starbase Torpedoes"
 msgstr "Sternenbasis-Torpedos"
 
-#: game/map/planetinfo.cpp:820 share/resource/core_tiles.q:1140
+#: game/map/planetinfo.cpp:820 share/resource/core_tiles.q:1139
 msgid "Starbase being built"
 msgstr "Sternenbasis wird gebaut"
 
-#: share/resource/core_tiles.q:964
+#: share/resource/core_tiles.q:963
 msgid "Starbase being built..."
 msgstr "Sternenbasis wird gebaut..."
 
-#: game/map/planetinfo.cpp:818 share/resource/core_tiles.q:1138
+#: game/map/planetinfo.cpp:818 share/resource/core_tiles.q:1137
 msgid "Starbase present"
 msgstr "Sternenbasis im Orbit"
 
@@ -9808,7 +9812,7 @@ msgstr "Struktur"
 msgid "Structures have been built on %d planet%!1{s%}."
 msgstr "Auf %d Planet%!1{en%} wurden Gebäude errichtet."
 
-#: client/dialogs/minefieldinfo.cpp:434
+#: client/dialogs/minefieldinfo.cpp:449
 msgid "Successful passage"
 msgstr "Erfolgreiche Querung"
 
@@ -9820,7 +9824,7 @@ msgstr "Ausreichend Ressourcen verfügbar"
 msgid "Summary..."
 msgstr "Zusammenfassung..."
 
-#: share/resource/core_tiles.q:797
+#: share/resource/core_tiles.q:796
 msgid "Sup"
 msgstr "Sup"
 
@@ -9835,8 +9839,8 @@ msgstr "Super-Spy-Mission"
 #: client/tiles/shipcargotile.cpp:115 client/widgets/costdisplay.cpp:28
 #: client/widgets/itemcostdisplay.cpp:107 game/element.cpp:48
 #: game/map/info/info.cpp:645 game/parser/messagevalue.cpp:211
-#: share/resource/core_tiles.q:1029 share/resource/core_tiles.q:1164
-#: share/resource/core_tiles.q:926 share/resource/core_ui.q:1813
+#: share/resource/core_tiles.q:1028 share/resource/core_tiles.q:1163
+#: share/resource/core_tiles.q:925 share/resource/core_ui.q:1813
 msgid "Supplies"
 msgstr "Vorräte"
 
@@ -9860,7 +9864,7 @@ msgstr "Überlebt"
 msgid "Suspend"
 msgstr "Anhalten"
 
-#: interpreter/process.cpp:2021
+#: interpreter/process.cpp:2016
 msgid "Suspended"
 msgstr "Angehalten"
 
@@ -9946,8 +9950,8 @@ msgstr "Markierung (Tag): %s"
 msgid "Targeting"
 msgstr "Zielauswahl"
 
-#: share/resource/core_tiles.q:1062 share/resource/core_tiles.q:1113
-#: share/resource/core_tiles.q:881 share/resource/core_tiles.q:902
+#: share/resource/core_tiles.q:1061 share/resource/core_tiles.q:1112
+#: share/resource/core_tiles.q:880 share/resource/core_tiles.q:901
 msgid "Tax Rate"
 msgstr "Steuersatz"
 
@@ -10044,7 +10048,7 @@ msgstr "Tech-10-Torpedos auf Sternenbasis"
 msgid "Tech Level"
 msgstr "Tech-Level"
 
-#: share/resource/core_tiles.q:216
+#: share/resource/core_tiles.q:215
 msgid "Tech Levels"
 msgstr "Tech-Levels"
 
@@ -10074,7 +10078,7 @@ msgstr "Zwischenspeicher #%d"
 msgid "Terminate"
 msgstr "Beenden"
 
-#: interpreter/process.cpp:2027
+#: interpreter/process.cpp:2022
 msgid "Terminated"
 msgstr "Beendet"
 
@@ -10248,7 +10252,7 @@ msgstr ""
 "In dieser Aufstellung gibt es keine Kämpfe. Du hast einige Schiffe "
 "deaktiviert, aktiviere sie erneut mit der [.]-Taste."
 
-#: share/resource/core_tiles.q:877
+#: share/resource/core_tiles.q:876
 msgid "There are no natives on this planet."
 msgstr "Auf diesem Planeten leben keine Eingeborenen."
 
@@ -10559,7 +10563,7 @@ msgstr "Diese Übersicht berücksichtigt alle %d Kämpfe."
 msgid "This process does not own any locks."
 msgstr "Dieser Prozess hält keine Locks."
 
-#: share/resource/core_tiles.q:838
+#: share/resource/core_tiles.q:837
 msgid "This ship"
 msgstr "Dieses Schiff"
 
@@ -10785,11 +10789,11 @@ msgstr ""
 "Um eine Flotte zu teilen, wähle die Schiffe, die in die eine Flotte sollen, "
 "mit <kbd>.</kbd>, und deselektiere die, die in die andere sollen."
 
-#: client/dialogs/minefieldinfo.cpp:534
+#: client/dialogs/minefieldinfo.cpp:549
 msgid "To sweep %d mines, use..."
 msgstr "Um %d Minen zu räumen, nutze..."
 
-#: client/dialogs/minefieldinfo.cpp:534
+#: client/dialogs/minefieldinfo.cpp:549
 msgid "To sweep %d web mines, use..."
 msgstr "Um %d Fangminen zu räumen, nutze..."
 
@@ -10869,7 +10873,7 @@ msgstr "Torpedo-Tech-Upgrade"
 #: client/dialogs/specbrowserdialog.cpp:628
 #: client/dialogs/techupgradedialog.cpp:104
 #: client/widgets/simulationobjectinfo.cpp:591 game/map/info/info.cpp:1534
-#: game/map/info/info.cpp:1536 share/resource/core_tiles.q:1186
+#: game/map/info/info.cpp:1536 share/resource/core_tiles.q:1185
 msgid "Torpedoes"
 msgstr "Torpedos"
 
@@ -10969,7 +10973,7 @@ msgstr "Frachttransfer zu..."
 msgid "Transfer cash/ammo to foreign ship"
 msgstr "Geld/Munition auf fremdes Schiff laden"
 
-#: client/si/commands.cpp:2755
+#: client/si/commands.cpp:2756
 msgid "Transfer which cargo?"
 msgstr "Welches Frachtgut übertragen?"
 
@@ -10982,8 +10986,8 @@ msgid "Travelled this turn"
 msgstr "Bewegung diesen Zug"
 
 #: client/tiles/shipcargotile.cpp:109 client/widgets/costsummarylist.cpp:215
-#: share/resource/core_tiles.q:1001 share/resource/core_tiles.q:1164
-#: share/resource/core_tiles.q:798
+#: share/resource/core_tiles.q:1000 share/resource/core_tiles.q:1163
+#: share/resource/core_tiles.q:797
 msgid "Tri"
 msgstr "Tri"
 
@@ -10999,7 +11003,7 @@ msgstr "Geschütze Dreifach-Kill"
 #: client/dialogs/planetinfodialog.cpp:146 client/widgets/costdisplay.cpp:24
 #: client/widgets/hullspecificationsheet.cpp:77
 #: client/widgets/itemcostdisplay.cpp:103 game/element.cpp:38
-#: share/resource/core_tiles.q:923 share/resource/core_ui.q:1813
+#: share/resource/core_tiles.q:922 share/resource/core_ui.q:1813
 msgid "Tritanium"
 msgstr "Tritanium"
 
@@ -11151,6 +11155,10 @@ msgstr "Ufo-Informationen"
 msgid "Ufos"
 msgstr "Ufos"
 
+#: util/connectionprovider.cpp:103 util/connectionprovider.cpp:110
+msgid "Unable to connect to %s"
+msgstr "Verbindung zu %s fehlgeschlagen"
+
 #: game/v3/resultloader.cpp:187
 msgid "Unable to create backup file"
 msgstr "Backup-Datei kann nicht erzeugt werden"
@@ -11244,12 +11252,12 @@ msgstr "%s kann nicht gespeichert werden: %s"
 msgid "Unable to save file %s: %s"
 msgstr "Datei kann nicht gespeichert werden: %s"
 
-#: client/si/commands.cpp:430 game/pcc/turnloader.cpp:128
+#: client/si/commands.cpp:431 game/pcc/turnloader.cpp:128
 #: game/v3/directoryloader.cpp:228 game/v3/resultloader.cpp:119
 msgid "Unable to save game"
 msgstr "Spiel kann nicht gespeichert werden"
 
-#: client/si/commands.cpp:2515
+#: client/si/commands.cpp:2516
 msgid "Unable to save message: %s"
 msgstr "Nachricht kann nicht gespeichert werden: %s"
 
@@ -11264,6 +11272,10 @@ msgstr ""
 #: client/dialogs/export.cpp:509
 msgid "Unable to save: %s"
 msgstr "Kann nicht gespeichert werden: %s"
+
+#: util/connectionprovider.cpp:50
+msgid "Unable to set up HTTPS support"
+msgstr "Fehler beim Einrichten der HTTPS-Unterstützung"
 
 #: client/dialogs/pluginmanager.cpp:421
 msgid "Unable to uninstall plugin."
@@ -11401,7 +11413,7 @@ msgstr "Unbekannter Kommandozeilenparameter \"-%s\""
 msgid "Unknown error"
 msgstr "Unbekannter Fehler"
 
-#: share/resource/core_tiles.q:1101
+#: share/resource/core_tiles.q:1100
 msgid "Unknown government."
 msgstr "Unbekannte Regierungsform"
 
@@ -11616,7 +11628,7 @@ msgstr "Aktualisiere Plugin '%s'..."
 msgid "Uploading data..."
 msgstr "Daten hochladen..."
 
-#: share/resource/core_tiles.q:438
+#: share/resource/core_tiles.q:437
 msgid "Usage"
 msgstr "Verbrauch"
 
@@ -12258,7 +12270,7 @@ msgstr ""
 msgid "Wait One Turn"
 msgstr "Warte einen Zug"
 
-#: interpreter/process.cpp:2025
+#: interpreter/process.cpp:2020
 msgid "Waiting"
 msgstr "Wartet"
 
@@ -12339,7 +12351,7 @@ msgid "Warp %d"
 msgstr "Warp %d"
 
 #: client/tiles/historymovementtile.cpp:83
-#: client/tiles/shipmovementtile.cpp:358 share/resource/core_tiles.q:835
+#: client/tiles/shipmovementtile.cpp:358 share/resource/core_tiles.q:834
 #: share/resource/core_ui.q:1937
 msgid "Warp Factor"
 msgstr "Warp-Faktor"
@@ -12357,7 +12369,7 @@ msgid "Warp/Time: 6/%d 7/%d 8/%d 9/%d"
 msgstr "Warp/Zeit: 6/%d 7/%d 8/%d 9/%d"
 
 #: client/tiles/shipmovementtile.cpp:356 share/resource/core_tiles.q:109
-#: share/resource/core_tiles.q:268 share/resource/core_tiles.q:832
+#: share/resource/core_tiles.q:267 share/resource/core_tiles.q:831
 #: share/resource/core_ui.q:793 share/resource/core_ui.q:797
 msgid "Waypoint"
 msgstr "Kurs"
@@ -12922,7 +12934,7 @@ msgstr "annehmen"
 msgid "aggressor"
 msgstr "Aggressor"
 
-#: game/searchquery.cpp:334
+#: game/searchquery.cpp:339
 msgid "all"
 msgstr "alle"
 
@@ -12954,12 +12966,12 @@ msgstr "fragen"
 msgid "at %d"
 msgstr "bei %d"
 
-#: interpreter/process.cpp:657
+#: interpreter/process.cpp:656
 msgid "at %s"
 msgstr "bei %s"
 
 #: client/tiles/shipmovementtile.cpp:223 share/resource/core_tiles.q:113
-#: share/resource/core_tiles.q:409 share/resource/core_tiles.q:845
+#: share/resource/core_tiles.q:408 share/resource/core_tiles.q:844
 msgid "at waypoint"
 msgstr "am Ziel"
 
@@ -13001,19 +13013,19 @@ msgstr "nach Spieler"
 msgid "by team"
 msgstr "nach Team"
 
-#: interpreter/process.cpp:599
+#: interpreter/process.cpp:598
 msgid "called by %s"
 msgstr "aufgerufen von %s"
 
-#: interpreter/process.cpp:598
+#: interpreter/process.cpp:597
 msgid "called by %s, file '%s', line %d"
 msgstr "aufgerufen von %s, Datei '%s', Zeile %d"
 
-#: interpreter/process.cpp:597
+#: interpreter/process.cpp:596
 msgid "called by file '%s'"
 msgstr "aufgerufen aus Datei '%s'"
 
-#: interpreter/process.cpp:596
+#: interpreter/process.cpp:595
 msgid "called by file '%s', line %d"
 msgstr "aufgerufen aus Datei '%s', Zeile %d"
 
@@ -13037,7 +13049,7 @@ msgstr "Chunnel zu %s"
 msgid "chunnel, %d kt"
 msgstr "Chunnel, %d kt"
 
-#: share/resource/core_tiles.q:798
+#: share/resource/core_tiles.q:797
 msgid "cl."
 msgstr "cl."
 
@@ -13215,10 +13227,6 @@ msgstr "flach"
 msgid "friendly code too long; truncated"
 msgstr "Kommandocode war zu lang und wurde gekürzt"
 
-#: client/help.cpp:118
-msgid "from %s"
-msgstr "aus %s"
-
 #: client/map/minefieldmissionoverlay.cpp:61
 msgid "gone (%d torp%!1{s%})"
 msgstr "geräumt (%d Torpedo%!1{s%})"
@@ -13264,19 +13272,19 @@ msgstr "Host, alle Spieler"
 msgid "hyperjump"
 msgstr "Hypersprung"
 
-#: interpreter/process.cpp:593
+#: interpreter/process.cpp:592
 msgid "in %s"
 msgstr "in %s"
 
-#: interpreter/process.cpp:592
+#: interpreter/process.cpp:591
 msgid "in %s, file '%s', line %d"
 msgstr "in %s, Datei '%s', Zeile %d"
 
-#: interpreter/process.cpp:591
+#: interpreter/process.cpp:590
 msgid "in file '%s'"
 msgstr "in Datei '%s'"
 
-#: interpreter/filecommandsource.cpp:40 interpreter/process.cpp:590
+#: interpreter/filecommandsource.cpp:39 interpreter/process.cpp:589
 msgid "in file '%s', line %d"
 msgstr "in Datei '%s', Zeile %d"
 
@@ -13395,11 +13403,11 @@ msgstr "behalten"
 #: game/map/shipinfo.cpp:300 game/map/shipinfo.cpp:347
 #: game/map/shipinfo.cpp:349 game/map/shipinfo.cpp:352
 #: game/map/shipinfo.cpp:355 game/map/shipinfo.cpp:358
-#: share/resource/core_tiles.q:1029 share/resource/core_tiles.q:1161
-#: share/resource/core_tiles.q:796 share/resource/core_tiles.q:922
-#: share/resource/core_tiles.q:923 share/resource/core_tiles.q:924
-#: share/resource/core_tiles.q:925 share/resource/core_tiles.q:926
-#: share/resource/core_tiles.q:984 share/resource/core_tiles.q:989
+#: share/resource/core_tiles.q:1028 share/resource/core_tiles.q:1160
+#: share/resource/core_tiles.q:795 share/resource/core_tiles.q:921
+#: share/resource/core_tiles.q:922 share/resource/core_tiles.q:923
+#: share/resource/core_tiles.q:924 share/resource/core_tiles.q:925
+#: share/resource/core_tiles.q:983 share/resource/core_tiles.q:988
 msgid "kt"
 msgstr "kt"
 
@@ -13454,8 +13462,8 @@ msgstr "max."
 #: client/widgets/hullspecificationsheet.cpp:81
 #: client/widgets/itemcostdisplay.cpp:125 game/element.cpp:77
 #: game/map/info/info.cpp:644 game/spec/cost.cpp:16
-#: share/resource/core_tiles.q:1028 share/resource/core_tiles.q:1162
-#: share/resource/core_tiles.q:799 share/resource/core_tiles.q:949
+#: share/resource/core_tiles.q:1027 share/resource/core_tiles.q:1161
+#: share/resource/core_tiles.q:798 share/resource/core_tiles.q:948
 msgid "mc"
 msgstr "mc"
 
@@ -13563,7 +13571,7 @@ msgstr "nein (standardmäßig sichtbar)"
 msgid "no action specified"
 msgstr "keine Aktion angegeben"
 
-#: share/resource/core_tiles.q:693 share/resource/core_tiles.q:707
+#: share/resource/core_tiles.q:692 share/resource/core_tiles.q:706
 msgid "no beam weapons"
 msgstr "Keine Geschütze"
 
@@ -13581,7 +13589,7 @@ msgstr "kein Befehl angegeben. Mit \"%s -h\" erhalten Sie Hilfe"
 msgid "no commands specified. Use '%s -h' for help."
 msgstr "keine Befehle angegeben. Mit \"%s -h\" erhalten Sie Hilfe"
 
-#: share/resource/core_tiles.q:514 share/resource/core_tiles.q:549
+#: share/resource/core_tiles.q:513 share/resource/core_tiles.q:548
 msgid "no fighters aboard"
 msgstr "keine Raumjäger geladen"
 
@@ -13638,11 +13646,11 @@ msgstr "keine Result-Dateien gefunden. Mit \"%s -h\" erhalten Sie Hilfe"
 msgid "no search string specified. Use '%s -h' for help"
 msgstr "kein Suchbegriff angegeben. Mit \"%s -h\" erhalten Sie Hilfe"
 
-#: share/resource/core_tiles.q:739 share/resource/core_tiles.q:747
+#: share/resource/core_tiles.q:738 share/resource/core_tiles.q:746
 msgid "no secondary weapons"
 msgstr "keine Sekundärwaffe"
 
-#: share/resource/core_tiles.q:498 share/resource/core_tiles.q:533
+#: share/resource/core_tiles.q:497 share/resource/core_tiles.q:532
 msgid "no torpedoes aboard"
 msgstr "keine Torpedos geladen"
 
@@ -13663,19 +13671,19 @@ msgstr "unerwartete Nicht-Option. Mit \"%s -h\" erhalten Sie Hilfe"
 #: game/proxy/simulationsetupproxy.cpp:1033
 #: game/proxy/simulationsetupproxy.cpp:1073
 #: game/proxy/simulationsetupproxy.cpp:137
-#: game/proxy/simulationsetupproxy.cpp:92 game/searchquery.cpp:336
+#: game/proxy/simulationsetupproxy.cpp:92 game/searchquery.cpp:341
 #: game/sim/ability.cpp:40 game/sim/configuration.cpp:169
 #: game/sim/consoleapplication.cpp:672 game/spec/info/info.cpp:160
 #: game/tables/basemissionname.cpp:18 game/tables/mineralmassclassname.cpp:26
 #: game/tables/nativegovernmentname.cpp:11 game/tables/nativeracename.cpp:11
 #: game/v3/udata/messagebuilder.cpp:378 game/vcr/objectinfo.cpp:127
 #: game/vcr/objectinfo.cpp:131 game/vcr/objectinfo.cpp:140
-#: game/vcr/objectinfo.cpp:147 share/resource/core_tiles.q:1185
+#: game/vcr/objectinfo.cpp:147 share/resource/core_tiles.q:1184
 #: share/resource/core_tiles.q:123 share/resource/core_tiles.q:175
-#: share/resource/core_tiles.q:185 share/resource/core_tiles.q:314
-#: share/resource/core_tiles.q:362 share/resource/core_tiles.q:472
-#: share/resource/core_tiles.q:480 share/resource/core_tiles.q:521
-#: share/resource/core_tiles.q:556 share/resource/core_tiles.q:565
+#: share/resource/core_tiles.q:184 share/resource/core_tiles.q:313
+#: share/resource/core_tiles.q:361 share/resource/core_tiles.q:471
+#: share/resource/core_tiles.q:479 share/resource/core_tiles.q:520
+#: share/resource/core_tiles.q:555 share/resource/core_tiles.q:564
 #: share/resource/core_ui.q:1201 util/range.hpp:137
 msgid "none"
 msgstr "kein"
@@ -13718,9 +13726,9 @@ msgstr "nicht bewegt"
 #: client/map/distanceoverlay.cpp:345 client/tiles/shipmovementtile.cpp:200
 #: client/tiles/shipmovementtile.cpp:207 client/tiles/shipmovementtile.cpp:229
 #: game/proxy/ufoproxy.cpp:103 share/resource/core_tiles.q:115
-#: share/resource/core_tiles.q:272 share/resource/core_tiles.q:393
-#: share/resource/core_tiles.q:413 share/resource/core_tiles.q:835
-#: share/resource/core_tiles.q:847
+#: share/resource/core_tiles.q:271 share/resource/core_tiles.q:392
+#: share/resource/core_tiles.q:412 share/resource/core_tiles.q:834
+#: share/resource/core_tiles.q:846
 msgid "not moving"
 msgstr "bewegt sich nicht"
 
@@ -13780,7 +13788,7 @@ msgstr "Option '-O' benötigt eine Zahl zwischen %d und %d als Parameter"
 msgid "option '-P' needs a player number as parameter"
 msgstr "Option '-P' benötigt eine Spielernummer als Parameter"
 
-#: game/searchquery.cpp:351
+#: game/searchquery.cpp:356
 msgid "others"
 msgstr "andere"
 
@@ -13852,7 +13860,7 @@ msgstr "Parameter zu '--log' ist nicht gültig"
 msgid "planet"
 msgstr "Planet"
 
-#: game/searchquery.cpp:343
+#: game/searchquery.cpp:348
 msgid "planets"
 msgstr "Planeten"
 
@@ -13929,7 +13937,7 @@ msgstr "verstreut"
 msgid "ship"
 msgstr "Schiff"
 
-#: game/searchquery.cpp:340
+#: game/searchquery.cpp:345
 msgid "ships"
 msgstr "Schiffe"
 
@@ -13957,7 +13965,7 @@ msgstr "stabil (<15%)"
 msgid "standard"
 msgstr "Standard"
 
-#: game/searchquery.cpp:345
+#: game/searchquery.cpp:350
 msgid "starbases"
 msgstr "Sternenbasen"
 
@@ -14023,7 +14031,7 @@ msgid "too few parameters. Use '%s -h' for help."
 msgstr "zu wenig Parameter. Nutze '%s -h' für Hilfe."
 
 #: client/map/distanceoverlay.cpp:348 client/tiles/shipmovementtile.cpp:235
-#: share/resource/core_tiles.q:415 share/resource/core_tiles.q:849
+#: share/resource/core_tiles.q:414 share/resource/core_tiles.q:848
 msgid "too long"
 msgstr "zu lange"
 
@@ -14068,7 +14076,7 @@ msgstr "tropisch"
 msgid "turn %d"
 msgstr "Zug %d"
 
-#: game/searchquery.cpp:348
+#: game/searchquery.cpp:353
 msgid "ufos"
 msgstr "Ufos"
 
@@ -14107,7 +14115,7 @@ msgstr "unzufrieden"
 #: game/proxy/ufoproxy.cpp:129 game/proxy/ufoproxy.cpp:136
 #: game/proxy/ufoproxy.cpp:91 game/ref/historyshipselection.cpp:47
 #: game/ref/sortby.cpp:435 game/ref/sortby.cpp:469 game/ref/sortby.cpp:512
-#: game/vcr/objectinfo.cpp:202 share/resource/core_tiles.q:449
+#: game/vcr/objectinfo.cpp:202 share/resource/core_tiles.q:448
 msgid "unknown"
 msgstr "unbekannt"
 
@@ -14161,23 +14169,23 @@ msgstr "Ausgabedateiname nicht erkannt: %s"
 msgid "unstable (<50%)"
 msgstr "instabil (<50%)"
 
-#: share/resource/core_tiles.q:591 util/range.hpp:144
+#: share/resource/core_tiles.q:590 util/range.hpp:144
 msgid "up to %d"
 msgstr "bis zu %d"
 
-#: share/resource/core_tiles.q:699
+#: share/resource/core_tiles.q:698
 msgid "up to %d %s"
 msgstr "bis zu %d %s"
 
-#: share/resource/core_tiles.q:478 share/resource/core_tiles.q:705
+#: share/resource/core_tiles.q:477 share/resource/core_tiles.q:704
 msgid "up to %d beam%!1{s%}"
 msgstr "bis zu %d Geschütz%!1{e%}"
 
-#: share/resource/core_tiles.q:763
+#: share/resource/core_tiles.q:762
 msgid "up to %d crew"
 msgstr "bis zu %d Crew"
 
-#: share/resource/core_tiles.q:490 share/resource/core_tiles.q:743
+#: share/resource/core_tiles.q:489 share/resource/core_tiles.q:742
 msgid "up to %d torpedo launcher%!1{s%}"
 msgstr "bis zu %d Torpedorohr%!1{e%}"
 

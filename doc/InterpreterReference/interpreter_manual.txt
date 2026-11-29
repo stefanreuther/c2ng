@@ -1123,6 +1123,7 @@ The following overview applies to PCC2 and, where appropriate, also for 1.x.
  <tr><td>{BaseLock (Keymap)|BaseLock}(Base, Starchart)</td>              <td>Active when a base is selected in the starchart.</td></tr>
  <tr><td>{RaceScreen (Keymap)|RaceScreen}(Global)</td>                   <td>Active on race screen.</td></tr>
  <tr><td>{Simulator (Keymap)|Simulator}(Global)</td>                     <td>Active on battle simulator.</td></tr>
+ <tr><td>{MinefieldScreen (Keymap)|MinefieldScreen</td>                  <td>Active on minefield information screen.</td></tr>
  <!--<tr><td>ShipBuildScreen(Global)</td>                                <td>Active on ship build screen.</td></tr>-->
 </table>
 --------------------------------------------------------------------------------
@@ -1683,6 +1684,8 @@ and {@group Global Command|global commands}.
 ===  Versions
 ===
 
+--------------------------------------------------------------------------------
+@version PCC2 2.41.6
 --------------------------------------------------------------------------------
 @version PCC2 2.41.5
 - {Load (Elementary Command)|Load} and {TryLoad} can load binary files (<tt>*.qc</tt>) that can be created
@@ -2638,4 +2641,10 @@ Keys on this {int:index:type:keymap|keymap} are active on the <a href="pcc2:bsim
 
 This keymap includes (derives from) {Global (Keymap)|Global}.
 @since PCC2 2.41.5
+--------------------------------------------------------------------------------
+@q MinefieldScreen:Keymap (Keymap)
+@noproto
+| Bind MinefieldScreen key := command
+Keys on this {int:index:type:keymap|keymap} are active on the <a href="pcc2:minescreen">minefield screen</a>.
+@since PCC2 2.41.6
 --------------------------------------------------------------------------------

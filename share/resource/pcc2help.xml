@@ -932,9 +932,7 @@
         <ki key="Ctrl-S">Undo sell supplies;</ki>
         <ki key="T"><a href="pcc2:taxes">Taxes</a>;</ki>
         <ki key="G">Give planet away (PHost feature);</ki>
-        <ki key="I">Send information about this planet to another player.
-          Depending on host version/configuration, you can send current information (VPA data transmission),
-          or next-turn information (PHost "show" command);</ki>
+        <ki key="I"><a href="pcc2:share">Send information</a> about this planet to another player;</ki>
         <ki key="F8">Go to starbase if any, otherwise build one.</ki>
       </kl>
 
@@ -988,6 +986,36 @@
         <di term="Related command:"> <a href="int:name:ui.gotoscreen">UI.GotoScreen</a>;</di>
         <di term="Keymap:"> <a href="int:name:autotaskscreen">AutoTaskScreen</a>;</di>
         <di term="Script context:"> <a href="int:name:planet:context">Planet()</a>.</di>
+      </dl>
+    </page>
+
+    <!-- Share info -->
+    <page id="pcc2:share">
+      <h1>Share Information</h1>
+
+      <p>You can share specific information about your units with your allies.
+        Depending on host version and configuration, this feature comes in two flavors.</p>
+
+      <dl>
+        <di term="Current Information">
+          Send current information, encoded as a sub-space message.
+          Your ally will be able to receive this message using PCC or VPA.
+          It will not reflect changes you made after sending.
+          You can see (and delete) the message in the <a href="pcc2:revise">outbox</a>;
+        </di>
+        <di term="Next-Turn Information">
+          Request host to send next-turn information, as if the ally had scanned the unit that turn.
+          All client programs that can process sensor scans will be able to process the information.
+          This feature is supported since PHost 4.0h, and is controlled by the <tt>CPEnableShow</tt> configuration.
+        </di>
+      </dl>
+
+      <p>After choosing the type of message to send, PCC2 will ask you to select the players to send to.</p>
+
+      <h2>Reference</h2>
+      <dl>
+        <di term="Keys:"> <kbd>I</kbd> from <a href="pcc2:planetscreen">planet screen</a>
+        and <a href="pcc2:minescreen">minefield info</a>;</di>
       </dl>
     </page>
 
@@ -1456,9 +1484,17 @@
         <ki key="Tab">Browse through minefields with same center;</ki>
         <ki key="S">Show how many beams are needed to sweep this field;</ki>
         <ki key="P">Go to planet controlling this minefield;</ki>
+        <ki key="I"><a href="pcc2:share">Send information</a> about this minefield to another player;</ki>
         <ki key="Del">Remove minefield from starchart.
           This will just remove the minefield from the map,
           it will not sweep the field. The field will re-appear when it is scanned again;</ki>
+        <ki key="+, -">Change distance for "safe passage" prediction.
+          By default, PCC2 will compute the chance to traverse the minefield from center to edge (radius).
+          You can request the chance for different distances.
+          <kbd>+, -</kbd> change the distance in 10 ly increments.
+          With <kbd>Shift</kbd>, change in 1 ly increments.
+          With <a href="prefixarg">prefix</a>, change by given amount;</ki>
+        <ki key="=">With <a href="prefixarg">prefix</a>m set distance for "safe passage" prediction;</ki>
         <ki key="Enter">Show minefield in <a href="pcc2:starchart">starchart</a>.</ki>
       </kl>
 

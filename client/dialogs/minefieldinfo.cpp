@@ -11,6 +11,7 @@
 #include "client/si/control.hpp"
 #include "client/tiles/selectionheadertile.hpp"
 #include "client/widgets/helpwidget.hpp"
+#include "client/widgets/keymapwidget.hpp"
 #include "game/game.hpp"
 #include "game/interface/minefieldcontext.hpp"
 #include "game/proxy/configurationproxy.hpp"
@@ -22,6 +23,7 @@
 #include "ui/invisiblewidget.hpp"
 #include "ui/layout/hbox.hpp"
 #include "ui/layout/vbox.hpp"
+#include "ui/prefixargument.hpp"
 #include "ui/rich/documentview.hpp"
 #include "ui/spacer.hpp"
 #include "ui/widgets/button.hpp"
@@ -39,6 +41,13 @@ using util::SkinColor;
 
 namespace {
     const int NUM_LINES = 7;
+
+    int pickPrefix(int prefix, int deflt)
+    {
+        return prefix != 0
+            ? prefix
+            : deflt;
+    }
 
     gfx::Point getPreferredMapSize(ui::Root& root)
     {
@@ -96,6 +105,7 @@ namespace {
         ui::widgets::SimpleTable m_minefieldTable;
         ui::widgets::SimpleTable m_passageTable;
         ui::widgets::Button m_planetButton;
+        client::widgets::KeymapWidget m_keymapWidget;
 
         // Status cache
         int m_passageDistance;
@@ -135,6 +145,7 @@ MinefieldInfoDialog::MinefieldInfoDialog(client::si::UserSide& iface,
       m_minefieldTable(root, 2, NUM_LINES),
       m_passageTable(root, 2, 2),
       m_planetButton("P", 'p', root),
+      m_keymapWidget(iface.gameSender(), root.engine().dispatcher(), *this),
       m_passageDistance(0),
       m_planetId(0),
       m_minefieldId(0),
@@ -143,6 +154,7 @@ MinefieldInfoDialog::MinefieldInfoDialog(client::si::UserSide& iface,
     m_proxy.sig_minefieldChange.add(this, &MinefieldInfoDialog::onMinefieldChange);
     m_proxy.sig_passageChange.add(this, &MinefieldInfoDialog::onPassageChange);
     initLabels();
+    m_keymapWidget.setKeymapName("MINEFIELDSCREEN");
 }
 
 void
@@ -189,7 +201,7 @@ MinefieldInfoDialog::run()
     ui::Group& cg111 = del.addNew(new ui::Group(del.addNew(new ui::layout::VBox(1))));
     cg111.add(btnP);
     cg111.add(btnS);
-    // cg111.add(btnI);
+    cg111.add(btnI);
     cg111.add(del.addNew(new ui::Spacer()));
     cg11.add(m_minefieldTable);
     cg11.add(del.addNew(new ui::Spacer()));
@@ -233,6 +245,7 @@ MinefieldInfoDialog::run()
 
     client::widgets::HelpWidget& help = del.addNew(new client::widgets::HelpWidget(m_root, m_translator, m_userSide.gameSender(), "pcc2:minescreen"));
     win.add(help);
+    win.add(del.addNew(new ui::PrefixArgument(m_root)));
 
     btnClose.sig_fire.addNewClosure(m_loop.makeStop(0));
     btnGoto.sig_fire.add(this, &MinefieldInfoDialog::onGoto);
@@ -247,7 +260,7 @@ MinefieldInfoDialog::run()
 }
 
 bool
-MinefieldInfoDialog::handleKey(util::Key_t key, int /*prefix*/)
+MinefieldInfoDialog::handleKey(util::Key_t key, int prefix)
 {
     // ex WMinefieldPassageTile::handleEvent
     using game::map::ObjectCursor;
@@ -301,23 +314,25 @@ MinefieldInfoDialog::handleKey(util::Key_t key, int /*prefix*/)
         return true;
 
      case '+':
-        setPassageDistance(m_passageDistance + 10);
+        setPassageDistance(m_passageDistance + pickPrefix(prefix, 10));
         return true;
 
      case util::KeyMod_Shift + '+':
-        setPassageDistance(m_passageDistance + 1);
+        setPassageDistance(m_passageDistance + pickPrefix(prefix, 1));
         return true;
 
      case '-':
-        setPassageDistance(m_passageDistance - 10);
+        setPassageDistance(m_passageDistance - pickPrefix(prefix, 10));
         return true;
 
      case util::KeyMod_Shift + '-':
-        setPassageDistance(m_passageDistance - 1);
+        setPassageDistance(m_passageDistance - pickPrefix(prefix, 1));
         return true;
 
-     case 'i':
-        executeCommandWait("CCUI.Minefield.Share", false, "(Send Message)");
+     case '=':
+        if (prefix != 0) {
+            setPassageDistance(prefix);
+        }
         return true;
 
      case 'p':
@@ -331,7 +346,7 @@ MinefieldInfoDialog::handleKey(util::Key_t key, int /*prefix*/)
         return true;
 
      default:
-        return false;
+        return m_keymapWidget.handleKey(key, prefix);
     }
 }
 

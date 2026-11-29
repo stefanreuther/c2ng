@@ -1882,11 +1882,11 @@ client::si::IFCCEditShowCommand(game::Session& session, ScriptSide& si, RequestL
                 game::PlayerSet_t players = proxy.getAllPlayers(ind);
 
                 // Widget
-                // FIXME: client::widgets::HelpWidget help(root, tx, ctl.interface().gameSender(), "pcc2:msgout");
+                client::widgets::HelpWidget help(ctl.root(), tx, ctl.interface().gameSender(), "pcc2:share");
                 client::widgets::PlayerSetSelector setSelect(ctl.root(), names, players, tx);
                 setSelect.setSelectedPlayers(m_set);
                 client::dialogs::MessageReceiver dlg(m_title, setSelect, ctl.root(), tx);
-                // FIXME: dlg.addHelp(help);
+                dlg.addHelp(help);
                 dlg.pack();
                 ctl.root().centerWidget(dlg);
                 if (dlg.run() != 0) {

@@ -428,6 +428,8 @@ CreateKeymap PlanetSelectionDialog(SelectionDialog)
 CreateKeymap BaseSelectionDialog(SelectionDialog)
 CreateKeymap FleetSelectionDialog(SelectionDialog)
 
+CreateKeymap MinefieldScreen
+
 % Global Bindings
 Bind Global           "a-c"    := "UI.PopupConsole"
 Bind Global           "a-k"    := "UI.KeymapInfo"
@@ -766,6 +768,8 @@ Bind SelectionDialog  "c-tab"  := "CCUI.SelectNextMarkedHere"
 Bind SelectionDialog  "c-s-tab" := "CCUI.SelectPreviousMarkedHere"
 Bind SelectionDialog  "."      := "CCUI.ToggleSelection"
 Bind SelectionDialog  "h"      := "UI.Help 'pcc2:unitsel'",    "alt-h"  := "UI.Help 'pcc2:unitsel'"
+
+Bind MinefieldScreen  "i"      := "CCUI.Minefield.Share"
 
 On EnterDirectory Do TryLoad "autoexec.q"
 
