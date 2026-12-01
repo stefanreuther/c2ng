@@ -25,11 +25,7 @@ game::map::SimpleObjectCursor::SimpleObjectCursor(const ObjectCursor& other)
 
     // Copy position
     if (Id_t index = other.getCurrentIndex()) {
-        if (m_objectType != 0) {
-            if (m_objectType->getObjectByIndex(index)) {
-                setCurrentIndex(index);
-            }
-        }
+        trySetCurrentIndex(index);
     }
 }
 

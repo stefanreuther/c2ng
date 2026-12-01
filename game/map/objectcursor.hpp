@@ -57,6 +57,12 @@ namespace game { namespace map {
             \param marked true to accept only marked objects */
         void browse(Mode mode, bool marked);
 
+        /** Try to set an index.
+            \param index New index
+            \return true if this index corresponded to an object, and current was updated.
+            False if index did not correspond to an object, current index was unchanged. */
+        bool trySetCurrentIndex(Id_t index);
+
         /** Signal: index change.
             Called whenever the index (getCurrentIndex()) changes. */
         // ex sig_current_changed

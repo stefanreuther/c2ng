@@ -214,3 +214,45 @@ AFL_TEST("game.map.ObjectCursor:browse:here", a)
     c.browse(ObjectCursor::PreviousHere, false);
     a.checkEqual("12", c.getCurrentIndex(), 7);
 }
+
+/** Test trySetCurrentIndex. */
+AFL_TEST("game.map.ObjectCursor:trySetCurrentIndex", a)
+{
+    TestObject unmarked;
+
+    TestObjectType ty;
+    ty.addObject(unmarked);     // 1
+    ty.addObject(unmarked);     // 2
+    ty.addObject(unmarked);     // 3
+
+    TestObjectCursor c(ty, 3);
+
+    a.check("01", c.trySetCurrentIndex(1));
+    a.checkEqual("02", c.getCurrentIndex(), 1);
+
+    a.check("11", !c.trySetCurrentIndex(4));
+    a.checkEqual("12", c.getCurrentIndex(), 1);
+}
+
+/** Test trySetCurrentIndex with a null object type. */
+AFL_TEST("game.map.ObjectCursor:trySetCurrentIndex:null", a)
+{
+    class NullObjectCursor : public ObjectCursor {
+     public:
+        explicit NullObjectCursor(Id_t index)
+            : m_index(index)
+            { }
+        virtual ObjectType* getObjectType() const
+            { return 0; }
+        virtual void setCurrentIndex(Id_t index)
+            { m_index = index; }
+        virtual Id_t getCurrentIndex() const
+            { return m_index; }
+     private:
+        Id_t m_index;
+    };
+
+    NullObjectCursor c(7);
+    a.check("01", !c.trySetCurrentIndex(1));
+    a.checkEqual("02", c.getCurrentIndex(), 7);
+}

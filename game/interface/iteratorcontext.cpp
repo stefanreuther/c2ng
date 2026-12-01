@@ -357,9 +357,8 @@ game::interface::IteratorContext::set(PropertyIndex_t index, const afl::data::Va
      case iitCurrent:
         if (checkIntegerArg(v, value, 0, INT_MAX)) {
             if (game::map::ObjectCursor* cursor = m_provider->getCursor()) {
-                game::map::ObjectType* type = cursor->getObjectType();
-                if (type != 0 && type->getObjectByIndex(v) != 0) {
-                    cursor->setCurrentIndex(v);
+                if (cursor->trySetCurrentIndex(v)) {
+                    // ok
                 } else {
                     throw interpreter::Error::rangeError();
                 }

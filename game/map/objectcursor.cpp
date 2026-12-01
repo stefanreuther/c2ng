@@ -52,3 +52,17 @@ game::map::ObjectCursor::browse(Mode mode, bool marked)
         }
     }
 }
+
+// Try to set an index.
+bool
+game::map::ObjectCursor::trySetCurrentIndex(Id_t index)
+{
+    // ex client/screens.cc:trySetIndex (sort-of)
+    ObjectType* type = getObjectType();
+    if (type != 0 && type->getObjectByIndex(index) != 0) {
+        setCurrentIndex(index);
+        return true;
+    } else {
+        return false;
+    }
+}

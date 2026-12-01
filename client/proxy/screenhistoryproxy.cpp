@@ -121,19 +121,6 @@ namespace {
         return String_t();
     }
 
-    bool setCursor(game::map::ObjectCursor& cursor, game::Id_t id)
-    {
-        // ex client/screens.cc:trySetIndex (sort-of)
-        // FIXME: make this a method of ObjectCursor?
-        game::map::ObjectType* ty = cursor.getObjectType();
-        if (ty != 0 && ty->getObjectByIndex(id) != 0) {
-            cursor.setCurrentIndex(id);
-            return true;
-        } else {
-            return false;
-        }
-    }
-
     bool activate(game::Session& session, ScreenHistory::Reference ref)
     {
         // ex scrhist.pas:GotoHistoryScreen
@@ -147,21 +134,21 @@ namespace {
 
          case ScreenHistory::Ship:
          case ScreenHistory::ShipTask:
-            return setCursor(pGame->cursors().currentShip(), ref.getX());
+            return pGame->cursors().currentShip().trySetCurrentIndex(ref.getX());
 
          case ScreenHistory::Planet:
          case ScreenHistory::PlanetTask:
-            return setCursor(pGame->cursors().currentPlanet(), ref.getX());
+            return pGame->cursors().currentPlanet().trySetCurrentIndex(ref.getX());
 
          case ScreenHistory::Starbase:
          case ScreenHistory::StarbaseTask:
-            return setCursor(pGame->cursors().currentBase(), ref.getX());
+            return pGame->cursors().currentBase().trySetCurrentIndex(ref.getX());
 
          case ScreenHistory::HistoryShip:
-            return setCursor(pGame->cursors().currentHistoryShip(), ref.getX());
+            return pGame->cursors().currentHistoryShip().trySetCurrentIndex(ref.getX());
 
          case ScreenHistory::Fleet:
-            return setCursor(pGame->cursors().currentFleet(), ref.getX());
+            return pGame->cursors().currentFleet().trySetCurrentIndex(ref.getX());
 
          case ScreenHistory::Starchart:
             pGame->cursors().location().set(game::map::Point(ref.getX(), ref.getY()));
