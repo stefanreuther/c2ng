@@ -60,12 +60,6 @@ namespace gfx { namespace sdl2 {
         uint32_t m_grabDelay;              ///< Mouse grab delay, ms. Suppress mouse movement after enabling grab.
         uint32_t m_grabEnableTime;         ///< Time of last grab enable.
 
-        // Double click
-        uint32_t m_lastClickTime;          ///< Time of last click.
-        Point m_lastClickPosition;         ///< Position of last click.
-        bool m_buttonPressed;              ///< true if a button was pressed last time.
-        uint32_t m_doubleClickDelay;       ///< Double click delay, ms. FIXME: make this configurable
-
         // Command performance hack, see handleEvent()
         afl::sys::Semaphore m_runnableSemaphore;
         bool m_lastWasRunnable;

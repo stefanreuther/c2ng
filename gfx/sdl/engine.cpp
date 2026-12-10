@@ -201,10 +201,6 @@ gfx::sdl::Engine::Engine(afl::sys::LogListener& log, afl::string::Translator& tx
       m_grabEnabled(false),
       m_grabDelay(1000 / 10),
       m_grabEnableTime(0),
-      m_lastClickTime(0),
-      m_lastClickPosition(),
-      m_buttonPressed(false),
-      m_doubleClickDelay(1000 / 3),
       m_runnableSemaphore(0),
       m_lastWasRunnable(false),
       m_timerQueue(),
@@ -559,22 +555,6 @@ gfx::sdl::Engine::handleMouse(EventConsumer& consumer, const SDL_MouseButtonEven
         // Convert event
         Point pt = infinite ? Point() : Point(be.x, be.y);
         EventConsumer::MouseButtons_t btn = convertMouseButtons(SDL_GetMouseState(0, 0) | addButton, convertModifier(SDL_GetModState()));
-
-        if (btn.empty() && m_buttonPressed) {
-            // Mouse was released
-            uint32_t time = afl::sys::Time::getTickCounter();
-            if (m_lastClickTime > 0
-                && time - m_lastClickTime < m_doubleClickDelay
-                && std::abs(m_lastClickPosition.getX() - pt.getX()) < 5 && std::abs(m_lastClickPosition.getY() - pt.getY()) < 5)
-            {
-                btn += EventConsumer::DoubleClick;
-                m_lastClickTime = 0;
-            } else {
-                m_lastClickTime = time;
-            }
-            m_lastClickPosition = pt;
-        }
-        m_buttonPressed = !(btn - EventConsumer::DoubleClick).empty();
         consumer.handleMouse(pt, btn);
         return true;
     }

@@ -9,6 +9,7 @@
 #include "gfx/nullcolorscheme.hpp"
 #include "ui/cardgroup.hpp"
 #include "ui/spacer.hpp"
+#include "afl/sys/time.hpp"
 
 namespace {
     class KeyPoster : public ui::Root::EventTask_t {
@@ -39,7 +40,10 @@ ui::Root::Root(gfx::Engine& engine, gfx::ResourceProvider& provider, const gfx::
       m_mousePosition(),
       m_mouseButtons(),
       m_mousePrefix(0),
-      m_mousePrefixPosted(false)
+      m_mousePrefixPosted(false),
+      m_lastClickTime(0),
+      m_lastClickPosition(),
+      m_doubleClickDelay(1000 / 3)
 {
     initWindow();
     setState(FocusedState, true);
@@ -144,15 +148,32 @@ ui::Root::handleKey(util::Key_t key, int prefix)
 bool
 ui::Root::handleMouse(gfx::Point pt, MouseButtons_t pressedButtons)
 {
+    bool wasPressed = !m_mouseButtons.empty();
+
     // Save mouse event for later postMouseEvent().
-    // We must discard the DoubleClick bit to avoid generating repeated double clicks.
     m_mouseEventKnown = true;
     m_mousePosition = pt;
-    m_mouseButtons = pressedButtons - DoubleClick;
+    m_mouseButtons = pressedButtons;
 
     // If this is a button release, it must either consume the prefix or post a new one.
     // Otherwise, we assume the user clicked at a non prefix-capable widget and discard it below.
     m_mousePrefixPosted = false;
+
+    // Double-click handling
+    if (pressedButtons.empty() && wasPressed) {
+        // Mouse was released
+        uint32_t time = afl::sys::Time::getTickCounter();
+        if (m_lastClickTime > 0
+            && time - m_lastClickTime < m_doubleClickDelay
+            && std::abs(m_lastClickPosition.getX() - pt.getX()) < 5 && std::abs(m_lastClickPosition.getY() - pt.getY()) < 5)
+        {
+            pressedButtons += DoubleClick;
+            m_lastClickTime = 0;
+        } else {
+            m_lastClickTime = time;
+        }
+        m_lastClickPosition = pt;
+    }
 
     // Process the event
     bool did = defaultHandleMouse(pt, pressedButtons);
@@ -307,6 +328,13 @@ void
 ui::Root::saveScreenshot()
 {
     sig_screenshot.raise(*m_window);
+}
+
+// Set double-click delay.
+void
+ui::Root::setDoubleClickDelay(uint32_t ms)
+{
+    m_doubleClickDelay = ms;
 }
 
 void

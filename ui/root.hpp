@@ -217,6 +217,12 @@ namespace ui {
             Saves the current canvas by invoking sig_screenshot with the right parameters. */
         void saveScreenshot();
 
+        /** Set double-click delay.
+            If the mouse is clicked twice within this interval,
+            generates a DoubleClick flag.
+            \param ms Time */
+        void setDoubleClickDelay(uint32_t ms);
+
         /** Signal: take screenshot.
             \param canvas Screen canvas */
         afl::base::Signal<void(gfx::Canvas&)> sig_screenshot;
@@ -242,6 +248,11 @@ namespace ui {
         MouseButtons_t m_mouseButtons;                                     ///< Mouse state: last button state.
         int m_mousePrefix;                                                 ///< Mouse state: prefix for next mouse click.
         bool m_mousePrefixPosted;                                          ///< Mouse state: recognition of unused prefix. See handleMouse()
+
+        // Double click
+        uint32_t m_lastClickTime;          ///< Time of last click.
+        gfx::Point m_lastClickPosition;    ///< Position of last click.
+        uint32_t m_doubleClickDelay;       ///< Double click delay, ms.
 
         void initWindow();
         void performDeferredRedraws();
