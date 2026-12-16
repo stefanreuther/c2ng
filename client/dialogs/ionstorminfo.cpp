@@ -13,6 +13,7 @@
 #include "client/si/control.hpp"
 #include "client/tiles/selectionheadertile.hpp"
 #include "client/widgets/helpwidget.hpp"
+#include "game/interface/referencecontextprovider.hpp"
 #include "game/proxy/ionstormproxy.hpp"
 #include "ui/eventloop.hpp"
 #include "ui/group.hpp"
@@ -30,6 +31,8 @@
 #include "util/skincolor.hpp"
 #include "util/string.hpp"
 
+using game::Reference;
+using game::interface::ReferenceContextProvider;
 using game::proxy::IonStormProxy;
 using util::SkinColor;
 
@@ -278,7 +281,7 @@ IonStormInfoDialog::handleOverlayMessage(client::si::RequestLink2 link, String_t
 afl::base::Optional<game::Id_t>
 IonStormInfoDialog::getFocusedObjectId(game::Reference::Type type) const
 {
-    if (type == game::Reference::IonStorm) {
+    if (type == Reference::IonStorm) {
         return m_info.stormId;
     } else {
         return defaultGetFocusedObjectId(type);
@@ -288,7 +291,7 @@ IonStormInfoDialog::getFocusedObjectId(game::Reference::Type type) const
 game::interface::ContextProvider*
 IonStormInfoDialog::createContextProvider()
 {
-    return 0;
+    return new ReferenceContextProvider(Reference(Reference::IonStorm, m_info.stormId));
 }
 
 void

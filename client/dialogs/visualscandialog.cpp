@@ -23,6 +23,7 @@
 #include "client/widgets/hullspecificationsheet.hpp"
 #include "client/widgets/referencelistbox.hpp"
 #include "game/game.hpp"
+#include "game/interface/referencecontextprovider.hpp"
 #include "game/map/ship.hpp"
 #include "game/proxy/configurationproxy.hpp"
 #include "game/proxy/hullspecificationproxy.hpp"
@@ -51,6 +52,7 @@
 using client::si::OutputState;
 using client::widgets::CostSummaryList;
 using game::Reference;
+using game::interface::ReferenceContextProvider;
 using game::proxy::ShipInfoProxy;
 using game::spec::CostSummary;
 using ui::widgets::BaseButton;
@@ -1034,10 +1036,8 @@ client::dialogs::VisualScanDialog::Window::getFocusedObjectId(game::Reference::T
 game::interface::ContextProvider*
 client::dialogs::VisualScanDialog::Window::createContextProvider()
 {
-    // FIXME: should be ship.
-    return 0;
+    return new ReferenceContextProvider(getCurrentReference());
 }
-
 
 void
 client::dialogs::VisualScanDialog::Window::onListChange(const game::ref::UserList& list)

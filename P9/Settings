@@ -12,10 +12,11 @@ GENERATE =
 
 # Target definitions
 TARGETS += gamelib
-FILES_gamelib = game/map/locationcontroller.cpp \
-    game/map/locationcontroller.hpp game/interface/commandtask.cpp \
-    game/interface/commandtask.hpp game/interface/scripttask.hpp \
-    game/interface/simclassresultcontext.cpp \
+FILES_gamelib = game/interface/referencecontextprovider.cpp \
+    game/interface/referencecontextprovider.hpp \
+    game/map/locationcontroller.cpp game/map/locationcontroller.hpp \
+    game/interface/commandtask.cpp game/interface/commandtask.hpp \
+    game/interface/scripttask.hpp game/interface/simclassresultcontext.cpp \
     game/interface/simclassresultcontext.hpp \
     game/interface/simunitresultcontext.cpp \
     game/interface/simunitresultcontext.hpp \
@@ -1905,7 +1906,8 @@ DEPEND_c2reshack = guilib gamelib afl
 
 # Testsuite
 TARGETS += testsuite
-FILES_testsuite = test/game/map/locationcontrollertest.cpp \
+FILES_testsuite = test/game/interface/referencecontextprovidertest.cpp \
+    test/game/map/locationcontrollertest.cpp \
     test/game/interface/commandtasktest.cpp \
     test/game/interface/scripttasktest.cpp \
     test/game/interface/simclassresultcontexttest.cpp \

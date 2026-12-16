@@ -19,6 +19,7 @@
 #include "game/game.hpp"
 #include "game/interface/contextprovider.hpp"
 #include "game/interface/planetcontext.hpp"
+#include "game/interface/referencecontextprovider.hpp"
 #include "game/interface/shipcontext.hpp"
 #include "game/map/planet.hpp"
 #include "game/map/ship.hpp"
@@ -33,6 +34,7 @@
 #include "util/unicodechars.hpp"
 
 using game::config::UserConfiguration;
+using game::interface::ReferenceContextProvider;
 using game::proxy::LockProxy;
 
 namespace {
@@ -51,42 +53,6 @@ namespace {
         IdMouseStickiness,
         IdMouseWheelMode,
         IdAnimThreshold
-    };
-
-
-    /*
-     *  ContextProvider implementation for starchart: create context according to a game::Reference
-     *  FIXME: should this be in a public place?
-     */
-    class ContextProvider : public game::interface::ContextProvider {
-     public:
-        ContextProvider(game::Reference ref)
-            : m_ref(ref)
-            { }
-        virtual void createContext(game::Session& session, interpreter::ContextReceiver& recv)
-            {
-                if (game::Game* g = session.getGame().get()) {
-                    switch (m_ref.getType()) {
-                     case game::Reference::Ship:
-                        if (interpreter::Context* ctx = game::interface::ShipContext::create(m_ref.getId(), session, *g, g->viewpointTurn())) {
-                            recv.pushNewContext(ctx);
-                        }
-                        break;
-
-                     case game::Reference::Planet:
-                     case game::Reference::Starbase:
-                        if (interpreter::Context* ctx = game::interface::PlanetContext::create(m_ref.getId(), session, *g, g->viewpointTurn())) {
-                            recv.pushNewContext(ctx);
-                        }
-                        break;
-
-                     default:
-                        break;
-                    }
-                }
-            }
-     private:
-        game::Reference m_ref;
     };
 
     /* UI-side canonicalisation of tag names: "0" and "" are the same.
@@ -525,7 +491,7 @@ game::interface::ContextProvider*
 client::map::Screen::createContextProvider()
 {
     // ex StarchartWidget::enumContexts (sort-of)
-    return new ContextProvider(m_currentObject);
+    return new ReferenceContextProvider(m_currentObject);
 }
 
 void

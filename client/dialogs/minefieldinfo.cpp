@@ -14,6 +14,7 @@
 #include "client/widgets/keymapwidget.hpp"
 #include "game/game.hpp"
 #include "game/interface/minefieldcontext.hpp"
+#include "game/interface/referencecontextprovider.hpp"
 #include "game/proxy/configurationproxy.hpp"
 #include "game/proxy/minefieldproxy.hpp"
 #include "game/turn.hpp"
@@ -36,6 +37,8 @@
 #include "util/numberformatter.hpp"
 #include "util/skincolor.hpp"
 
+using game::Reference;
+using game::interface::ReferenceContextProvider;
 using game::proxy::MinefieldProxy;
 using util::SkinColor;
 
@@ -405,23 +408,7 @@ MinefieldInfoDialog::getFocusedObjectId(game::Reference::Type type) const
 game::interface::ContextProvider*
 MinefieldInfoDialog::createContextProvider()
 {
-    class ContextProvider : public game::interface::ContextProvider {
-     public:
-        ContextProvider(game::Id_t id)
-            : m_id(id)
-            { }
-        virtual void createContext(game::Session& session, interpreter::ContextReceiver& recv)
-            {
-                if (game::Game* g = session.getGame().get()) {
-                    if (interpreter::Context* ctx = game::interface::MinefieldContext::create(m_id, session, *g, g->viewpointTurn(), false)) {
-                        recv.pushNewContext(ctx);
-                    }
-                }
-            }
-     private:
-        game::Id_t m_id;
-    };
-    return new ContextProvider(m_minefieldId);
+    return new ReferenceContextProvider(Reference(Reference::Minefield, m_minefieldId));
 }
 
 void
