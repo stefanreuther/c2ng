@@ -881,7 +881,7 @@ AFL_TEST("game.interface.TaskEditorContext:itmInsert:at-pc", a)
     callMethod(env, *edit, game::interface::itmInsert, seg);
 
     a.checkEqual("getNumInstructions", edit->getNumInstructions(), 7U);
-    a.checkEqual("getPC", edit->getPC(), 3U);
+    a.checkEqual("getPC", edit->getPC(), 1U);
     a.checkEqual("getCursor", edit->getCursor(), 4U);
     a.checkEqual("line 0", (*edit)[0], "a");
     a.checkEqual("line 1", (*edit)[1], "x");

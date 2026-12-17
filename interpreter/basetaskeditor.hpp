@@ -63,7 +63,8 @@ namespace interpreter {
         /** Program counter behaviour for modifications. */
         enum PCBehaviour {
             DefaultPC,                    ///< Default behaviour: if PC is in modified range, place it at the beginning of the modification.
-            PlacePCBefore                 ///< Place PC at the beginning of the modification.
+            PlacePCBefore,                ///< Place PC at the beginning of the modification.
+            KeepPCBefore                  ///< Place PC at the beginning of the modification if it was there.
         };
 
         /** Constructor. */

@@ -198,7 +198,7 @@ namespace {
         checkCommandListArg(lines, args);
 
         if (!lines.empty()) {
-            edit.replace(edit.getCursor(), 0, lines, TaskEditor::PlaceCursorAfter, TaskEditor::DefaultPC);
+            edit.replace(edit.getCursor(), 0, lines, TaskEditor::PlaceCursorAfter, TaskEditor::KeepPCBefore);
         }
     }
 
@@ -290,7 +290,7 @@ namespace {
             size_t index = 0;
             interpreter::checkIndexArg(index, pos, 0, edit.getNumInstructions()+1);
             if (!lines.empty()) {
-                edit.replace(index, 0, lines, TaskEditor::DefaultCursor, TaskEditor::DefaultPC);
+                edit.replace(index, 0, lines, TaskEditor::DefaultCursor, TaskEditor::KeepPCBefore);
             }
         }
     }
@@ -818,5 +818,5 @@ game::interface::insertMovementCommand(interpreter::TaskEditor& edit, String_t v
     }
     commands.push_back(command);
 
-    edit.replace(edit.getCursor(), 0, commands, TaskEditor::PlaceCursorAfter, TaskEditor::DefaultPC);
+    edit.replace(edit.getCursor(), 0, commands, TaskEditor::PlaceCursorAfter, TaskEditor::KeepPCBefore);
 }

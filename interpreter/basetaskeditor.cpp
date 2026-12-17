@@ -220,7 +220,8 @@ interpreter::BaseTaskEditor::replace(size_t pos, size_t nold, Commands_t lines, 
     /* Handle PC */
     switch (pc) {
      case DefaultPC:
-        if (m_PC >= pos && m_PC < pos+nold) {
+     case KeepPCBefore:
+        if ((m_PC >= pos && m_PC < pos+nold) || (pc == KeepPCBefore && m_PC == pos+nold)) {
             /* PC is within modified area */
             m_PC = pos;
             m_localPC = 0;
