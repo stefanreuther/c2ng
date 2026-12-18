@@ -1,5 +1,6 @@
 /**
   *  \file client/dialogs/newdrawing.cpp
+  *  \brief "New Drawing" dialog
   */
 
 #include "client/dialogs/newdrawing.hpp"
@@ -11,17 +12,24 @@
 #include "game/proxy/drawingproxy.hpp"
 #include "ui/eventloop.hpp"
 #include "ui/group.hpp"
-#include "ui/layout/grid.hpp"
 #include "ui/layout/hbox.hpp"
 #include "ui/layout/vbox.hpp"
 #include "ui/spacer.hpp"
 #include "ui/widgets/button.hpp"
 #include "ui/widgets/framegroup.hpp"
+#include "ui/widgets/optiongrid.hpp"
 #include "ui/widgets/quit.hpp"
 #include "ui/widgets/statictext.hpp"
 #include "ui/window.hpp"
 
+using game::map::Drawing;
+using ui::widgets::Button;
+using ui::widgets::FrameGroup;
+using ui::widgets::OptionGrid;
+
 namespace {
+    const int IdTag = 42;
+
     class NewDrawingDialog {
      public:
         NewDrawingDialog(client::dialogs::NewDrawingInfo& result,
@@ -33,9 +41,10 @@ namespace {
               m_gameSender(gameSender),
               m_translator(tx),
               m_loop(root),
-              m_tag("", util::SkinColor::Static, gfx::FontRequest(), root.provider())
+              m_tag(0, 0, root)
             {
-                m_tag.setIsFlexible(true);
+                m_tag.addItem(IdTag, 't', m_translator("Tag"));
+                m_tag.sig_click.add(this, &NewDrawingDialog::onTag);
                 renderTag();
             }
 
@@ -44,44 +53,39 @@ namespace {
                 // ex WNewDrawingDialog::buildDialog, CPaintWindow.DrawInterior
                 afl::base::Deleter del;
                 // VBox
-                //   UIFrameGroup/VBox
+                //   FrameGroup/VBox
                 //     "What do you want to draw?"
-                //     Grid
+                //     OptionGrid
                 //       P | Polygon
                 //       R | Rectangle
                 //       C | Circle
                 //       M | Marker
-                //   UIFrameGroup/HBox
-                //     T
-                //     "Tag: ..."
+                //   FrameGroup/HBox
+                //     OptionGrid
+                //       T | Tag
                 //   HBox
                 //     ESC, H
 
                 ui::Window& win = del.addNew(new ui::Window(m_translator("Starchart Drawing"), m_root.provider(), m_root.colorScheme(), ui::BLUE_WINDOW, ui::layout::VBox::instance5));
 
-                ui::widgets::FrameGroup& g1 = del.addNew(new ui::widgets::FrameGroup(ui::layout::VBox::instance5, m_root.colorScheme(), ui::LoweredFrame));
+                FrameGroup& g1 = del.addNew(new FrameGroup(ui::layout::VBox::instance5, m_root.colorScheme(), ui::LoweredFrame));
                 g1.setPadding(5);
 
-                ui::Group& g12 = del.addNew(new ui::Group(del.addNew(new ui::layout::Grid(3))));
-                ui::Group& g3 = del.addNew(new ui::Group(ui::layout::HBox::instance5));
+                OptionGrid& g12 = del.addNew(new OptionGrid(0, 0, m_root));
+                g12.addItem(Drawing::LineDrawing,      'p', m_translator("Polygon: set of lines, starting here"));
+                g12.addItem(Drawing::RectangleDrawing, 'r', m_translator("Rectangle"));
+                g12.addItem(Drawing::CircleDrawing,    'c', m_translator("Circle centered here"));
+                g12.addItem(Drawing::MarkerDrawing,    'm', m_translator("Marker"));
+                g12.sig_click.add(this, &NewDrawingDialog::onConfirm);
 
-                ui::widgets::FrameGroup& g2 = del.addNew(new ui::widgets::FrameGroup(ui::layout::HBox::instance5, m_root.colorScheme(), ui::LoweredFrame));
+                FrameGroup& g2 = del.addNew(new FrameGroup(ui::layout::HBox::instance5, m_root.colorScheme(), ui::LoweredFrame));
                 g2.setPadding(5);
-
-                // FIXME: use OptionGrid?
-                addTypeButton(del, g12, "P", 'p', m_translator("Polygon: set of lines, starting here"), game::map::Drawing::LineDrawing);
-                addTypeButton(del, g12, "R", 'r', m_translator("Rectangle"),                            game::map::Drawing::RectangleDrawing);
-                addTypeButton(del, g12, "C", 'c', m_translator("Circle centered here"),                 game::map::Drawing::CircleDrawing);
-                addTypeButton(del, g12, "M", 'm', m_translator("Marker"),                               game::map::Drawing::MarkerDrawing);
-
-                ui::widgets::Button& btnTag = del.addNew(new ui::widgets::Button("T", 't', m_root));
-                btnTag.sig_fire.add(this, &NewDrawingDialog::onTag);
-                g2.add(btnTag);
                 g2.add(m_tag);
 
+                ui::Group& g3 = del.addNew(new ui::Group(ui::layout::HBox::instance5));
                 ui::Widget& help = del.addNew(new client::widgets::HelpWidget(m_root, m_translator, m_gameSender, "pcc2:draw"));
-                ui::widgets::Button& btnCancel = del.addNew(new ui::widgets::Button(m_translator("Cancel"), util::Key_Escape, m_root));
-                ui::widgets::Button& btnHelp   = del.addNew(new ui::widgets::Button(m_translator("Help"), 'h', m_root));
+                Button& btnCancel = del.addNew(new Button(m_translator("Cancel"), util::Key_Escape, m_root));
+                Button& btnHelp   = del.addNew(new Button(m_translator("Help"), 'h', m_root));
                 g3.add(btnHelp);
                 g3.add(del.addNew(new ui::Spacer()));
                 g3.add(btnCancel);
@@ -123,34 +127,13 @@ namespace {
 
         void renderTag()
             {
-                m_tag.setText(afl::string::Format(m_translator("Tag: %s"), m_result.tagName.empty() ? String_t("none") : m_result.tagName));
+                m_tag.findItem(IdTag).setValue(m_result.tagName.empty() ? String_t("none") : m_result.tagName);
             }
 
-        void onConfirm(game::map::Drawing::Type type)
+        void onConfirm(int type)
             {
-                m_result.type = type;
+                m_result.type = static_cast<Drawing::Type>(type);
                 m_loop.stop(1);
-            }
-
-        void addTypeButton(afl::base::Deleter& del, ui::Group& container, const char* keyLabel, util::Key_t key, String_t label, game::map::Drawing::Type type)
-            {
-                class Handler : public afl::base::Closure<void(int)> {
-                 public:
-                    Handler(NewDrawingDialog& me, game::map::Drawing::Type type)
-                        : m_me(me), m_type(type)
-                        { }
-                    void call(int)
-                        { m_me.onConfirm(m_type); }
-                 private:
-                    NewDrawingDialog& m_me;
-                    game::map::Drawing::Type m_type;
-                };
-
-                ui::widgets::Button& btn = del.addNew(new ui::widgets::Button(keyLabel, key, m_root));
-                container.add(btn);
-                container.add(del.addNew(new ui::widgets::StaticText(label, util::SkinColor::Static, "+", m_root.provider())));
-                container.add(del.addNew(new ui::Spacer()));
-                btn.sig_fire.addNewClosure(new Handler(*this, type));
             }
 
      private:
@@ -160,7 +143,7 @@ namespace {
         afl::string::Translator& m_translator;
 
         ui::EventLoop m_loop;
-        ui::widgets::StaticText m_tag;
+        OptionGrid m_tag;
     };
 }
 

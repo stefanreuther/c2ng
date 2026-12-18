@@ -1,5 +1,6 @@
 /**
   *  \file client/dialogs/newdrawing.hpp
+  *  \brief "New Drawing" dialog
   */
 #ifndef C2NG_CLIENT_DIALOGS_NEWDRAWING_HPP
 #define C2NG_CLIENT_DIALOGS_NEWDRAWING_HPP

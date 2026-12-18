@@ -136,11 +136,11 @@ msgstr " (%d EP, +%d)"
 msgid " (%s starship)"
 msgstr " (%s Raumschiff)"
 
-#: client/tiles/shipmovementtile.cpp:262 share/resource/core_tiles.q:423
+#: client/tiles/shipmovementtile.cpp:254 share/resource/core_tiles.q:423
 msgid " (+%d kt cloak)"
 msgstr " (+%d kt Tarnung)"
 
-#: client/tiles/shipmovementtile.cpp:264 share/resource/core_tiles.q:421
+#: client/tiles/shipmovementtile.cpp:256 share/resource/core_tiles.q:421
 msgid " (+%d kt)"
 msgstr " (+%d kt)"
 
@@ -223,7 +223,7 @@ msgid "%!d%!1{%0$d × %}%1$s"
 msgstr "%!d%!1{%0$d × %}%1$s"
 
 #: client/tiles/historymovementtile.cpp:110
-#: client/tiles/shipmovementtile.cpp:184 client/widgets/scanresult.cpp:147
+#: client/tiles/shipmovementtile.cpp:176 client/widgets/scanresult.cpp:147
 #: share/resource/core_tiles.q:115 share/resource/core_tiles.q:381
 #: share/resource/core_tiles.q:840
 msgid "%.2f ly"
@@ -373,7 +373,7 @@ msgstr "%d Kommandocode%!1{s%} geändert"
 msgid "%d grav. engine%!1{s%}"
 msgstr "%d grav. Triebwerk%!1{e%}"
 
-#: client/tiles/shipmovementtile.cpp:258 client/tiles/shipmovementtile.cpp:289
+#: client/tiles/shipmovementtile.cpp:250 client/tiles/shipmovementtile.cpp:283
 #: client/tiles/starchartheadertile.cpp:91
 #: client/widgets/historypositionlistbox.cpp:142
 #: client/widgets/vcrobjectinfo.cpp:148 game/map/ufotype.cpp:342
@@ -447,11 +447,11 @@ msgstr "%d ly (%d Torpedo%!1{s%})"
 msgid "%d ly (+%d)"
 msgstr "%d ly (+%d)"
 
-#: client/dialogs/minefieldinfo.cpp:492
+#: client/dialogs/minefieldinfo.cpp:479
 msgid "%d ly - %.1f%%"
 msgstr "%d ly - %.1f%%"
 
-#: client/dialogs/minefieldinfo.cpp:493
+#: client/dialogs/minefieldinfo.cpp:480
 msgid "%d ly - %.1f%% (cloaked)"
 msgstr "%d ly - %.1f%% (getarnt)"
 
@@ -599,7 +599,7 @@ msgstr "%d Torpedo%!1{s%} geladen"
 msgid "%d torpedo%!1{es%} and %d %1{fighter%|fighters%}"
 msgstr "%d Torpedo%!1{s%} und %d Jäger"
 
-#: client/tiles/shipmovementtile.cpp:238 share/resource/core_tiles.q:850
+#: client/tiles/shipmovementtile.cpp:230 share/resource/core_tiles.q:850
 msgid "%d turn%!1{s%}"
 msgstr "%d %1{Zug%|Züge%}"
 
@@ -818,7 +818,7 @@ msgstr "%s Frachter"
 msgid "%s industrial activity"
 msgstr "%se Industrie-Aktivität"
 
-#: game/v3/loader.cpp:559
+#: game/v3/loader.cpp:558
 msgid "%s is from a different turn. File will be ignored."
 msgstr "%s stammt aus einem anderen Zug. Die Datei wird ignoriert."
 
@@ -1162,7 +1162,7 @@ msgstr "(hist.)"
 msgid "(max)"
 msgstr "(max)"
 
-#: client/widgets/costsummarylist.cpp:282
+#: client/widgets/costsummarylist.cpp:281
 msgid "(mc) %d"
 msgstr "(mc) %d"
 
@@ -1227,9 +1227,9 @@ msgstr "(gesetzt)"
 msgid "(small)"
 msgstr "(klein)"
 
-#: client/widgets/costsummarylist.cpp:271
-#: client/widgets/costsummarylist.cpp:275
-#: client/widgets/costsummarylist.cpp:280
+#: client/widgets/costsummarylist.cpp:270
+#: client/widgets/costsummarylist.cpp:274
+#: client/widgets/costsummarylist.cpp:279
 msgid "(sup) %d"
 msgstr "(Vor) %d"
 
@@ -1732,7 +1732,7 @@ msgstr ""
 "Experten-Optionen:\n"
 "-f preexec-load\t\"Load\"-Anweisungen im Voraus ausführen"
 
-#: client/dialogs/pluginmanager.cpp:141 client/dialogs/visualscandialog.cpp:690
+#: client/dialogs/pluginmanager.cpp:141 client/dialogs/visualscandialog.cpp:692
 msgid "Add"
 msgstr "Einf"
 
@@ -1828,7 +1828,7 @@ msgstr "Adjektiv"
 msgid "Affected units"
 msgstr "Betroffene Einheiten"
 
-#: client/dialogs/minefieldinfo.cpp:441
+#: client/dialogs/minefieldinfo.cpp:428
 msgid "After decay"
 msgstr "Nach Verfall"
 
@@ -2343,7 +2343,7 @@ msgstr "Schiffsbau"
 msgid "Build Starbase"
 msgstr "Sternenbasis bauen"
 
-#: client/dialogs/buildammo.cpp:299
+#: client/dialogs/buildammo.cpp:300
 msgid "Build Torpedoes"
 msgstr "Torpedos bauen"
 
@@ -2479,14 +2479,14 @@ msgstr "Können getarnte Schiffe erkennen"
 #: client/dialogs/changepassword.cpp:57 client/dialogs/consoledialog.cpp:366
 #: client/dialogs/exitconfirmation.cpp:157
 #: client/dialogs/friendlycodedialog.cpp:85 client/dialogs/goaldialog.cpp:255
-#: client/dialogs/messageeditor.cpp:198 client/dialogs/newdrawing.cpp:83
+#: client/dialogs/messageeditor.cpp:198 client/dialogs/newdrawing.cpp:87
 #: client/dialogs/newdrawingtag.cpp:112
 #: client/dialogs/objectselectiondialog.cpp:372
 #: client/dialogs/pluginmanager.cpp:322 client/dialogs/pluginmanager.cpp:363
 #: client/dialogs/revertdialog.cpp:85 client/dialogs/sellsuppliesdialog.cpp:61
 #: client/dialogs/shipspeeddialog.cpp:68 client/dialogs/taxationdialog.cpp:608
 #: client/dialogs/turnlistdialog.cpp:114
-#: client/dialogs/visualscandialog.cpp:916
+#: client/dialogs/visualscandialog.cpp:918
 #: client/widgets/markercolorselector.cpp:90 share/resource/core_config.q:73
 #: share/resource/core_ui.q:518 share/resource/core_ui.q:676
 #: ui/widgets/standarddialogbuttons.cpp:52
@@ -2570,11 +2570,11 @@ msgstr "Erobert"
 msgid "Cargo"
 msgstr "Fracht"
 
-#: client/dialogs/visualscandialog.cpp:878
+#: client/dialogs/visualscandialog.cpp:880
 msgid "Cargo Summary"
 msgstr "Fracht-Zusammenfassung"
 
-#: client/dialogs/visualscandialog.cpp:879
+#: client/dialogs/visualscandialog.cpp:881
 msgid "Cargo Summary (Prediction)"
 msgstr "Fracht-Zusammenfassung (Vorhersage)"
 
@@ -2633,7 +2633,7 @@ msgstr "Kategorie"
 msgid "Center"
 msgstr "Mittelpunkt"
 
-#: client/dialogs/ionstorminfo.cpp:306
+#: client/dialogs/ionstorminfo.cpp:309
 msgid "Centered at"
 msgstr "Zentrum bei"
 
@@ -2767,7 +2767,7 @@ msgstr "Chunnel nicht möglich"
 msgid "Circle"
 msgstr "Kreis"
 
-#: client/dialogs/newdrawing.cpp:74
+#: client/dialogs/newdrawing.cpp:77
 msgid "Circle centered here"
 msgstr "Kreis um diesen Punkt"
 
@@ -2867,8 +2867,8 @@ msgstr "Klone, und baue ein %s"
 #: client/dialogs/helpdialog.cpp:166 client/dialogs/hullfunctionview.cpp:207
 #: client/dialogs/hullspecification.cpp:188
 #: client/dialogs/imperialstats.cpp:279 client/dialogs/ionstormforecast.cpp:149
-#: client/dialogs/ionstorminfo.cpp:149 client/dialogs/keymapdialog.cpp:145
-#: client/dialogs/minefieldinfo.cpp:232 client/dialogs/planetinfodialog.cpp:107
+#: client/dialogs/ionstorminfo.cpp:152 client/dialogs/keymapdialog.cpp:145
+#: client/dialogs/minefieldinfo.cpp:235 client/dialogs/planetinfodialog.cpp:107
 #: client/dialogs/pluginmanager.cpp:143 client/dialogs/preferences.cpp:591
 #: client/dialogs/processlistdialog.cpp:723 client/dialogs/scores.cpp:736
 #: client/dialogs/searchdialog.cpp:336 client/dialogs/shipcostcalculator.cpp:73
@@ -3173,7 +3173,7 @@ msgstr "Control-Datei (Prüfsummen) wird nicht angelegt"
 msgid "Control screen scanner"
 msgstr "Scanner in Kontrollbildschirmen"
 
-#: client/dialogs/minefieldinfo.cpp:443
+#: client/dialogs/minefieldinfo.cpp:430
 msgid "Controlled by"
 msgstr "Gesteuert von"
 
@@ -3394,7 +3394,7 @@ msgstr "Verteidigungsposten"
 msgid "Del"
 msgstr "Entf"
 
-#: client/dialogs/minefieldinfo.cpp:234 client/dialogs/simulator.cpp:333
+#: client/dialogs/minefieldinfo.cpp:237 client/dialogs/simulator.cpp:333
 #: client/widgets/messageactionpanel.cpp:225
 msgid "Delete"
 msgstr "Löschen"
@@ -3403,7 +3403,7 @@ msgstr "Löschen"
 msgid "Delete Character"
 msgstr "Zeichen löschen"
 
-#: client/dialogs/minefieldinfo.cpp:514
+#: client/dialogs/minefieldinfo.cpp:501
 msgid "Delete Minefield"
 msgstr "Minenfeld löschen"
 
@@ -3485,7 +3485,7 @@ msgstr "Update-Callback \"%s\" wird aufgrund Fehler deaktiviert"
 msgid "Discard all changes"
 msgstr "Alle Änderungen verwerfen"
 
-#: client/dialogs/messageeditor.cpp:239
+#: client/dialogs/messageeditor.cpp:238
 msgid "Discard changes?"
 msgstr "Änderungen verwerfen?"
 
@@ -3506,7 +3506,7 @@ msgid "Dissolve this fleet?"
 msgstr "Diese Flotte auflösen?"
 
 #: client/tiles/historymovementtile.cpp:81
-#: client/tiles/shipmovementtile.cpp:357 client/widgets/scanresult.cpp:38
+#: client/tiles/shipmovementtile.cpp:351 client/widgets/scanresult.cpp:38
 #: share/resource/core_tiles.q:840
 msgid "Distance"
 msgstr "Entfernung"
@@ -3623,7 +3623,7 @@ msgstr ""
 msgid "Do you want to remove plugin '%s'?"
 msgstr "Möchtest du das Plugin '%s' entfernen?"
 
-#: client/dialogs/minefieldinfo.cpp:511
+#: client/dialogs/minefieldinfo.cpp:498
 msgid ""
 "Do you want to remove this minefield from the starchart? Note that this will "
 "not sweep the field, you just won't see it any longer."
@@ -3740,11 +3740,11 @@ msgstr "E - Aktivieren"
 
 #: client/dialogs/buildshipmain.cpp:291
 #: client/dialogs/simulationfleetcost.cpp:162
-#: client/dialogs/visualscandialog.cpp:914
+#: client/dialogs/visualscandialog.cpp:916
 msgid "E - Export"
 msgstr "E - Export"
 
-#: client/tiles/shipmovementtile.cpp:359 share/resource/core_tiles.q:852
+#: client/tiles/shipmovementtile.cpp:353 share/resource/core_tiles.q:852
 msgid "E.T.A."
 msgstr "Reisezeit"
 
@@ -3753,7 +3753,7 @@ msgid "ENTER - Watch sample"
 msgstr "Enter - Beispiel ansehen"
 
 #: client/dialogs/navchartdialog.cpp:463
-#: client/dialogs/visualscandialog.cpp:688
+#: client/dialogs/visualscandialog.cpp:690
 msgid "ESC"
 msgstr "ESC"
 
@@ -3888,7 +3888,7 @@ msgstr "Triebwerke"
 msgid "Engine #%d"
 msgstr "Triebwerk #%d"
 
-#: client/tiles/shipmovementtile.cpp:361
+#: client/tiles/shipmovementtile.cpp:355
 msgid "Engine Load"
 msgstr "Last"
 
@@ -4070,11 +4070,11 @@ msgstr "Fehler beim Ausführen der Anweisung: %s"
 msgid "Error in user-interface thread"
 msgstr "Fehler im User-Interface-Thread"
 
-#: gfx/sdl/engine.cpp:216 gfx/sdl2/engine.cpp:320
+#: gfx/sdl/engine.cpp:212 gfx/sdl2/engine.cpp:316
 msgid "Error initializing SDL: %s"
 msgstr "Fehler beim Initialisieren der SDL: %s"
 
-#: game/v3/loader.cpp:568
+#: game/v3/loader.cpp:567
 msgid "Error loading FLAK combat"
 msgstr "Fehler beim Laden eines FLAK-Kampfes"
 
@@ -4102,12 +4102,12 @@ msgstr "Fehler beim Speichern der Konfiguration"
 msgid "Error scanning help file"
 msgstr "Fehler beim Einlesen der Hilfedatei"
 
-#: gfx/sdl2/engine.cpp:355 gfx/sdl2/engine.cpp:374 gfx/sdl2/engine.cpp:382
-#: gfx/sdl2/engine.cpp:403
+#: gfx/sdl2/engine.cpp:351 gfx/sdl2/engine.cpp:370 gfx/sdl2/engine.cpp:378
+#: gfx/sdl2/engine.cpp:399
 msgid "Error setting video mode (%s): %s"
 msgstr "Fehler beim Einstellen des Grafikmodus (%s): %s"
 
-#: gfx/sdl/engine.cpp:272
+#: gfx/sdl/engine.cpp:268
 msgid "Error setting video mode: %s"
 msgstr "Fehler beim Einstellen des Grafikmodus: %s"
 
@@ -4265,7 +4265,7 @@ msgstr "Extra"
 msgid "F - Equal Free Space"
 msgstr "F - Gleicher Freiraum"
 
-#: client/dialogs/ionstorminfo.cpp:151
+#: client/dialogs/ionstorminfo.cpp:154
 msgid "F - Forecast"
 msgstr "F - Vorhersage"
 
@@ -4530,7 +4530,7 @@ msgstr "Dateiformat-Fehler"
 msgid "File has been ignored"
 msgstr "Datei wurde ignoriert"
 
-#: game/v3/loader.cpp:639
+#: game/v3/loader.cpp:637
 msgid "File has invalid size"
 msgstr "Datei hat eine ungültige Größe"
 
@@ -4551,7 +4551,7 @@ msgstr "In Datei fehlt ein erforderlicher Bereich"
 msgid "File is missing required signature"
 msgstr "Datei hat nicht die erforderliche Kennung"
 
-#: game/v3/directoryloader.cpp:272 game/v3/loader.cpp:725
+#: game/v3/directoryloader.cpp:272 game/v3/loader.cpp:723
 #: game/v3/unpacker.cpp:244
 msgid "File is owned by player %d, should be %d"
 msgstr "Datei gehört Spieler %d, erwartet wurde %d"
@@ -4596,7 +4596,7 @@ msgstr "Filter"
 msgid "Filter Drawings"
 msgstr "Zeichnungen filtern"
 
-#: client/dialogs/subjectlist.cpp:142
+#: client/dialogs/subjectlist.cpp:146
 msgid "Filtered"
 msgstr "Gefiltert"
 
@@ -4784,7 +4784,7 @@ msgstr "Jäg"
 msgid "Fuel"
 msgstr "Treibstoff"
 
-#: client/tiles/shipmovementtile.cpp:360 share/resource/core_tiles.q:862
+#: client/tiles/shipmovementtile.cpp:354 share/resource/core_tiles.q:862
 msgid "Fuel Usage"
 msgstr "Sprit-Verbrauch"
 
@@ -5074,8 +5074,8 @@ msgstr "Gehe zu X/Y"
 #: client/dialogs/buildqueuedialog.cpp:204
 #: client/dialogs/classicvcrobject.cpp:85
 #: client/dialogs/commandlistdialog.cpp:104 client/dialogs/flakvcrobject.cpp:95
-#: client/dialogs/helpdialog.cpp:229 client/dialogs/ionstorminfo.cpp:150
-#: client/dialogs/minefieldinfo.cpp:233 client/dialogs/searchdialog.cpp:335
+#: client/dialogs/helpdialog.cpp:229 client/dialogs/ionstorminfo.cpp:153
+#: client/dialogs/minefieldinfo.cpp:236 client/dialogs/searchdialog.cpp:335
 #: client/dialogs/ufoinfo.cpp:179 client/widgets/messageactionpanel.cpp:204
 #: client/widgets/messageactionpanel.cpp:207
 msgid "Go to"
@@ -5192,9 +5192,9 @@ msgstr "Höhe"
 #: client/dialogs/friendlycodedialog.cpp:87 client/dialogs/goaldialog.cpp:272
 #: client/dialogs/helpdialog.cpp:154 client/dialogs/hullfunctionview.cpp:206
 #: client/dialogs/imperialstats.cpp:278 client/dialogs/inboxdialog.cpp:91
-#: client/dialogs/ionstorminfo.cpp:152 client/dialogs/keymapdialog.cpp:150
-#: client/dialogs/messageeditor.cpp:197 client/dialogs/minefieldinfo.cpp:235
-#: client/dialogs/newdrawing.cpp:84 client/dialogs/newdrawingtag.cpp:98
+#: client/dialogs/ionstorminfo.cpp:155 client/dialogs/keymapdialog.cpp:150
+#: client/dialogs/messageeditor.cpp:197 client/dialogs/minefieldinfo.cpp:238
+#: client/dialogs/newdrawing.cpp:88 client/dialogs/newdrawingtag.cpp:98
 #: client/dialogs/objectselectiondialog.cpp:373
 #: client/dialogs/outboxdialog.cpp:78 client/dialogs/pluginmanager.cpp:142
 #: client/dialogs/preferences.cpp:592 client/dialogs/processlistdialog.cpp:724
@@ -5206,7 +5206,7 @@ msgstr "Höhe"
 #: client/dialogs/simulationresult.cpp:495 client/dialogs/simulator.cpp:347
 #: client/dialogs/specbrowserdialog.cpp:324
 #: client/dialogs/taxationdialog.cpp:610 client/dialogs/ufoinfo.cpp:178
-#: client/dialogs/vcrselection.cpp:81 client/dialogs/visualscandialog.cpp:692
+#: client/dialogs/vcrselection.cpp:81 client/dialogs/visualscandialog.cpp:694
 #: client/screens/browserscreen.cpp:217 client/vcr/flak/playbackscreen.cpp:146
 #: ui/dialogs/messagebox.cpp:99 ui/widgets/standarddialogbuttons.cpp:43
 msgid "Help"
@@ -5253,7 +5253,7 @@ msgstr "Host"
 msgid "Host configuration"
 msgstr "Host-Konfiguration"
 
-#: game/v3/loader.cpp:629 game/v3/loader.cpp:656 game/v3/loader.cpp:679
+#: game/v3/loader.cpp:628 game/v3/loader.cpp:655 game/v3/loader.cpp:678
 msgid "Host version not known, assuming %s"
 msgstr "Unbekannte Host-Version, Annahme: %s"
 
@@ -5311,7 +5311,7 @@ msgstr "Humanoide"
 msgid "Hyperdrive"
 msgstr "Hyperdrive"
 
-#: client/tiles/shipmovementtile.cpp:204 share/resource/core_tiles.q:394
+#: client/tiles/shipmovementtile.cpp:196 share/resource/core_tiles.q:394
 msgid "Hyperdrive (warp %d)"
 msgstr "Hyperdrive (Warp %d)"
 
@@ -5690,11 +5690,11 @@ msgstr "Ungültige Schiffsrumpf-Nummer %d, Komponente wurde ignoriert"
 msgid "Invalid input."
 msgstr "Ungültige Eingabe."
 
-#: game/v3/loader.cpp:265
+#: game/v3/loader.cpp:264
 msgid "Invalid ion storm Id #%d"
 msgstr "Ungültige Ionensturm-Id #%d"
 
-#: game/nu/loader.cpp:1170 game/v3/loader.cpp:482
+#: game/nu/loader.cpp:1170 game/v3/loader.cpp:481
 msgid "Invalid ion storm Id #%d. Storm will be ignored"
 msgstr "Ungültige Ionensturm-Id #%d. Sturm wird ignoriert."
 
@@ -5768,8 +5768,8 @@ msgstr "Ungültiger Parameter zu \"-bpp\""
 msgid "Invalid parameter to \"-size\""
 msgstr "Ungültiger Parameter zu \"-size\""
 
-#: game/nu/loader.cpp:859 game/nu/loader.cpp:963 game/v3/loader.cpp:198
-#: game/v3/loader.cpp:231 game/v3/loader.cpp:248
+#: game/nu/loader.cpp:859 game/nu/loader.cpp:963 game/v3/loader.cpp:197
+#: game/v3/loader.cpp:230 game/v3/loader.cpp:247
 msgid "Invalid planet Id #%d"
 msgstr "Ungültige Planeten-Id #%d"
 
@@ -5789,11 +5789,11 @@ msgstr "Ungültige Suchanfrage: %s"
 msgid "Invalid selection expression: %s"
 msgstr "Ungültiger Auswahl-Ausdruck: %s"
 
-#: game/nu/loader.cpp:1018 game/v3/loader.cpp:359
+#: game/nu/loader.cpp:1018 game/v3/loader.cpp:358
 msgid "Invalid ship Id #%d"
 msgstr "Ungültige Schiffs-Id #%d"
 
-#: game/v3/loader.cpp:406
+#: game/v3/loader.cpp:405
 msgid "Invalid ship Id #%d for visual contact. Target will be ignored"
 msgstr ""
 "Ungültige Schiffs-Id #%d für visuellen Kontakt. Sichtung wird ignoriert"
@@ -5802,7 +5802,7 @@ msgstr ""
 msgid "Invalid size"
 msgstr "Ungültige Größe"
 
-#: game/v3/loader.cpp:285
+#: game/v3/loader.cpp:284
 msgid "Invalid starbase Id #%d"
 msgstr "Ungültige Sternenbasis-Id #%d"
 
@@ -5840,7 +5840,7 @@ msgstr "Ionensturm #%d"
 msgid "Ion Storm Forecast"
 msgstr "Ionensturm-Vorhersage"
 
-#: client/dialogs/ionstorminfo.cpp:134
+#: client/dialogs/ionstorminfo.cpp:137
 msgid "Ion Storm Information"
 msgstr "Ionensturm-Informationen"
 
@@ -5935,7 +5935,7 @@ msgstr "Taste %s"
 msgid "Key '%s' in '%s'"
 msgstr "Taste '%s' in '%s'"
 
-#: gfx/sdl/engine.cpp:472 gfx/sdl2/engine.cpp:598
+#: gfx/sdl/engine.cpp:468 gfx/sdl2/engine.cpp:594
 msgid "Key not mapped: 0x%x"
 msgstr "Taste nicht erkannt: 0x%x"
 
@@ -5984,7 +5984,7 @@ msgstr "Frühere Befehle"
 msgid "Last expressions"
 msgstr "Frühere Ausdrücke"
 
-#: client/dialogs/minefieldinfo.cpp:442 client/dialogs/ufoinfo.cpp:340
+#: client/dialogs/minefieldinfo.cpp:429 client/dialogs/ufoinfo.cpp:340
 msgid "Last info"
 msgstr "Letzte Informationen"
 
@@ -6071,7 +6071,7 @@ msgstr "Laden"
 msgid "Load Configuration from File"
 msgstr "Konfiguration aus Datei laden"
 
-#: client/dialogs/messageeditor.cpp:283 client/dialogs/messageeditor.cpp:294
+#: client/dialogs/messageeditor.cpp:282 client/dialogs/messageeditor.cpp:293
 msgid "Load Message"
 msgstr "Nachricht laden"
 
@@ -6109,11 +6109,11 @@ msgstr "Schiffe mit Torpedos beladen"
 msgid "Loaded \"%s\""
 msgstr "\"%s\" geladen"
 
-#: game/v3/loader.cpp:563
+#: game/v3/loader.cpp:562
 msgid "Loaded %d combat recording%!1{s%} (FLAK)..."
 msgstr "%d Kampf-Aufzeichnung%!1{en%} (FLAK) geladen..."
 
-#: game/nu/loader.cpp:1194 game/v3/loader.cpp:534
+#: game/nu/loader.cpp:1194 game/v3/loader.cpp:533
 msgid "Loaded %d combat recording%!1{s%}..."
 msgstr "%d Kampf-Aufzeichnung%!1{en%} geladen..."
 
@@ -6121,11 +6121,11 @@ msgstr "%d Kampf-Aufzeichnung%!1{en%} geladen..."
 msgid "Loaded %s (%d unit%!1{s%})"
 msgstr "%s geladen (%d Einheit%!1{en%})"
 
-#: game/v3/loader.cpp:517
+#: game/v3/loader.cpp:516
 msgid "Loading %d incoming message%!1{s%}..."
 msgstr "Lade %d eingehende Nachricht%!1{en%}..."
 
-#: game/v3/loader.cpp:259
+#: game/v3/loader.cpp:258
 msgid "Loading %d ion storm name%!1{s%}..."
 msgstr "Lade %d Ionensturm-Namen..."
 
@@ -6137,23 +6137,23 @@ msgstr "Lade %d Ionenst%1{urm%|ürme%}..."
 msgid "Loading %d minefield%!1{s%}..."
 msgstr "Lade %d Minenfeld%!1{er%}..."
 
-#: game/v3/loader.cpp:242
+#: game/v3/loader.cpp:241
 msgid "Loading %d planet name%!1{s%}..."
 msgstr "Lade %d Planetennamen..."
 
-#: game/nu/loader.cpp:853 game/v3/loader.cpp:189
+#: game/nu/loader.cpp:853 game/v3/loader.cpp:188
 msgid "Loading %d planet%!1{s%}..."
 msgstr "Lade %d Planet%!1{en%}..."
 
-#: game/nu/loader.cpp:1012 game/v3/loader.cpp:350
+#: game/nu/loader.cpp:1012 game/v3/loader.cpp:349
 msgid "Loading %d ship%!1{s%}..."
 msgstr "Lade %d Schiff%!1{e%}..."
 
-#: game/nu/loader.cpp:955 game/v3/loader.cpp:276
+#: game/nu/loader.cpp:955 game/v3/loader.cpp:275
 msgid "Loading %d starbase%!1{s%}..."
 msgstr "Lade %d Sternbas%1{is%|en%}..."
 
-#: game/v3/loader.cpp:383
+#: game/v3/loader.cpp:382
 msgid "Loading %d visual contact%!1{s%}..."
 msgstr "Lade %d visuelle%1{n Kontakt%| Kontakte%}..."
 
@@ -6177,23 +6177,23 @@ msgstr "Lade %s Daten..."
 msgid "Loading starchart database..."
 msgstr "Lade Sternkartendatei..."
 
-#: game/v3/loader.cpp:499
+#: game/v3/loader.cpp:498
 msgid "Loading up to %d explosion%!1{s%}..."
 msgstr "Lade bis zu %d Explosion%!1{en%}..."
 
-#: game/v3/loader.cpp:475
+#: game/v3/loader.cpp:474
 msgid "Loading up to %d ion storm%!1{s%}..."
 msgstr "Lade bis zu %d Ionen%1{sturm%|stürme%}..."
 
-#: game/v3/loader.cpp:437
+#: game/v3/loader.cpp:436
 msgid "Loading up to %d minefield%!1{s%}..."
 msgstr "Lade bis zu %d Minenfeld%!1{er%}..."
 
-#: game/v3/loader.cpp:221
+#: game/v3/loader.cpp:220
 msgid "Loading up to %d planet position%!1{s%}..."
 msgstr "Lade bis zu %d Planetenposition%!1{en%}..."
 
-#: game/v3/loader.cpp:312
+#: game/v3/loader.cpp:311
 msgid "Loading up to %d ship position%!1{s%}..."
 msgstr "Lade bis zu %d Schiffsposition%!1{en%}..."
 
@@ -6202,7 +6202,7 @@ msgid "Loading..."
 msgstr "Lade..."
 
 #: client/dialogs/searchdialog.cpp:69 client/dialogs/ufoinfo.cpp:335
-#: client/tiles/shipmovementtile.cpp:355 share/resource/core_tiles.q:106
+#: client/tiles/shipmovementtile.cpp:349 share/resource/core_tiles.q:106
 #: share/resource/core_tiles.q:261
 msgid "Location"
 msgstr "Position"
@@ -6338,7 +6338,7 @@ msgstr "Auswahl..."
 msgid "Marked objects only"
 msgstr "Nur markierte Objekte"
 
-#: client/dialogs/newdrawing.cpp:75
+#: client/dialogs/newdrawing.cpp:78
 msgid "Marker"
 msgstr "Marker"
 
@@ -6436,7 +6436,7 @@ msgstr "Auswahl hinzufügen"
 msgid "Message"
 msgstr "Nachricht"
 
-#: client/dialogs/subjectlist.cpp:160
+#: client/dialogs/subjectlist.cpp:164
 msgid "Message Summary"
 msgstr "Nachrichten-Übersicht"
 
@@ -6479,7 +6479,7 @@ msgstr ""
 msgid "Message too big"
 msgstr "Nachricht zu groß"
 
-#: client/dialogs/visualscandialog.cpp:433 client/screens/playerscreen.cpp:142
+#: client/dialogs/visualscandialog.cpp:435 client/screens/playerscreen.cpp:142
 #: client/si/commands.cpp:250
 msgid "Messages"
 msgstr "Nachrichten"
@@ -6524,7 +6524,7 @@ msgstr "Entfernte Mineneinheiten"
 msgid "Mine hit damage"
 msgstr "Minen-Schaden"
 
-#: client/dialogs/minefieldinfo.cpp:537
+#: client/dialogs/minefieldinfo.cpp:524
 msgid "Mine sweep information not available."
 msgstr "Keine Informationen über gefundene Minen verfügbar."
 
@@ -6552,8 +6552,8 @@ msgstr "Tritanium abgebaut"
 msgid "Minefield #%d"
 msgstr "Minenfeld #%d"
 
-#: client/dialogs/minefieldinfo.cpp:182 client/dialogs/minefieldinfo.cpp:537
-#: client/dialogs/minefieldinfo.cpp:561
+#: client/dialogs/minefieldinfo.cpp:185 client/dialogs/minefieldinfo.cpp:524
+#: client/dialogs/minefieldinfo.cpp:548
 msgid "Minefield Information"
 msgstr "Minenfeld-Informationen"
 
@@ -6803,7 +6803,7 @@ msgstr "Bewege den Marker, Ende mit [ESC]."
 msgid "Move up"
 msgstr "Nach oben"
 
-#: client/dialogs/ionstorminfo.cpp:308 client/tiles/tilefactory.cpp:52
+#: client/dialogs/ionstorminfo.cpp:311 client/tiles/tilefactory.cpp:52
 msgid "Movement"
 msgstr "Bewegung"
 
@@ -7045,7 +7045,7 @@ msgstr "keine Dateinamen angegeben. Mit \"%s -h\" erhalten Sie Hilfe"
 msgid "No function selected for assignment"
 msgstr "Keine zuzuweisende Funktion gewählt"
 
-#: game/v3/loader.cpp:1096
+#: game/v3/loader.cpp:1090
 msgid "No host configuration file found, using defaults"
 msgstr "Keine Host-Konfiguration gefunden, verwende Standardwerte"
 
@@ -7081,7 +7081,7 @@ msgstr "Kein passendes Schiff gefunden."
 msgid "No messages"
 msgstr "Keine Nachrichten"
 
-#: client/dialogs/visualscandialog.cpp:436
+#: client/dialogs/visualscandialog.cpp:438
 msgid "No messages for this ship"
 msgstr "Keine Nachrichten für dieses Schiff"
 
@@ -7258,7 +7258,7 @@ msgstr "O - Optionen"
 #: client/dialogs/shipspeeddialog.cpp:67 client/dialogs/taxationdialog.cpp:607
 #: client/dialogs/turnlistdialog.cpp:113
 #: client/dialogs/visualscandialog.cpp:1080
-#: client/dialogs/visualscandialog.cpp:915 client/si/commands.cpp:2018
+#: client/dialogs/visualscandialog.cpp:917 client/si/commands.cpp:2018
 #: client/si/commands.cpp:4458 client/si/commands.cpp:4522
 #: client/si/commands.cpp:4633 client/si/commands.cpp:4742
 #: client/widgets/markercolorselector.cpp:80 share/resource/core.q:87
@@ -7551,7 +7551,7 @@ msgstr "Eigene Zeichnungen"
 msgid "Own ships"
 msgstr "Eigene Schiffe"
 
-#: client/dialogs/minefieldinfo.cpp:439
+#: client/dialogs/minefieldinfo.cpp:426
 #: client/dialogs/referencesortorder.cpp:39
 #: client/widgets/simulationobjectinfo.cpp:255 game/parser/messagevalue.cpp:153
 msgid "Owner"
@@ -7895,7 +7895,7 @@ msgstr "Spieler #%d"
 msgid "Player %d"
 msgstr "Spieler %d"
 
-#: game/v3/loader.cpp:1034 game/v3/maketurn.cpp:159
+#: game/v3/loader.cpp:1031 game/v3/maketurn.cpp:159
 msgid "Player %d has no ship; alliance changes not transmitted"
 msgstr "Spieler %d hat kein Schiff; Allianz-Befehle nicht übertragen"
 
@@ -7978,7 +7978,7 @@ msgstr "Das Plugin wurde nicht installiert."
 msgid "Plugins"
 msgstr "Plugins"
 
-#: client/dialogs/newdrawing.cpp:72
+#: client/dialogs/newdrawing.cpp:75
 msgid "Polygon: set of lines, starting here"
 msgstr "Polygon: Linien, hier beginnend"
 
@@ -8223,7 +8223,7 @@ msgstr "Rassen-Vorteile"
 msgid "Racial ability"
 msgstr "Rassen-Eigenschaft"
 
-#: client/dialogs/ionstorminfo.cpp:307 client/dialogs/ufoinfo.cpp:336
+#: client/dialogs/ionstorminfo.cpp:310 client/dialogs/ufoinfo.cpp:336
 #: game/parser/messagevalue.cpp:152
 msgid "Radius"
 msgstr "Radius"
@@ -8283,7 +8283,7 @@ msgid "Reading FLAK configuration from %s..."
 msgstr "Lese FLAK-Konfiguration aus %s..."
 
 #: game/config/userconfiguration.cpp:324 game/config/userconfiguration.cpp:345
-#: game/v3/loader.cpp:611 game/v3/loader.cpp:617 game/v3/loader.cpp:643
+#: game/v3/loader.cpp:610 game/v3/loader.cpp:616 game/v3/loader.cpp:642
 msgid "Reading configuration from %s..."
 msgstr "Lese Konfiguration aus %s..."
 
@@ -8317,7 +8317,7 @@ msgstr "Datensatz %d, %d Byte%!1{s%}"
 msgid "Record type %d, part %d"
 msgstr "Datensatz %d, Teil %d"
 
-#: client/dialogs/newdrawing.cpp:73 ui/reshack/rectangletool.cpp:12
+#: client/dialogs/newdrawing.cpp:76 ui/reshack/rectangletool.cpp:12
 msgid "Rectangle"
 msgstr "Rechteck"
 
@@ -8366,11 +8366,11 @@ msgid "Regular starchart"
 msgstr "Normale Sternenkarte"
 
 #: client/dialogs/buildstructuresdialog.cpp:523
-#: client/widgets/costsummarylist.cpp:260
+#: client/widgets/costsummarylist.cpp:259
 msgid "Remaining"
 msgstr "Verbleibend"
 
-#: client/dialogs/visualscandialog.cpp:862 share/resource/core_ui.q:892
+#: client/dialogs/visualscandialog.cpp:864 share/resource/core_ui.q:892
 msgid "Remote Control"
 msgstr "Fernsteuerung"
 
@@ -8925,7 +8925,7 @@ msgstr ""
 msgid "Send message to file"
 msgstr "Nachricht in Datei senden"
 
-#: client/dialogs/messageeditor.cpp:247
+#: client/dialogs/messageeditor.cpp:246
 msgid "Send this message?"
 msgstr "Diese Nachricht senden?"
 
@@ -9202,7 +9202,7 @@ msgstr "Schiffs-Aufzeichnungen #%d: %s"
 msgid "Ship Hulls"
 msgstr "Schiffstypen"
 
-#: client/dialogs/visualscandialog.cpp:467
+#: client/dialogs/visualscandialog.cpp:469
 msgid "Ship List"
 msgstr "Schiffs-Liste"
 
@@ -9223,7 +9223,7 @@ msgstr "Schiffs-Eigenschaften"
 
 #: client/dialogs/hullspecification.cpp:289
 #: client/dialogs/hullspecification.cpp:304
-#: client/dialogs/visualscandialog.cpp:518
+#: client/dialogs/visualscandialog.cpp:520
 msgid "Ship Specification"
 msgstr "Schiffs-Datenblatt"
 
@@ -9463,7 +9463,7 @@ msgstr "Simulator"
 msgid "Simulator Options"
 msgstr "Simulator-Optionen"
 
-#: client/dialogs/chartconfig.cpp:337 client/dialogs/minefieldinfo.cpp:440
+#: client/dialogs/chartconfig.cpp:337 client/dialogs/minefieldinfo.cpp:427
 msgid "Size"
 msgstr "Größe"
 
@@ -9742,7 +9742,7 @@ msgstr "Sternkarte (%d,%d)"
 msgid "Starchart Configuration"
 msgstr "Sternkarten-Einstellungen"
 
-#: client/dialogs/newdrawing.cpp:118 client/dialogs/newdrawing.cpp:60
+#: client/dialogs/newdrawing.cpp:122 client/dialogs/newdrawing.cpp:69
 msgid "Starchart Drawing"
 msgstr "Sternkarten-Zeichnungen"
 
@@ -9812,7 +9812,7 @@ msgstr "Struktur"
 msgid "Structures have been built on %d planet%!1{s%}."
 msgstr "Auf %d Planet%!1{en%} wurden Gebäude errichtet."
 
-#: client/dialogs/minefieldinfo.cpp:449
+#: client/dialogs/minefieldinfo.cpp:436
 msgid "Successful passage"
 msgstr "Erfolgreiche Querung"
 
@@ -9938,13 +9938,10 @@ msgstr "Tab-getrennte Werte"
 msgid "Table"
 msgstr "Tabelle"
 
-#: client/dialogs/newdrawingtag.cpp:89 game/parser/messagevalue.cpp:138
+#: client/dialogs/newdrawing.cpp:46 client/dialogs/newdrawingtag.cpp:89
+#: game/parser/messagevalue.cpp:138
 msgid "Tag"
 msgstr "Markierung (Tag)"
-
-#: client/dialogs/newdrawing.cpp:126
-msgid "Tag: %s"
-msgstr "Markierung (Tag): %s"
 
 #: client/dialogs/simulationflakratings.cpp:72
 msgid "Targeting"
@@ -10531,7 +10528,7 @@ msgstr ""
 msgid "This is not a valid auto task command."
 msgstr "Dies ist kein gültiger Befehl für eine Aufgabe."
 
-#: client/dialogs/buildammo.cpp:351
+#: client/dialogs/buildammo.cpp:352
 msgid "This is the maximum amount."
 msgstr "Dies ist die maximale Anzahl."
 
@@ -10547,7 +10544,7 @@ msgstr "Diese Taste ist nicht belegt."
 msgid "This key is unbound by %s."
 msgstr "Diese Tastenbelegung wird von %s aufgehoben."
 
-#: client/dialogs/visualscandialog.cpp:881
+#: client/dialogs/visualscandialog.cpp:883
 msgid "This list does not include any of your ships."
 msgstr "Diese Liste enthält keines deiner Schiffe."
 
@@ -10761,7 +10758,7 @@ msgstr "Um diesen Rumpf zu bauen, benötigst du Tech %d."
 msgid "To build this torpedo launcher, you need tech %d."
 msgstr "Um dieses Torpedorohr zu bauen, benötigst du Tech %d."
 
-#: client/dialogs/buildammo.cpp:298
+#: client/dialogs/buildammo.cpp:299
 msgid "To build this torpedo, you need tech %d."
 msgstr "Um diesen Torpedo zu bauen, benötigst du Tech %d."
 
@@ -10789,11 +10786,11 @@ msgstr ""
 "Um eine Flotte zu teilen, wähle die Schiffe, die in die eine Flotte sollen, "
 "mit <kbd>.</kbd>, und deselektiere die, die in die andere sollen."
 
-#: client/dialogs/minefieldinfo.cpp:549
+#: client/dialogs/minefieldinfo.cpp:536
 msgid "To sweep %d mines, use..."
 msgstr "Um %d Minen zu räumen, nutze..."
 
-#: client/dialogs/minefieldinfo.cpp:549
+#: client/dialogs/minefieldinfo.cpp:536
 msgid "To sweep %d web mines, use..."
 msgstr "Um %d Fangminen zu räumen, nutze..."
 
@@ -10897,14 +10894,14 @@ msgstr "Gefeuerte Torpedos"
 msgid "Torps Left"
 msgstr "Verbleibende Torpedos"
 
-#: client/widgets/costsummarylist.cpp:248
+#: client/widgets/costsummarylist.cpp:247
 #: client/widgets/itemcostdisplay.cpp:111 game/map/info/info.cpp:1045
 #: game/map/info/info.cpp:1190 game/map/info/info.cpp:1387
 #: game/map/info/info.cpp:781
 msgid "Total"
 msgstr "Gesamt"
 
-#: client/dialogs/buildammo.cpp:228
+#: client/dialogs/buildammo.cpp:229
 msgid "Total Cost"
 msgstr "Gesamtkosten"
 
@@ -11041,43 +11038,43 @@ msgstr "Vergangene Züge"
 msgid "Turn checker output"
 msgstr "Ausgabe des Turn-Checkers"
 
-#: game/v3/loader.cpp:804
+#: game/v3/loader.cpp:801
 msgid "Turn file belongs to player %d"
 msgstr "Turn-Datei gehört zu Spieler %d"
 
-#: game/v3/loader.cpp:810
+#: game/v3/loader.cpp:807
 msgid "Turn file contains %d attachment%!1{s%}"
 msgstr "Turn-Datei enthält %d Datei-An%!1{änge%|ang%}"
 
-#: game/v3/loader.cpp:826 game/v3/unpacker.cpp:995
+#: game/v3/loader.cpp:823 game/v3/unpacker.cpp:995
 msgid "Turn file contains invalid command code %d"
 msgstr "Turn-Datei enthält ungültigen Befehl %d"
 
-#: game/v3/loader.cpp:807
+#: game/v3/loader.cpp:804
 msgid "Turn file has wrong timestamp (%s != %s)"
 msgstr "Turn-Datei hat falschen Zeitstempel (%s != %s)"
 
-#: game/v3/loader.cpp:844 game/v3/unpacker.cpp:1010
+#: game/v3/loader.cpp:841 game/v3/unpacker.cpp:1010
 msgid "Turn file refers to non-existant planet %d"
 msgstr "Turn-Datei verweist auf nicht-existierenden Planeten %d"
 
-#: game/v3/loader.cpp:834 game/v3/unpacker.cpp:1002
+#: game/v3/loader.cpp:831 game/v3/unpacker.cpp:1002
 msgid "Turn file refers to non-existant ship %d"
 msgstr "Turn-Datei verweist auf nicht-existierendes Schiff %d"
 
-#: game/v3/loader.cpp:854 game/v3/unpacker.cpp:1018
+#: game/v3/loader.cpp:851 game/v3/unpacker.cpp:1018
 msgid "Turn file refers to non-existant starbase %d"
 msgstr "Turn-Datei verweist auf nicht existierende Sternenbasis %d"
 
-#: game/v3/loader.cpp:841
+#: game/v3/loader.cpp:838
 msgid "Turn file refers to planet %d which is not ours"
 msgstr "Turn-Datei verweist auf Planet %d, welcher nicht uns gehört"
 
-#: game/v3/loader.cpp:831
+#: game/v3/loader.cpp:828
 msgid "Turn file refers to ship %d which is not ours"
 msgstr "Turn-Datei verweist auf Schiff %d, welches nicht uns gehört"
 
-#: game/v3/loader.cpp:851
+#: game/v3/loader.cpp:848
 msgid "Turn file refers to starbase %d which is not ours"
 msgstr "Turn-Datei verweist auf Sternenbasis %d, welche nicht uns gehört"
 
@@ -11199,7 +11196,7 @@ msgstr "Kann keinen Namen für Bildschirmfoto generieren"
 msgid "Unable to install plugin."
 msgstr "Plugin kann nicht installiert werden."
 
-#: client/dialogs/messageeditor.cpp:293 share/resource/core_ui.q:1532
+#: client/dialogs/messageeditor.cpp:292 share/resource/core_ui.q:1532
 msgid "Unable to load %s: %s"
 msgstr "%s kann nicht geladen werden: %s"
 
@@ -11301,7 +11298,7 @@ msgstr "Unbewaffnet"
 msgid "Unarmed ships"
 msgstr "Unbewaffnete Schiffe"
 
-#: game/v3/directoryloader.cpp:571 game/v3/loader.cpp:782
+#: game/v3/directoryloader.cpp:571 game/v3/loader.cpp:779
 #: game/v3/unpacker.cpp:833
 msgid "Unbelievable number of visual contacts"
 msgstr "Unglaubliche Anzahl gesichteter Schiffe"
@@ -12187,11 +12184,11 @@ msgstr "Prüfung erfolgreich"
 msgid "Vertical Alignment"
 msgstr "Vertikale Ausrichtung"
 
-#: gfx/sdl/engine.cpp:297
+#: gfx/sdl/engine.cpp:293
 msgid "Video driver: %s (%dk%s)"
 msgstr "Video-Treiber: %s (%dk%s)"
 
-#: gfx/sdl2/engine.cpp:398
+#: gfx/sdl2/engine.cpp:394
 msgid "Video driver: %s%s"
 msgstr "Video-Treiber: %s%s"
 
@@ -12251,7 +12248,7 @@ msgstr "Kampf-Aufzeichnungen"
 msgid "Visual Contacts"
 msgstr "Sichtungen"
 
-#: client/dialogs/ionstorminfo.cpp:309 game/parser/messagevalue.cpp:237
+#: client/dialogs/ionstorminfo.cpp:312 game/parser/messagevalue.cpp:237
 msgid "Voltage"
 msgstr "Ladung"
 
@@ -12346,12 +12343,12 @@ msgid "Warning: value for \"%s\" is too long (%d > %d)"
 msgstr "Warnung: Wert für \"%s\" ist zu lang (%d > %d)"
 
 #: client/tiles/historymovementtile.cpp:146
-#: client/tiles/shipmovementtile.cpp:210 game/interface/ufoproperty.cpp:134
+#: client/tiles/shipmovementtile.cpp:202 game/interface/ufoproperty.cpp:134
 msgid "Warp %d"
 msgstr "Warp %d"
 
 #: client/tiles/historymovementtile.cpp:83
-#: client/tiles/shipmovementtile.cpp:358 share/resource/core_tiles.q:834
+#: client/tiles/shipmovementtile.cpp:352 share/resource/core_tiles.q:834
 #: share/resource/core_ui.q:1937
 msgid "Warp Factor"
 msgstr "Warp-Faktor"
@@ -12368,7 +12365,7 @@ msgstr "Warp →"
 msgid "Warp/Time: 6/%d 7/%d 8/%d 9/%d"
 msgstr "Warp/Zeit: 6/%d 7/%d 8/%d 9/%d"
 
-#: client/tiles/shipmovementtile.cpp:356 share/resource/core_tiles.q:109
+#: client/tiles/shipmovementtile.cpp:350 share/resource/core_tiles.q:109
 #: share/resource/core_tiles.q:267 share/resource/core_tiles.q:831
 #: share/resource/core_ui.q:793 share/resource/core_ui.q:797
 msgid "Waypoint"
@@ -12462,7 +12459,7 @@ msgstr "Waffen"
 msgid "Web Mine Field #%d"
 msgstr "Fangminenfeld #%d"
 
-#: client/dialogs/newdrawing.cpp:89
+#: client/dialogs/newdrawing.cpp:93
 msgid "What do you want to draw into the starcharts?"
 msgstr "Was möchtest du in die Sternenkarte zeichnen?"
 
@@ -12753,7 +12750,7 @@ msgstr ""
 msgid "You have"
 msgstr "Verfügbar"
 
-#: client/dialogs/buildammo.cpp:342
+#: client/dialogs/buildammo.cpp:343
 msgid "You have %d fighter%!1{s%}."
 msgstr "Du hast %d Raumjäger."
 
@@ -12767,7 +12764,7 @@ msgstr ""
 "verkauft bei Bedarf auch automatisch Vorräte.\n"
 "Zu verkaufende Menge Vorräte"
 
-#: client/dialogs/buildammo.cpp:344
+#: client/dialogs/buildammo.cpp:345
 msgid "You have %d torpedo%!1{es%}."
 msgstr "Du hast %d Torpedo%!1{s%}."
 
@@ -12804,7 +12801,7 @@ msgstr ""
 "Du hast ein mit deinem Result weitere Dateien bekommen. Wähle die Dateien, "
 "die du akzeptieren möchtest"
 
-#: client/dialogs/buildammo.cpp:353
+#: client/dialogs/buildammo.cpp:354
 msgid "You have room for %d more."
 msgstr "Es ist Platz für %d weitere%1{n%}."
 
@@ -12970,7 +12967,7 @@ msgstr "bei %d"
 msgid "at %s"
 msgstr "bei %s"
 
-#: client/tiles/shipmovementtile.cpp:223 share/resource/core_tiles.q:113
+#: client/tiles/shipmovementtile.cpp:215 share/resource/core_tiles.q:113
 #: share/resource/core_tiles.q:408 share/resource/core_tiles.q:844
 msgid "at waypoint"
 msgstr "am Ziel"
@@ -13037,15 +13034,15 @@ msgstr "ruhig"
 msgid "cancel hyperjump"
 msgstr "Hypersprung deaktivieren"
 
-#: client/tiles/shipmovementtile.cpp:217
+#: client/tiles/shipmovementtile.cpp:209
 msgid "chunnel"
 msgstr "Chunnel"
 
-#: client/tiles/shipmovementtile.cpp:166
+#: client/tiles/shipmovementtile.cpp:158
 msgid "chunnel to %s"
 msgstr "Chunnel zu %s"
 
-#: client/tiles/shipmovementtile.cpp:256
+#: client/tiles/shipmovementtile.cpp:248
 msgid "chunnel, %d kt"
 msgstr "Chunnel, %d kt"
 
@@ -13267,7 +13264,7 @@ msgstr "Host, %s"
 msgid "host, all players"
 msgstr "Host, alle Spieler"
 
-#: client/tiles/shipmovementtile.cpp:226
+#: client/tiles/shipmovementtile.cpp:218
 #: game/interface/taskeditorcontext.cpp:791
 msgid "hyperjump"
 msgstr "Hypersprung"
@@ -13563,7 +13560,7 @@ msgstr "neues RST"
 msgid "no"
 msgstr "nein"
 
-#: client/dialogs/subjectlist.cpp:23
+#: client/dialogs/subjectlist.cpp:24
 msgid "no (shown by default)"
 msgstr "nein (standardmäßig sichtbar)"
 
@@ -13723,8 +13720,8 @@ msgstr "nicht geladen"
 msgid "not moved"
 msgstr "nicht bewegt"
 
-#: client/map/distanceoverlay.cpp:345 client/tiles/shipmovementtile.cpp:200
-#: client/tiles/shipmovementtile.cpp:207 client/tiles/shipmovementtile.cpp:229
+#: client/map/distanceoverlay.cpp:345 client/tiles/shipmovementtile.cpp:192
+#: client/tiles/shipmovementtile.cpp:199 client/tiles/shipmovementtile.cpp:221
 #: game/proxy/ufoproxy.cpp:103 share/resource/core_tiles.q:115
 #: share/resource/core_tiles.q:271 share/resource/core_tiles.q:392
 #: share/resource/core_tiles.q:412 share/resource/core_tiles.q:834
@@ -14030,7 +14027,7 @@ msgstr "Zeitstempel muss 18 Zeichen haben"
 msgid "too few parameters. Use '%s -h' for help."
 msgstr "zu wenig Parameter. Nutze '%s -h' für Hilfe."
 
-#: client/map/distanceoverlay.cpp:348 client/tiles/shipmovementtile.cpp:235
+#: client/map/distanceoverlay.cpp:348 client/tiles/shipmovementtile.cpp:227
 #: share/resource/core_tiles.q:414 share/resource/core_tiles.q:848
 msgid "too long"
 msgstr "zu lange"
@@ -14064,7 +14061,7 @@ msgstr "schleppe %s"
 msgid "traditional"
 msgstr "traditionell"
 
-#: client/tiles/shipmovementtile.cpp:232
+#: client/tiles/shipmovementtile.cpp:224
 msgid "training, won't move"
 msgstr "Training, keine Bewegung"
 
@@ -14278,7 +14275,7 @@ msgstr "abgebildet auf %4d,%4d"
 msgid "yes"
 msgstr "ja"
 
-#: client/dialogs/subjectlist.cpp:23
+#: client/dialogs/subjectlist.cpp:24
 msgid "yes (skipped by default)"
 msgstr "ja (standardmäßig übersprungen)"
 
@@ -14322,6 +14319,9 @@ msgstr "▶ Gesamt"
 #: client/dialogs/scores.cpp:1386
 msgid "▶▶ Totals"
 msgstr "▶▶ Gesamt"
+
+#~ msgid "Tag: %s"
+#~ msgstr "Markierung (Tag): %s"
 
 #~ msgid "Data Transfer"
 #~ msgstr "Datenübertragung"
