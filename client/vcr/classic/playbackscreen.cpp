@@ -396,6 +396,11 @@ client::vcr::classic::PlaybackScreen::prepare()
         m_scheduler.reset(new game::vcr::classic::InterleavedScheduler(*this));
         break;
     }
+
+    // Widgets
+    m_leftStatus.setNumberFormatter(m_config.formatter());
+    m_rightStatus.setNumberFormatter(m_config.formatter());
+
     return true;
 }
 

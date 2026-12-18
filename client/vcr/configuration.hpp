@@ -8,6 +8,7 @@
 #include "afl/string/translator.hpp"
 #include "game/config/userconfiguration.hpp"
 #include "game/proxy/configurationproxy.hpp"
+#include "util/numberformatter.hpp"
 
 namespace client { namespace vcr {
 
@@ -116,6 +117,12 @@ namespace client { namespace vcr {
             @return flag */
         bool hasFlakGrid() const;
 
+        /** Access number formatter.
+            The number formatter is provided for convenience (visualizer will need it)
+            and cannot be modified through this Configuration object.
+            @return NumberFormatter */
+        const util::NumberFormatter& formatter() const;
+
         /** Get name for a speed value.
             @param speed Speed
             @param tx    Translator
@@ -129,8 +136,15 @@ namespace client { namespace vcr {
         int m_effectsMode;
         int m_flakRendererMode;
         bool m_flakGrid;
+        util::NumberFormatter m_formatter;
     };
 
 } }
+
+inline const util::NumberFormatter&
+client::vcr::Configuration::formatter() const
+{
+    return m_formatter;
+}
 
 #endif

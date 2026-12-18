@@ -37,6 +37,8 @@ AFL_TEST("client.vcr.Configuration:init", a)
     a.checkEqual("getEffectsMode",      testee.getEffectsMode(),      UserConfiguration::StandardEffects);
     a.checkEqual("getFlakRendererMode", testee.getFlakRendererMode(), UserConfiguration::ThreeDMode);
     a.checkEqual("hasFlakGrid",         testee.hasFlakGrid(), true);
+
+    a.checkEqual("formatter", testee.formatter().formatNumber(50000), "50000");
 }
 
 /* Check load from default configuration.
@@ -62,6 +64,9 @@ AFL_TEST("client.vcr.Configuration:load:empty", a)
     a.checkEqual("getEffectsMode",      testee.getEffectsMode(),      UserConfiguration::StandardEffects);
     a.checkEqual("getFlakRendererMode", testee.getFlakRendererMode(), UserConfiguration::ThreeDMode);
     a.checkEqual("hasFlakGrid",         testee.hasFlakGrid(), true);
+
+    // ConfigurationProxy pretends Display_ThousandsSep=1 if there is no config
+    a.checkEqual("formatter", testee.formatter().formatNumber(50000), "50,000");
 }
 
 /* Check load from valid configuration. */
@@ -80,6 +85,7 @@ AFL_TEST("client.vcr.Configuration:load:normal", a)
     config[UserConfiguration::Vcr_Effects].set(1);
     config[UserConfiguration::Flak_Renderer].set(1);
     config[UserConfiguration::Flak_Grid].set(0);
+    config[UserConfiguration::Display_ThousandsSep].set(0);
 
     // Load
     Configuration testee;
@@ -94,6 +100,9 @@ AFL_TEST("client.vcr.Configuration:load:normal", a)
     a.checkEqual("getEffectsMode",      testee.getEffectsMode(),      UserConfiguration::SimpleEffects);
     a.checkEqual("getFlakRendererMode", testee.getFlakRendererMode(), UserConfiguration::FlatMode);
     a.checkEqual("hasFlakGrid",         testee.hasFlakGrid(), false);
+
+    // Since default is "on", set it to "off":
+    a.checkEqual("formatter", testee.formatter().formatNumber(50000), "50000");
 }
 
 /* Check load from invalid configuration */

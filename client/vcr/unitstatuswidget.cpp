@@ -1,11 +1,6 @@
 /**
   *  \file client/vcr/unitstatuswidget.cpp
-  *
-  *  \todo
-  *  - make a left-aligned vs. right-aligned version (swap columns, right-aligned text)
-  *  - implement fade-in/fade-out
-  *  - consider some sort of ownership coloring (m_data.relation)
-  *  - reconsider geometry constants
+  *  \brief Class client::vcr::UnitStatusWidget
   */
 
 #include <algorithm>
@@ -15,8 +10,12 @@
 #include "gfx/context.hpp"
 #include "ui/colorscheme.hpp"
 
+using game::TeamSettings;
+
 namespace {
-    const int GAP = 5;
+    const int GAP = 5;          // Space between sections
+    const int DIM = 100;        // Essentially, picture size
+    const int PAD = GAP;        // Padding around widget
 }
 
 
@@ -25,6 +24,7 @@ client::vcr::UnitStatusWidget::UnitStatusWidget(ui::Root& root, afl::string::Tra
       m_translator(tx),
       m_data(),
       m_status(),
+      m_formatter(false, false),
       conn_imageChange()
 {
     conn_imageChange = root.provider().sig_imageChange.add(this, &UnitStatusWidget::onImageChange);
@@ -38,6 +38,12 @@ client::vcr::UnitStatusWidget::setData(const Data& data)
     m_status.launcherStatus.resize(m_data.numLaunchers);
     m_status.beamStatus.resize(m_data.numBeams);
     m_image = m_root.provider().getImage(m_data.unitImageName);
+}
+
+void
+client::vcr::UnitStatusWidget::setNumberFormatter(util::NumberFormatter fmt)
+{
+    m_formatter = fmt;
 }
 
 void
@@ -104,23 +110,31 @@ client::vcr::UnitStatusWidget::draw(gfx::Canvas& can)
     gfx::Rectangle area = getExtent();
     getColorScheme().drawBackground(can, area);
 
+    area.grow(-PAD, -PAD);
+
     // Title
     gfx::Context<uint8_t> ctx(can, m_root.colorScheme());
     ctx.setColor(ui::Color_White);
     ctx.setTextAlign(gfx::LeftAlign, gfx::TopAlign);
     ctx.setTransparentBackground();
     ctx.useFont(*m_root.provider().getFont(gfx::FontRequest().addSize(1)));
-    outTextF(ctx, area.splitY(ctx.getFont()->getCellSize().getY()), m_data.unitName);
+    outTextF(ctx, area.splitY(ctx.getFont()->getLineHeight()), m_data.unitName);
 
     ctx.useFont(*m_root.provider().getFont(gfx::FontRequest()));
-    outTextF(ctx, area.splitY(ctx.getFont()->getCellSize().getY()), m_data.ownerName);
+
+    switch (m_data.relation) {
+     case TeamSettings::ThisPlayer:    ctx.setColor(ui::Color_Green);  break;
+     case TeamSettings::AlliedPlayer:  ctx.setColor(ui::Color_Yellow); break;
+     case TeamSettings::EnemyPlayer:   ctx.setColor(ui::Color_Red);    break;
+    }
+    outTextF(ctx, area.splitY(ctx.getFont()->getLineHeight()), m_data.ownerName);
 
     area.consumeY(GAP);
 
     // Data
-    drawMainColumn(can, area.splitX(100));
+    drawMainColumn(can, area.splitX(DIM));
     area.consumeX(GAP);
-    drawWeaponColumn(can, area.splitX(100));
+    drawWeaponColumn(can, area.splitX(DIM));
 }
 
 void
@@ -134,8 +148,32 @@ client::vcr::UnitStatusWidget::handlePositionChange()
 ui::layout::Info
 client::vcr::UnitStatusWidget::getLayoutInfo() const
 {
-    // FIXME: more elaborate computation
-    return gfx::Point(222, 222);
+    // Content:
+    //   Title (big font)
+    //   Subtitle (normal font)
+    //   Space (GAP)
+    //   Side-by-side:
+    //     Main (DIM)
+    //       Image (DIM)
+    //       Space (GAP)
+    //       Shield (normal font)
+    //       Space (GAP)
+    //       Damage (normal font)
+    //       Crew (normal font)
+    //     Space (GAP)
+    //     Weapon (defers to main height)
+    // with PAD around it
+
+    int x = 1*m_root.provider().getFont("+")->getLineHeight()
+        + 4*m_root.provider().getFont("")->getLineHeight()
+        + 3*GAP
+        + 1*DIM
+        + 2*PAD;
+    int y = 2*DIM
+        + 1*GAP
+        + 2*PAD;
+
+    return gfx::Point(x, y);
 }
 
 bool
@@ -181,10 +219,10 @@ client::vcr::UnitStatusWidget::drawMainColumn(gfx::Canvas& can, gfx::Rectangle r
     gfx::Context<uint8_t> ctx(can, m_root.colorScheme());
     afl::base::Ref<gfx::Font> normalFont = m_root.provider().getFont(gfx::FontRequest());
     afl::base::Ref<gfx::Font> boldFont = m_root.provider().getFont("b");
-    const int lineHeight = normalFont->getCellSize().getY();
+    const int lineHeight = normalFont->getLineHeight();
 
     // Ship image
-    const gfx::Rectangle imageArea = r.splitY(100);
+    const gfx::Rectangle imageArea = r.splitY(DIM);
     if (m_image.get() != 0) {
         can.blit(imageArea.getTopLeft(), *m_image, gfx::Rectangle(gfx::Point(0, 0), imageArea.getSize()));
     }
@@ -198,11 +236,10 @@ client::vcr::UnitStatusWidget::drawMainColumn(gfx::Canvas& can, gfx::Rectangle r
     const int shieldWidth = shieldArea.getWidth() * std::min(100, std::max(0, shield)) / 100;
     drawSolidBar(ctx, gfx::Rectangle(shieldArea.getTopLeft(), gfx::Point(shieldWidth, shieldArea.getHeight())), uint8_t(shieldColor));
 
-    // ctx.setColor(shield > 50 ? ui::Color_White : shield > 0 ? ui::Color_Gray : ui::Color_Dark);
     ctx.setColor(shield > 85 ? ui::Color_GreenBlack : shield > 50 ? ui::Color_White : shield > 0 ? ui::Color_Gray : ui::Color_Dark);
     ctx.setTextAlign(gfx::CenterAlign, gfx::MiddleAlign);
     ctx.useFont(shield > 100 ? *boldFont : *normalFont);
-    outText(ctx, shieldArea.getCenter(), afl::string::Format(m_translator("Shields: %d%%").c_str(), shield));
+    outText(ctx, shieldArea.getCenter(), afl::string::Format(m_translator("Shields: %d%%"), m_formatter.formatNumber(shield)));
     r.consumeY(GAP);
 
     // Damage/Crew
@@ -211,9 +248,9 @@ client::vcr::UnitStatusWidget::drawMainColumn(gfx::Canvas& can, gfx::Rectangle r
     ctx.setTextAlign(gfx::LeftAlign, gfx::TopAlign);
     ctx.setTransparentBackground();
     ctx.useFont(*normalFont);
-    outTextF(ctx, r.splitY(lineHeight), afl::string::Format(m_translator("Damage: %d%%").c_str(), m_status.damage));
+    outTextF(ctx, r.splitY(lineHeight), afl::string::Format(m_translator("Damage: %d%%"), m_formatter.formatNumber(m_status.damage)));
     if (!m_data.isPlanet) {
-        outTextF(ctx, r.splitY(lineHeight), afl::string::Format(m_translator("Crew: %d").c_str(), m_status.crew));
+        outTextF(ctx, r.splitY(lineHeight), afl::string::Format(m_translator("Crew: %d"), m_formatter.formatNumber(m_status.crew)));
     }
     r.consumeY(GAP);
 }
@@ -228,7 +265,7 @@ client::vcr::UnitStatusWidget::drawWeaponColumn(gfx::Canvas& can, gfx::Rectangle
     ctx.useFont(*font);
     ctx.setTextAlign(gfx::LeftAlign, gfx::TopAlign);
     ctx.setTransparentBackground();
-    const int lineHeight = font->getCellSize().getY();
+    const int lineHeight = font->getLineHeight();
 
     // Determine sizes
     int numLines = 0;
@@ -272,16 +309,15 @@ client::vcr::UnitStatusWidget::drawWeaponColumn(gfx::Canvas& can, gfx::Rectangle
         for (size_t i = 0, n = m_status.launcherStatus.size(); i < n; ++i) {
             drawWeaponBar(ctx, r.splitY(barHeight), m_status.launcherStatus[i].displayed);
         }
-        // FIXME: PCC2 uses numToString
-        outTextF(ctx, r.splitY(lineHeight), afl::string::Format(m_translator("Torpedoes: %d").c_str(), m_status.numTorpedoes));
+        outTextF(ctx, r.splitY(lineHeight), afl::string::Format(m_translator("Torpedoes: %d"), m_formatter.formatNumber(m_status.numTorpedoes)));
         r.consumeY(GAP);
     }
 
     // Draw fighters
     // ex WVcrFighterDisplay::drawContent
     if (m_data.numBays > 0) {
-        outTextF(ctx, r.splitY(lineHeight), afl::string::Format(m_translator("%d fighter bay%!1{s%}").c_str(), m_data.numBays));
-        outTextF(ctx, r.splitY(lineHeight), afl::string::Format(m_translator("Fighters: %d").c_str(), m_status.numFighters));
+        outTextF(ctx, r.splitY(lineHeight), afl::string::Format(m_translator("%d fighter bay%!1{s%}"), m_formatter.formatNumber(m_data.numBays)));
+        outTextF(ctx, r.splitY(lineHeight), afl::string::Format(m_translator("Fighters: %d"), m_formatter.formatNumber(m_status.numFighters)));
     }
 }
 
@@ -322,6 +358,7 @@ client::vcr::UnitStatusWidget::unblockWeapons(std::vector<WeaponStatus>& w)
             ww.displayed = ww.actual;
             result = true;
         }
+        ww.blocked = false;
     }
     return result;
 }

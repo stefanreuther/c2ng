@@ -41,7 +41,8 @@ namespace {
 
 client::vcr::Configuration::Configuration()
     // Defaults chosen to match UserConfiguration
-    : m_speed(DEFAULT_SPEED), m_rendererMode(0), m_effectsMode(0), m_flakRendererMode(0), m_flakGrid(true)
+    : m_speed(DEFAULT_SPEED), m_rendererMode(0), m_effectsMode(0), m_flakRendererMode(0), m_flakGrid(true),
+      m_formatter(false, false)
 {
     static_assert(countof(DEFS) == SLOWEST_SPEED - FASTEST_SPEED + 1, "countof DEFS");
 }
@@ -58,6 +59,9 @@ client::vcr::Configuration::load(util::WaitIndicator& link, game::proxy::Configu
     m_flakRendererMode = proxy.getOption(link, UserConfiguration::Flak_Renderer);
 
     m_flakGrid = proxy.getOption(link, UserConfiguration::Flak_Grid) != 0;
+
+    // Number formatter
+    m_formatter = proxy.getNumberFormatter(link);
 }
 
 void
