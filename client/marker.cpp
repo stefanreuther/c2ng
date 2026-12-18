@@ -227,7 +227,11 @@ client::drawDottedCircle(gfx::BaseContext& ctx, gfx::Point pt, int r)
     if (r > 0 && r <= int(countof(markers))) {
         drawMarker(ctx, *markers[r-1], pt);
     } else {
-        // FIXME: else what?
+        // As of 2026, the renderer uses at most r=7. This is lo-fi support for larger radiuses.
+        uint8_t t = ctx.getLinePattern();
+        ctx.setLinePattern(0x55);
+        drawCircle(ctx, pt, r);
+        ctx.setLinePattern(t);
     }
 }
 

@@ -6,6 +6,7 @@
 #include <algorithm>
 #include <cmath>
 #include "gfx/complex.hpp"
+#include "afl/bits/rotate.hpp"
 #include "gfx/canvas.hpp"
 #include "gfx/colorscheme.hpp"
 #include "gfx/context.hpp"
@@ -206,8 +207,8 @@ gfx::drawCircle(const BaseContext& ctx, const Point pt, int r)
     const int x0 = pt.getX();
     const int y0 = pt.getY();
 #if 1
-    /* FIXME: This is the circle routine used in PCC I, which does not
-       support line-patterned circles and is quite slow. The other one
+    /* This is the circle routine used in PCC I, which has limited
+       support for line-patterned circles and is quite slow. The other one
        below has different (=wrong) rounding characteristics. We want
        a circle of radius 3 to appear as a "rounded rectangle" with
        diameter 7, the other draws squares with diameter 5 instead. */
@@ -221,6 +222,7 @@ gfx::drawCircle(const BaseContext& ctx, const Point pt, int r)
     const Color_t color = ctx.getRawColor();
     const Memory<const Color_t> colorMem = Memory<const Color_t>::fromSingleObject(color);
     const Alpha_t alpha = ctx.getAlpha();
+    uint8_t pat = ctx.getLinePattern();
     while (x >= 0) {
         while (z < y2) {
             z += k;
@@ -228,18 +230,25 @@ gfx::drawCircle(const BaseContext& ctx, const Point pt, int r)
             k += 2;
         }
         if (w >= x) {
-            can.drawPixels(Point(x0 - x, y0 - w), colorMem, alpha);
-            can.drawPixels(Point(x0 + x, y0 - w), colorMem, alpha);
-            can.drawPixels(Point(x0 - w, y0 - x), colorMem, alpha);
-            can.drawPixels(Point(x0 + w, y0 - x), colorMem, alpha);
-            can.drawPixels(Point(x0 - w, y0 + x), colorMem, alpha);
-            can.drawPixels(Point(x0 + w, y0 + x), colorMem, alpha);
-            can.drawPixels(Point(x0 - x, y0 + w), colorMem, alpha);
-            can.drawPixels(Point(x0 + x, y0 + w), colorMem, alpha);
+            /* Limited pattern support: we basically plot the patterns
+               outward from the center along the axes.
+               This does NOT plot the pattern around the circle.
+               This makes symmetric patterns look reasonable. */
+            if ((pat & 1) != 0) {
+                can.drawPixels(Point(x0 - x, y0 - w), colorMem, alpha);
+                can.drawPixels(Point(x0 + x, y0 - w), colorMem, alpha);
+                can.drawPixels(Point(x0 - w, y0 - x), colorMem, alpha);
+                can.drawPixels(Point(x0 + w, y0 - x), colorMem, alpha);
+                can.drawPixels(Point(x0 - w, y0 + x), colorMem, alpha);
+                can.drawPixels(Point(x0 + w, y0 + x), colorMem, alpha);
+                can.drawPixels(Point(x0 - x, y0 + w), colorMem, alpha);
+                can.drawPixels(Point(x0 + x, y0 + w), colorMem, alpha);
+            }
         }
         y2 += xk;
         xk -= 2;
         --x;
+        pat = afl::bits::rotateRight8(pat, 1);
     }
 #else
     register int w = 0;
