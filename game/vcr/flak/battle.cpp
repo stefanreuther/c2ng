@@ -201,7 +201,7 @@ game::vcr::flak::Battle::prepareResult(const game::config::HostConfiguration& co
         // Play the fight
         if (m_setup->getNumFleets() != 0) {
             NullVisualizer vis;
-            GameEnvironment env(config, shipList.beams(), shipList.launchers());
+            GameEnvironment env(config, shipList.beams(), shipList.launchers(), shipList.hulls(), shipList.componentNamer());
             Algorithm algo(*m_setup, env);
             algo.init(env, vis);
             while (algo.playCycle(env, vis))

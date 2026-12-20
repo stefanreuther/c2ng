@@ -200,8 +200,8 @@ namespace game { namespace vcr { namespace flak {
 
         /* Ship operations */
         void computeTorpLimit(Ship& attacker, const Ship& ship, int num_torpers, const Environment& env) const;
-        void hitShipWith(Ship& sh, const Ship& firing_ship, int damage, int kill, int death_flag) const;
-        void rechargeShip(Ship& ship);
+        void hitShipWith(Ship& sh, const Ship& firing_ship, int damage, int kill, int death_flag, Visualizer& vis) const;
+        void rechargeShip(Ship& ship, Visualizer& vis);
 
         /* Player operations */
         void doPlayerGC(Player& p);
@@ -221,7 +221,7 @@ namespace game { namespace vcr { namespace flak {
         void moveStuff(Player& player, Visualizer& vis);
 
         /* Misc */
-        void renderAll(Visualizer& vis) const;
+        void renderAll(const Environment& env, Visualizer& vis) const;
 
         /* Debugging */
         void printCheckpoint(std::ostream& os);

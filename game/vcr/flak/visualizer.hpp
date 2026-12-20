@@ -67,6 +67,12 @@ namespace game { namespace vcr { namespace flak {
             \param hits     true if beam hits */
         virtual void fireBeamShipShip(Ship_t from, int beamNr, Ship_t to, bool hits) = 0;
 
+        /** Update a ship's beam level.
+            \param from     Ship Id
+            \param beamNr   Number of beam
+            \param level    Level [0,1000] */
+        virtual void updateBeam(Ship_t from, int beamNr, int level) = 0;
+
 
         /*
          *  Fighters
@@ -94,6 +100,11 @@ namespace game { namespace vcr { namespace flak {
             \param pos    Position
             \param to     Target (enemy for attacking fighter, base for retreating) */
         virtual void moveFighter(Object_t id, const Position& pos, Ship_t to) = 0;
+
+        /** Update number of fighters on ship.
+            \param from  Ship Id
+            \param num   Number of fighters */
+        virtual void updateNumFighters(Ship_t from, int num) = 0;
 
 
         /*
@@ -130,6 +141,9 @@ namespace game { namespace vcr { namespace flak {
 
         struct ShipInfo {
             String_t name;
+            String_t beamName;
+            String_t torpedoName;
+            String_t hullName;
             bool isPlanet;
             int player;
             int shield;
@@ -144,13 +158,15 @@ namespace game { namespace vcr { namespace flak {
             int beamType;
             int mass;
             int id;
+            int hullNr;
+            int hullPictureNr;
 
             ShipInfo()
-                : name(), isPlanet(), player(),
+                : name(), beamName(), torpedoName(), hullName(), isPlanet(), player(),
                   shield(), damage(), crew(),
                   numBeams(), numLaunchers(), numTorpedoes(), numBays(), numFighters(),
                   torpedoType(), beamType(),
-                  mass(), id()
+                  mass(), id(), hullNr(), hullPictureNr()
                 { }
         };
 
@@ -168,6 +184,13 @@ namespace game { namespace vcr { namespace flak {
             \param shipNr   Ship number
             \param pos      Position */
         virtual void moveShip(Ship_t shipNr, const Position& pos) = 0;
+
+        /** Update ship running data.
+            \param shipNr   Ship number
+            \param damage   Damage (percent)
+            \param shield   Shield (percent)
+            \param crew     Crewmen */
+        virtual void updateShip(Ship_t shipNr, int damage, int shield, int crew) = 0;
 
         /*
          *  Torpedoes
@@ -193,6 +216,17 @@ namespace game { namespace vcr { namespace flak {
             \param id     Object Id
             \param pos    Position */
         virtual void moveTorpedo(Object_t id, const Position& pos) = 0;
+
+        /** Update a ship's torpedo level.
+            \param from       Ship Id
+            \param launcherNr Number of launcher
+            \param level      Level [0,1000] */
+        virtual void updateLauncher(Ship_t from, int launcherNr, int level) = 0;
+
+        /** Update number of torpedoes on ship.
+            \param from  Ship Id
+            \param num   Number of torpedoes */
+        virtual void updateNumTorpedoes(Ship_t from, int num) = 0;
     };
 
 } } }

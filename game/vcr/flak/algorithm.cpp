@@ -108,6 +108,7 @@ struct game::vcr::flak::Algorithm::Ship {
         int maxFightersLaunched;
         int compensation;
         int id;
+        int hullNr;               // required for visualisation
         String_t name;
         Data(size_t shipIndex, const game::vcr::flak::Object& d);
     };
@@ -375,7 +376,7 @@ game::vcr::flak::Algorithm::Ship::Data::Data(size_t shipIndex, const game::vcr::
       numFighters(d.getNumFighters()), isPlanet(d.isPlanet()), torpedoType(d.getTorpedoType()), beamType(d.getBeamType()),
       initialShield(d.getShield()), initialDamage(d.getDamage()), initialCrew(d.getCrew()), mass(d.getMass()),
       player(d.getOwner()), rating(d.getRating()), maxFightersLaunched(d.getMaxFightersLaunched()),
-      compensation(d.getCompensation()), id(d.getId()), name(d.getName())
+      compensation(d.getCompensation()), id(d.getId()), hullNr(d.getHull()), name(d.getName())
 { }
 
 game::vcr::flak::Algorithm::Ship::Ship(size_t shipIndex, const Fleet& fleetLink, const game::vcr::flak::Object& data, const Environment& env)
@@ -672,7 +673,7 @@ game::vcr::flak::Algorithm::init(const Environment& env, Visualizer& vis)
         }
     }
 
-    renderAll(vis);
+    renderAll(env, vis);
     for (size_t i = 0; i < m_fleets.size(); ++i) {
         chooseEnemy(*m_fleets[i], env, vis, i);
     }
@@ -690,7 +691,7 @@ game::vcr::flak::Algorithm::playCycle(const Environment& env, Visualizer& vis)
 
     // recharge
     for (size_t i = 0; i < m_ships.size(); ++i) {
-        rechargeShip(*m_ships[i]);
+        rechargeShip(*m_ships[i], vis);
     }
 
     // choose enemy
@@ -1192,9 +1193,10 @@ game::vcr::flak::Algorithm::computeTorpLimit(Ship& attacker, const Ship& enemy, 
     \param sh           target unit
     \param firing_ship  the ship which is responsible for hitting this ship
     \param expl,kill    weapon parameters
-    \param death_flag   zero if it is a death ray */
+    \param death_flag   zero if it is a death ray
+    \param vis          Visualizer */
 void
-game::vcr::flak::Algorithm::hitShipWith(Ship& sh, const Ship& firing_ship, int expl, int kill, int death_flag) const
+game::vcr::flak::Algorithm::hitShipWith(Ship& sh, const Ship& firing_ship, int expl, int kill, int death_flag, Visualizer& vis) const
 {
     // ex FlakBattle::hitShipWith, flak.pas:HitShipWith
     const int att_count = m_playerStatus[firing_ship.data.player-1]->num_live_ships;
@@ -1259,11 +1261,12 @@ game::vcr::flak::Algorithm::hitShipWith(Ship& sh, const Ship& firing_ship, int e
  vis:
     if (sh.isAlive()) {
         sh.status.lastHitBy = &firing_ship;
+        vis.updateShip(sh.data.shipIndex, int(sh.status.damage), int(sh.status.shield), int(sh.status.crew));
     }
 }
 
 void
-game::vcr::flak::Algorithm::rechargeShip(Ship& ship)
+game::vcr::flak::Algorithm::rechargeShip(Ship& ship, Visualizer& vis)
 {
     // ex FlakShip::recharge, FlakShipRecharge
     if (ship.isAlive()) {
@@ -1273,6 +1276,7 @@ game::vcr::flak::Algorithm::rechargeShip(Ship& ship)
         if (ship.status.numReceivedTorpedoes > 0) {
             ship.status.numReceivedTorpedoes--;
             ship.status.numTorpedoes++;
+            vis.updateNumTorpedoes(ship.data.shipIndex, ship.status.numTorpedoes);
         }
         for (int i = 0; i < ship.data.numBays; ++i) {
             if (ship.status.bayCharge[i] < 1000) {
@@ -1282,12 +1286,14 @@ game::vcr::flak::Algorithm::rechargeShip(Ship& ship)
         for (int i = 0; i < ship.data.numBeams; ++i) {
             if (ship.status.beamCharge[i] < 1000) {
                 ship.status.beamCharge[i] += random(ship.config.BeamRechargeRate);
+                vis.updateBeam(ship.data.shipIndex, i, ship.status.beamCharge[i]);
             }
         }
         if (ship.status.numTorpedoes != 0) {
             for (int i = 0; i < ship.data.numLaunchers; ++i) {
                 if (ship.status.torpedoCharge[i] < 1000) {
                     ship.status.torpedoCharge[i] += random(ship.config.TubeRechargeRate);
+                    vis.updateLauncher(ship.data.shipIndex, i, ship.status.torpedoCharge[i]);
                 }
             }
         }
@@ -1459,6 +1465,7 @@ game::vcr::flak::Algorithm::launchFighters(const Fleet& fleet, Visualizer& vis)
                 sh.status.stat.handleFightersAboard(sh.status.numFighters);
 
                 m_playerStatus[sh.data.player-1]->have_any_fighters = true;
+                vis.updateNumFighters(sh.data.shipIndex, sh.status.numFighters);
                 vis.createFighter(p.visId, p.position, sh.data.player, Ship::getShipNumber(p.enemy_ptr));
                 goto next_ship;
             }
@@ -1515,6 +1522,8 @@ game::vcr::flak::Algorithm::fireTorps(const Fleet& fleet, const Environment& env
             sh.status.torpedoCharge[tl] = 0;
             sh.status.numTorpedoes--;
 
+            vis.updateNumTorpedoes(i, sh.status.numTorpedoes);
+            vis.updateLauncher(i, tl, sh.status.torpedoCharge[tl]);
             vis.createTorpedo(p.visId, p.position, sh.data.player, Ship::getShipNumber(p.enemy_ptr));
             goto next_ship;
         }
@@ -1590,6 +1599,7 @@ game::vcr::flak::Algorithm::fireBeams(const Fleet& fleet, const Environment& env
                         vis.fireBeamShipFighter(sh, bm, min_ftr->visId, false);
                     }
                     ship.status.beamCharge[bm] = 0;
+                    vis.updateBeam(sh, bm, 0);
                     goto next_ship;
                 }
             } /* if beam charged */
@@ -1610,11 +1620,13 @@ game::vcr::flak::Algorithm::fireBeams(const Fleet& fleet, const Environment& env
                         hitShipWith(*fleet.status.enemy_ptr, ship,
                                     damage * int32_t(ship.status.beamCharge[bm]) / 1000,
                                     kill * int32_t(ship.status.beamCharge[bm]) / 1000,
-                                    damage /* death flag */);
+                                    damage /* death flag */,
+                                    vis);
                     } else {
                         vis.fireBeamShipShip(sh, bm, Ship::getShipNumber(fleet.status.enemy_ptr), false);
                     }
                     ship.status.beamCharge[bm] = 0;
+                    vis.updateBeam(sh, bm, 0);
                     goto next_ship;
                 }
             }
@@ -1852,7 +1864,7 @@ game::vcr::flak::Algorithm::fightersFire(const Player& player, Visualizer& vis) 
                                                p->owner_ptr->config.FighterFiringRange))
             {
                 vis.fireBeamFighterShip(p->visId, Ship::getShipNumber(p->enemy_ptr), true);
-                hitShipWith(*p->enemy_ptr, *p->owner_ptr, p->kill, p->expl, p->death_flag);
+                hitShipWith(*p->enemy_ptr, *p->owner_ptr, p->kill, p->expl, p->death_flag, vis);
                 p->strikes--;
                 p->canChangeEnemy = false;
             }
@@ -1912,7 +1924,7 @@ game::vcr::flak::Algorithm::moveStuff(Player& player, Visualizer& vis)
                     if (ene->isAlive()) {
                         p.enemy_ptr = ene;
                         vis.hitTorpedo(p.visId, Ship::getShipNumber(ene));
-                        hitShipWith(*ene, *p.owner_ptr, p.expl, p.kill, p.death_flag);
+                        hitShipWith(*ene, *p.owner_ptr, p.expl, p.kill, p.death_flag, vis);
                         p.owner_ptr->status.stat.handleTorpedoHit();
                         addFlakLog("Torp hitting unit");
                     } else {
@@ -1978,6 +1990,7 @@ game::vcr::flak::Algorithm::moveStuff(Player& player, Visualizer& vis)
                         p.kind = oDeleteMe;
                         p.owner_ptr->status.numFighters++;
                         p.owner_ptr->status.numFightersLaunched--;
+                        vis.updateNumFighters(p.owner_ptr->data.shipIndex, p.owner_ptr->status.numFighters);
                     } else {
                         vis.moveFighter(p.visId, p.position, Ship::getShipNumber(p.owner_ptr));
                     }
@@ -1997,7 +2010,7 @@ game::vcr::flak::Algorithm::moveStuff(Player& player, Visualizer& vis)
  */
 
 void
-game::vcr::flak::Algorithm::renderAll(Visualizer& vis) const
+game::vcr::flak::Algorithm::renderAll(const Environment& env, Visualizer& vis) const
 {
     // Render all fleets
     for (size_t i = 0; i < m_fleets.size(); ++i) {
@@ -2010,6 +2023,9 @@ game::vcr::flak::Algorithm::renderAll(Visualizer& vis) const
         const Ship& sh = *m_ships[i];
         Visualizer::ShipInfo info;
         info.name         = sh.data.name;
+        info.beamName     = env.getComponentName(Environment::BeamType, sh.data.beamType);
+        info.torpedoName  = env.getComponentName(Environment::TorpedoType, sh.data.torpedoType);
+        info.hullName     = env.getComponentName(Environment::HullType, sh.data.hullNr);
         info.isPlanet     = sh.isPlanet();
         info.player       = sh.data.player;
         info.shield       = getShield(i);     // use public method for rounding
@@ -2024,7 +2040,15 @@ game::vcr::flak::Algorithm::renderAll(Visualizer& vis) const
         info.beamType     = sh.data.beamType;
         info.mass         = sh.data.mass;
         info.id           = sh.data.id;
+        info.hullNr       = sh.data.hullNr;
+        info.hullPictureNr = env.getHullPictureNumber(sh.data.hullNr);
         vis.createShip(i, sh.getPos(), info);
+        for (int j = 0; j < sh.data.numBeams; ++j) {
+            vis.updateBeam(i, j, sh.status.beamCharge[j]);
+        }
+        for (int j = 0; j < sh.data.numTorpedoes; ++j) {
+            vis.updateLauncher(i, j, sh.status.torpedoCharge[j]);
+        }
     }
 }
 

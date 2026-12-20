@@ -1,7 +1,7 @@
 # Language file created by ../scripts/extract_text.pl
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-11-29 12:53+0100\n"
+"PO-Revision-Date: 2026-12-20 19:45+0100\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
 #: util/plugin/consoleapplication.cpp:513
@@ -326,7 +326,7 @@ msgstr "%d Triebwerk%!1{e%}"
 msgid "%d factor%!1{ies%|y%}"
 msgstr "%d Fabrik%!1{en%}"
 
-#: client/vcr/unitstatuswidget.cpp:283
+#: client/vcr/unitstatuswidget.cpp:319
 #: client/widgets/hullspecificationsheet.cpp:143
 #: client/widgets/simulationobjectinfo.cpp:364 game/map/planetinfo.cpp:983
 #: game/shipbuildorder.cpp:66 game/spec/info/info.cpp:157
@@ -806,7 +806,7 @@ msgstr "%s eigenes Schiff"
 msgid "%s fighter"
 msgstr "%s Jäger"
 
-#: client/dialogs/flakvcrobject.cpp:126 client/vcr/flak/playbackscreen.cpp:664
+#: client/dialogs/flakvcrobject.cpp:126 client/vcr/flak/playbackscreen.cpp:693
 msgid "%s fleet"
 msgstr "%s Flotte"
 
@@ -834,7 +834,7 @@ msgstr "%s Eingeborene"
 msgid "%s natives, %d clan%!1{s%}"
 msgstr "%s Eingeborene, %d Clan%!1{s%}"
 
-#: client/vcr/flak/playbackscreen.cpp:663
+#: client/vcr/flak/playbackscreen.cpp:692
 #: game/proxy/simulationsetupproxy.cpp:349
 msgid "%s planet"
 msgstr "%s Planet"
@@ -1393,7 +1393,7 @@ msgstr "3 - Mission"
 msgid "3 mc + 1 supply"
 msgstr "3 mc + 1 Supply"
 
-#: client/dialogs/vcroptions.cpp:35 client/vcr/flak/arenawidget.cpp:77
+#: client/dialogs/vcroptions.cpp:35 client/vcr/flak/arenawidget.cpp:157
 msgid "3-D"
 msgstr "3-D"
 
@@ -2463,7 +2463,7 @@ msgstr "CP852"
 msgid "CP866"
 msgstr "CP866"
 
-#: client/vcr/cameracontrolwidget.cpp:126
+#: client/vcr/cameracontrolwidget.cpp:138
 msgid "Camera"
 msgstr "Kamera"
 
@@ -2481,7 +2481,7 @@ msgstr "Können getarnte Schiffe erkennen"
 #: client/dialogs/friendlycodedialog.cpp:85 client/dialogs/goaldialog.cpp:255
 #: client/dialogs/messageeditor.cpp:198 client/dialogs/newdrawing.cpp:87
 #: client/dialogs/newdrawingtag.cpp:112
-#: client/dialogs/objectselectiondialog.cpp:372
+#: client/dialogs/objectselectiondialog.cpp:371
 #: client/dialogs/pluginmanager.cpp:322 client/dialogs/pluginmanager.cpp:363
 #: client/dialogs/revertdialog.cpp:85 client/dialogs/sellsuppliesdialog.cpp:61
 #: client/dialogs/shipspeeddialog.cpp:68 client/dialogs/taxationdialog.cpp:608
@@ -3232,7 +3232,7 @@ msgstr "Crew überlebt"
 msgid "Crew bonus"
 msgstr "Crew-Bonus"
 
-#: client/vcr/unitstatuswidget.cpp:216
+#: client/vcr/unitstatuswidget.cpp:253
 msgid "Crew: %d"
 msgstr "Crew: %d"
 
@@ -3318,7 +3318,7 @@ msgid "Damage taken"
 msgstr "Schaden"
 
 #: client/tiles/visualscanshipinfotile.cpp:104
-#: client/vcr/unitstatuswidget.cpp:214
+#: client/vcr/unitstatuswidget.cpp:251
 msgid "Damage: %d%%"
 msgstr "Schaden: %d%%"
 
@@ -4339,7 +4339,7 @@ msgstr "Fabriken"
 msgid "Failed"
 msgstr "Fehlgeschlagen"
 
-#: game/proxy/classicvcrplayerproxy.cpp:80 game/proxy/flakvcrplayerproxy.cpp:79
+#: game/proxy/classicvcrplayerproxy.cpp:80 game/proxy/flakvcrplayerproxy.cpp:80
 msgid "Failed to access game data"
 msgstr "Fehler beim Zugriff auf Spieldaten"
 
@@ -4411,7 +4411,7 @@ msgstr "Raumjäger übrig"
 msgid "Fighters Lost"
 msgstr "Raumjäger verl."
 
-#: client/vcr/unitstatuswidget.cpp:284
+#: client/vcr/unitstatuswidget.cpp:320
 msgid "Fighters: %d"
 msgstr "Raumjäger: %d"
 
@@ -4655,7 +4655,7 @@ msgstr "Flotten"
 msgid "Folder Configuration"
 msgstr "Ordner-Konfiguration"
 
-#: client/vcr/cameracontrolwidget.cpp:132
+#: client/vcr/cameracontrolwidget.cpp:144
 msgid "Follow fleet"
 msgstr "Flotte verfolgen"
 
@@ -5121,7 +5121,7 @@ msgstr "Gravitonenbeschleuniger"
 msgid "Green"
 msgstr "Grün"
 
-#: client/vcr/cameracontrolwidget.cpp:135
+#: client/vcr/cameracontrolwidget.cpp:147
 msgid "Grid"
 msgstr "Raster"
 
@@ -5195,7 +5195,7 @@ msgstr "Höhe"
 #: client/dialogs/ionstorminfo.cpp:155 client/dialogs/keymapdialog.cpp:150
 #: client/dialogs/messageeditor.cpp:197 client/dialogs/minefieldinfo.cpp:238
 #: client/dialogs/newdrawing.cpp:88 client/dialogs/newdrawingtag.cpp:98
-#: client/dialogs/objectselectiondialog.cpp:373
+#: client/dialogs/objectselectiondialog.cpp:372
 #: client/dialogs/outboxdialog.cpp:78 client/dialogs/pluginmanager.cpp:142
 #: client/dialogs/preferences.cpp:592 client/dialogs/processlistdialog.cpp:724
 #: client/dialogs/revertdialog.cpp:83 client/dialogs/scores.cpp:735
@@ -6700,7 +6700,7 @@ msgstr "Missionen, Aufträge, Namen"
 
 #: client/dialogs/simulationconfiguration.cpp:160
 #: client/dialogs/simulationconfiguration.cpp:266
-#: client/vcr/cameracontrolwidget.cpp:136
+#: client/vcr/cameracontrolwidget.cpp:148
 msgid "Mode"
 msgstr "Modus"
 
@@ -7252,7 +7252,7 @@ msgstr "O - Optionen"
 #: client/dialogs/friendlycodedialog.cpp:84 client/dialogs/goaldialog.cpp:250
 #: client/dialogs/inboxdialog.cpp:90 client/dialogs/labelconfig.cpp:282
 #: client/dialogs/navchartdialog.cpp:514 client/dialogs/newdrawingtag.cpp:102
-#: client/dialogs/objectselectiondialog.cpp:371
+#: client/dialogs/objectselectiondialog.cpp:370
 #: client/dialogs/outboxdialog.cpp:77 client/dialogs/processlistdialog.cpp:322
 #: client/dialogs/revertdialog.cpp:46 client/dialogs/sellsuppliesdialog.cpp:59
 #: client/dialogs/shipspeeddialog.cpp:67 client/dialogs/taxationdialog.cpp:607
@@ -8853,20 +8853,20 @@ msgstr "Startwert steuern"
 msgid "Select Chunnel mate"
 msgstr "Wähle Chunnel-Partner"
 
-#: client/dialogs/objectselectiondialog.cpp:337
+#: client/dialogs/objectselectiondialog.cpp:336
 msgid "Select Fleet"
 msgstr "Flotte auswählen"
 
-#: client/dialogs/objectselectiondialog.cpp:319
+#: client/dialogs/objectselectiondialog.cpp:318
 msgid "Select Planet"
 msgstr "Planet auswählen"
 
 #: client/dialogs/historyship.cpp:122
-#: client/dialogs/objectselectiondialog.cpp:310
+#: client/dialogs/objectselectiondialog.cpp:309
 msgid "Select Ship"
 msgstr "Raumschiff auswählen"
 
-#: client/dialogs/objectselectiondialog.cpp:328
+#: client/dialogs/objectselectiondialog.cpp:327
 msgid "Select Starbase"
 msgstr "Sternenbasis auswählen"
 
@@ -9137,7 +9137,7 @@ msgstr "Schildgenerator"
 msgid "Shields"
 msgstr "Schilde"
 
-#: client/vcr/unitstatuswidget.cpp:205
+#: client/vcr/unitstatuswidget.cpp:242
 msgid "Shields: %d%%"
 msgstr "Schilde: %d%%"
 
@@ -9617,8 +9617,8 @@ msgstr "Spc-Wählen"
 msgid "Speed"
 msgstr "Geschwindigkeit"
 
-#: client/vcr/classic/playbackscreen.cpp:489
-#: client/vcr/flak/playbackscreen.cpp:368
+#: client/vcr/classic/playbackscreen.cpp:494
+#: client/vcr/flak/playbackscreen.cpp:377
 msgid "Speed: %s"
 msgstr "Geschwindigkeit: %s"
 
@@ -10802,6 +10802,10 @@ msgstr "An..."
 msgid "To: %s"
 msgstr "An: %s"
 
+#: client/vcr/cameracontrolwidget.cpp:126
+msgid "Toggle detail"
+msgstr "Detail an/aus"
+
 #: client/dialogs/combatscoresummary.cpp:142
 msgid "Tons sunk"
 msgstr "Versenkte Masse"
@@ -10874,7 +10878,7 @@ msgstr "Torpedo-Tech-Upgrade"
 msgid "Torpedoes"
 msgstr "Torpedos"
 
-#: client/vcr/unitstatuswidget.cpp:276
+#: client/vcr/unitstatuswidget.cpp:312
 msgid "Torpedoes: %d"
 msgstr "Torpedos: %d"
 
@@ -12683,7 +12687,7 @@ msgstr ""
 "Du spielst die Einheit, die von dieser Aufgabe gesteuert wurde, nicht mehr. "
 "Die Aufgabe wird beendet."
 
-#: client/dialogs/objectselectiondialog.cpp:320
+#: client/dialogs/objectselectiondialog.cpp:319
 msgid ""
 "You do not have any planets.\n"
 "\n"
@@ -12694,7 +12698,7 @@ msgstr ""
 "<small>Um Planeten zu kolonisieren, lade Kolonisten aus einem Raumschiff "
 "darauf ab.</small>"
 
-#: client/dialogs/objectselectiondialog.cpp:311
+#: client/dialogs/objectselectiondialog.cpp:310
 msgid ""
 "You do not have any ships.\n"
 "\n"
@@ -12705,7 +12709,7 @@ msgstr ""
 "<small>Raumschiffe werden mit <kbd>B</kbd> auf einer Sternenbasis gebaut.</"
 "small>"
 
-#: client/dialogs/objectselectiondialog.cpp:329
+#: client/dialogs/objectselectiondialog.cpp:328
 msgid ""
 "You do not have any starbases.\n"
 "\n"
@@ -12772,7 +12776,7 @@ msgstr "Du hast %d Torpedo%!1{s%}."
 msgid "You have no active ship build orders."
 msgstr "Du hast keine aktiven Bauaufträge."
 
-#: client/dialogs/objectselectiondialog.cpp:338
+#: client/dialogs/objectselectiondialog.cpp:337
 msgid ""
 "You have not yet established a fleet.\n"
 "\n"
@@ -12873,7 +12877,7 @@ msgstr ""
 msgid "Your ship expression was not accepted."
 msgstr "Dein Schiffs-Ausdruck wurde nicht akzeptiert."
 
-#: client/dialogs/zoomlevel.cpp:41 client/vcr/cameracontrolwidget.cpp:122
+#: client/dialogs/zoomlevel.cpp:41 client/vcr/cameracontrolwidget.cpp:134
 msgid "Zoom"
 msgstr "Zoom"
 
@@ -12972,7 +12976,7 @@ msgstr "bei %s"
 msgid "at waypoint"
 msgstr "am Ziel"
 
-#: client/vcr/cameracontrolwidget.cpp:126
+#: client/vcr/cameracontrolwidget.cpp:138
 msgid "auto"
 msgstr "auto"
 
@@ -13204,7 +13208,7 @@ msgstr "Erwarte \"NAME=WERT\" für Option \"-D\""
 msgid "expecting number, found \"%s\""
 msgstr "Erwarte Zahl anstelle von \"%s\""
 
-#: client/vcr/configuration.cpp:212
+#: client/vcr/configuration.cpp:216
 msgid "fastest"
 msgstr "schnellste"
 
@@ -13216,7 +13220,7 @@ msgstr "Raumjäger"
 msgid "fighting"
 msgstr "kämpfend"
 
-#: client/dialogs/vcroptions.cpp:36 client/vcr/flak/arenawidget.cpp:76
+#: client/dialogs/vcroptions.cpp:36 client/vcr/flak/arenawidget.cpp:156
 msgid "flat"
 msgstr "flach"
 
@@ -13442,7 +13446,7 @@ msgstr "Zeile %d: %s"
 msgid "loaded"
 msgstr "geladen"
 
-#: client/vcr/cameracontrolwidget.cpp:126
+#: client/vcr/cameracontrolwidget.cpp:138
 msgid "manual"
 msgstr "manuell"
 
@@ -13555,7 +13559,7 @@ msgstr "neues RST"
 #: client/dialogs/searchdialog.cpp:60 client/dialogs/simulationabilities.cpp:23
 #: client/dialogs/ufoinfo.cpp:389 client/dialogs/vcroptions.cpp:40
 #: client/dialogs/visibilityrange.cpp:157
-#: client/vcr/cameracontrolwidget.cpp:135 client/widgets/vcrobjectinfo.cpp:160
+#: client/vcr/cameracontrolwidget.cpp:147 client/widgets/vcrobjectinfo.cpp:160
 #: game/spec/info/filter.cpp:118
 msgid "no"
 msgstr "nein"
@@ -13946,7 +13950,7 @@ msgstr "einfach"
 msgid "simulation does not match ship list"
 msgstr "Simulation und Schiffsliste passen nicht zusammen"
 
-#: client/vcr/configuration.cpp:214
+#: client/vcr/configuration.cpp:218
 msgid "slowest"
 msgstr "langsamste"
 
@@ -14270,7 +14274,7 @@ msgstr "abgebildet auf %4d,%4d"
 #: client/dialogs/searchdialog.cpp:61 client/dialogs/simulationabilities.cpp:24
 #: client/dialogs/ufoinfo.cpp:389 client/dialogs/vcroptions.cpp:41
 #: client/dialogs/visibilityrange.cpp:157
-#: client/vcr/cameracontrolwidget.cpp:135 client/widgets/vcrobjectinfo.cpp:160
+#: client/vcr/cameracontrolwidget.cpp:147 client/widgets/vcrobjectinfo.cpp:160
 #: game/spec/info/filter.cpp:120
 msgid "yes"
 msgstr "ja"

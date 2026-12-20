@@ -17,13 +17,6 @@
 #include "game/vcr/flak/eventrecorder.hpp"
 #include "util/simplerequestdispatcher.hpp"
 
-/**
-  *  \file u/t_game_proxy_flakvcrplayerproxy.cpp
-  *  \brief Test for game::proxy::FlakVcrPlayerProxy
-  */
-
-
-
 namespace {
     /* A single 1:1 fight */
     const uint8_t FILE_CONTENT[] = {
@@ -46,7 +39,6 @@ namespace {
         0x3c, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x05, 0x00, 0x01, 0x00, 0x2c, 0x00, 0x00, 0x00,
         0x22, 0x00
     };
-
 
     struct Environment {
         afl::base::Ref<game::Root> root;
@@ -126,6 +118,8 @@ namespace {
             { }
         virtual void fireBeamShipShip(Ship_t /*from*/, int /*beamNr*/, Ship_t /*to*/, bool /*hits*/)
             { }
+        virtual void updateBeam(Ship_t /*from*/, int /*beamNr*/, int /*level*/)
+            { }
         virtual void createFighter(Object_t /*id*/, const game::vcr::flak::Position& /*pos*/, int /*player*/, Ship_t /*enemy*/)
             { }
         virtual void killFighter(Object_t /*id*/)
@@ -133,6 +127,8 @@ namespace {
         virtual void landFighter(Object_t /*id*/)
             { }
         virtual void moveFighter(Object_t /*id*/, const game::vcr::flak::Position& /*pos*/, Ship_t /*to*/)
+            { }
+        virtual void updateNumFighters(Ship_t /*from*/, int /*num*/)
             { }
         virtual void createFleet(Fleet_t /*fleetNr*/, int32_t /*x*/, int32_t /*y*/, int /*player*/, Ship_t /*firstShip*/, size_t /*numShips*/)
             { }
@@ -148,6 +144,8 @@ namespace {
             { }
         virtual void moveShip(Ship_t /*shipNr*/, const game::vcr::flak::Position& /*pos*/)
             { }
+        virtual void updateShip(Ship_t /*shipNr*/, int /*damage*/, int /*shield*/, int /*crew*/)
+            { }
         virtual void createTorpedo(Object_t /*id*/, const game::vcr::flak::Position& /*pos*/, int /*player*/, Ship_t /*enemy*/)
             { }
         virtual void hitTorpedo(Object_t /*id*/, Ship_t /*shipNr*/)
@@ -155,6 +153,10 @@ namespace {
         virtual void missTorpedo(Object_t /*id*/)
             { }
         virtual void moveTorpedo(Object_t /*id*/, const game::vcr::flak::Position& /*pos*/)
+            { }
+        virtual void updateLauncher(Ship_t /*from*/, int /*launcherNr*/, int /*level*/)
+            { }
+        virtual void updateNumTorpedoes(Ship_t /*from*/, int /*num*/)
             { }
      private:
         int32_t m_time;
@@ -239,7 +241,6 @@ AFL_TEST("game.proxy.FlakVcrPlayerProxy", a)
         a.checkEqual("51. getTime", st.getTime(), 0);
         a.check("52. hasShips", st.hasShips());
     }
-
 
     // Jump to nonexistant time
     proxy.jumpRequest(99999);

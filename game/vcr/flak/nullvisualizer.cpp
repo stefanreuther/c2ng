@@ -26,6 +26,10 @@ game::vcr::flak::NullVisualizer::fireBeamShipShip(Ship_t /*from*/, int /*beamNr*
 { }
 
 void
+game::vcr::flak::NullVisualizer::updateBeam(Ship_t /*from*/, int /*beamNr*/, int /*level*/)
+{ }
+
+void
 game::vcr::flak::NullVisualizer::createFighter(Object_t /*id*/, const Position& /*pos*/, int /*player*/, Ship_t /*enemy*/)
 { }
 
@@ -39,6 +43,10 @@ game::vcr::flak::NullVisualizer::landFighter(Object_t /*id*/)
 
 void
 game::vcr::flak::NullVisualizer::moveFighter(Object_t /*id*/, const Position& /*pos*/, Ship_t /*to*/)
+{ }
+
+void
+game::vcr::flak::NullVisualizer::updateNumFighters(Ship_t /*from*/, int /*num*/)
 { }
 
 void
@@ -70,6 +78,10 @@ game::vcr::flak::NullVisualizer::moveShip(Ship_t /*shipNr*/, const Position& /*p
 { }
 
 void
+game::vcr::flak::NullVisualizer::updateShip(Ship_t /*shipNr*/, int /*damage*/, int /*shield*/, int /*crew*/)
+{ }
+
+void
 game::vcr::flak::NullVisualizer::createTorpedo(Object_t /*id*/, const Position& /*pos*/, int /*player*/, Ship_t /*enemy*/)
 { }
 
@@ -85,3 +97,10 @@ void
 game::vcr::flak::NullVisualizer::moveTorpedo(Object_t /*id*/, const Position& /*pos*/)
 { }
 
+void
+game::vcr::flak::NullVisualizer::updateLauncher(Ship_t /*from*/, int /*launcherNr*/, int /*level*/)
+{ }
+
+void
+game::vcr::flak::NullVisualizer::updateNumTorpedoes(Ship_t /*from*/, int /*num*/)
+{ }

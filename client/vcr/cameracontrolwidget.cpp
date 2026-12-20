@@ -14,6 +14,8 @@ namespace {
      */
 
     enum {
+        bObserveLeft,
+        bObserveRight,
         bZoomIn,
         bZoomOut,
         bToggleCamera,
@@ -29,7 +31,7 @@ namespace {
     const int TEXT_PAD = 4;
 
     // Number of lines
-    const int NUM_LINES = 5;
+    const int NUM_LINES = 6;
 
     // Width in grid cells
     const int WIDTH = 7;
@@ -55,6 +57,8 @@ client::vcr::CameraControlWidget::CameraControlWidget(ui::Root& root, afl::strin
       m_autoCamera(false),
       m_grid(false)
 {
+    addButton("1", '1');
+    addButton("2", '2');
     addButton("A", 'a');
     addButton("Y", 'y');
     addButton("C", 'c');
@@ -119,6 +123,14 @@ client::vcr::CameraControlWidget::draw(gfx::Canvas& can)
         gfx::Rectangle line = area.splitY(grid.getY());
         line.consumeX(grid.getX() + TEXT_PAD);
         line.consumeRightX(grid.getX());
+        outTextF(ctx, line, m_translator("Toggle detail"));
+    }
+
+    // Second
+    {
+        gfx::Rectangle line = area.splitY(grid.getY());
+        line.consumeX(grid.getX() + TEXT_PAD);
+        line.consumeRightX(grid.getX());
         outTextF(ctx, line, m_translator("Zoom"));
     }
 
@@ -164,6 +176,13 @@ client::vcr::CameraControlWidget::handlePositionChange()
     gfx::Rectangle area = getExtent();
 
     // First line
+    {
+        gfx::Rectangle line = area.splitY(grid.getY());
+        placeButton(bObserveLeft, line.splitX(grid.getX()));
+        placeButton(bObserveRight, line.splitRightX(grid.getX()));
+    }
+
+    // Second line
     {
         gfx::Rectangle line = area.splitY(grid.getY());
         placeButton(bZoomIn, line.splitX(grid.getX()));

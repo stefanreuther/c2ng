@@ -2641,7 +2641,7 @@
         <ki key="Shift-F">Forward one second;</ki>
         <ki key="+, -">Play faster/slower;</ki>
         <ki key="3, Tab">Toggle display mode;</ki>
-        <!-- FIXME: missing <ki key="1, 2">Show status of currently-selected ship on left/right info panel;</ki> -->
+        <ki key="1, 2">Show status of currently-selected ship on left/right info panel;</ki>
         <ki key="C">Toggle automatic camera;</ki>
         <ki key="F">(perspective mode) Camera follows current fleet;</ki>
         <ki key="G">Toggle grid;</ki>

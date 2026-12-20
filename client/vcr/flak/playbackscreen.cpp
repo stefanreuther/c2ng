@@ -77,7 +77,7 @@ client::vcr::flak::PlaybackScreen::PlaybackScreen(ui::Root& root, afl::string::T
       m_config(),
       m_visState(),
       m_visSettings(),
-      m_arena(root, m_visState, m_visSettings),
+      m_arena(root, m_visState, m_visSettings, tx),
       m_playbackControl(root, false),
       m_cameraControl(root, tx),
       m_unitList(root),
@@ -169,7 +169,13 @@ client::vcr::flak::PlaybackScreen::handleKey(util::Key_t key, int /*prefix*/)
 {
     // ex FlakPlayWidget::handleEvent
     switch (key) {
-        // FIXME: '1' = observeLeft, '2' = observeRight
+     case '1':
+        onToggleObserve(ArenaWidget::LeftSide);
+        return true;
+
+     case '2':
+        onToggleObserve(ArenaWidget::RightSide);
+        return true;
 
      case '3':
      case util::Key_Tab:
@@ -238,6 +244,9 @@ client::vcr::flak::PlaybackScreen::loadEnvironment()
     // Apply configuration to arena
     m_arena.setGrid(m_config.hasFlakGrid());
     m_arena.setMode(m_config.getFlakRendererMode());
+    m_arena.setNumberFormatter(m_config.formatter());
+    m_arena.setPlayerNames(proxy.getPlayerNames(link, game::Player::ShortName));
+    m_arena.setTeamSettings(m_teamSettings);
 }
 
 void
@@ -418,6 +427,24 @@ client::vcr::flak::PlaybackScreen::onFollow()
 }
 
 void
+client::vcr::flak::PlaybackScreen::onToggleObserve(ArenaWidget::Side side)
+{
+    size_t shipIndex = 0;
+    if (m_unitList.getCurrentShip(shipIndex)) {
+        // Cursor at ship
+        m_arena.toggleObserve(side, shipIndex);
+    } else {
+        size_t fleetIndex;
+        if (m_unitList.getCurrentFleet(fleetIndex)) {
+            if (const VisualisationState::Fleet* f = m_visState.fleets().at(fleetIndex)) {
+                // Cursor at fleet
+                m_arena.toggleObserve(side, f->firstShip);
+            }
+        }
+    }
+}
+
+void
 client::vcr::flak::PlaybackScreen::handleEventReceptionInit(bool finished)
 {
     if (m_queue.empty()) {
@@ -521,8 +548,9 @@ client::vcr::flak::PlaybackScreen::playTick(bool initial)
         result = true;
     }
     handleChanges(m_visSettings.updateCamera(m_visState));
+    m_arena.updateObservers();
     m_arena.requestRedraw();
-    updateList();  // FIXME: only on change
+    updateList();
     return result;
 }
 
@@ -546,6 +574,7 @@ client::vcr::flak::PlaybackScreen::finishShadow()
 {
     m_visState = m_shadowState;
     handleChanges(m_visSettings.updateCamera(m_visState));
+    m_arena.updateObservers();
     m_arena.requestRedraw();
     updateList();
 }

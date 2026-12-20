@@ -34,6 +34,8 @@ namespace {
             { checkCall(Format("fireBeamShipFighter(%d,%d,%d,%d)", from, beamNr, to, int(hits))); }
         virtual void fireBeamShipShip(Ship_t from, int beamNr, Ship_t to, bool hits)
             { checkCall(Format("fireBeamShipShip(%d,%d,%d,%d)", from, beamNr, to, int(hits))); }
+        virtual void updateBeam(Ship_t from, int beamNr, int level)
+            { checkCall(Format("updateBeam(%d,%d,%d)", from, beamNr, level)); }
         virtual void createFighter(Object_t id, const Position& pos, int player, Ship_t enemy)
             { checkCall(Format("createFighter(%d,%s,%d,%d)", id, toString(pos), player, enemy)); }
         virtual void killFighter(Object_t id)
@@ -42,6 +44,8 @@ namespace {
             { checkCall(Format("landFighter(%d)", id)); }
         virtual void moveFighter(Object_t id, const Position& pos, Ship_t to)
             { checkCall(Format("moveFighter(%d,%s,%d)", id, toString(pos), to)); }
+        virtual void updateNumFighters(Ship_t from, int num)
+            { checkCall(Format("updateNumFighters(%d,%d)", from, num)); }
         virtual void createFleet(Fleet_t fleetNr, int32_t x, int32_t y, int player, Ship_t firstShip, size_t numShips)
             { checkCall(Format("createFleet(%d,%d,%d,%d,%d,%d)") << fleetNr << x << y << player << firstShip << numShips); }
         virtual void setEnemy(Fleet_t fleetNr, Ship_t enemy)
@@ -51,11 +55,13 @@ namespace {
         virtual void moveFleet(Fleet_t fleetNr, int32_t x, int32_t y)
             { checkCall(Format("moveFleet(%d,%d,%d)", fleetNr, x, y)); }
         virtual void createShip(Ship_t shipNr, const Position& pos, const ShipInfo& info)
-            { checkCall(Format("createShip(%d,%s,%d,%d)", shipNr, toString(pos), info.player, int(info.isPlanet))); }
+            { checkCall(Format("createShip(%d,%s,%d,%d,%s)") << shipNr << toString(pos) << info.player << int(info.isPlanet) << info.torpedoName); }
         virtual void killShip(Ship_t shipNr)
             { checkCall(Format("killShip(%d)", shipNr)); }
         virtual void moveShip(Ship_t shipNr, const Position& pos)
             { checkCall(Format("moveShip(%d,%s)", shipNr, toString(pos))); }
+        virtual void updateShip(Ship_t shipNr, int damage, int shield, int crew)
+            { checkCall(Format("updateShip(%d,%d,%d,%d)", shipNr, damage, shield, crew)); }
         virtual void createTorpedo(Object_t id, const Position& pos, int player, Ship_t enemy)
             { checkCall(Format("createTorpedo(%d,%s,%d,%d)", id, toString(pos), player, enemy)); }
         virtual void hitTorpedo(Object_t id, Ship_t shipNr)
@@ -64,6 +70,10 @@ namespace {
             { checkCall(Format("missTorpedo(%d)", id)); }
         virtual void moveTorpedo(Object_t id, const Position& pos)
             { checkCall(Format("moveTorpedo(%d,%s)", id, toString(pos))); }
+        virtual void updateLauncher(Ship_t from, int launcherNr, int level)
+            { checkCall(Format("updateLauncher(%d,%d,%d)", from, launcherNr, level)); }
+        virtual void updateNumTorpedoes(Ship_t from, int num)
+            { checkCall(Format("updateNumTorpedoes(%d,%d)", from, num)); }
     };
 }
 
@@ -88,6 +98,9 @@ AFL_TEST("game.vcr.flak.EventRecorder:basics", a)
     testee.fireBeamShipShip(12, 1, 9, false);
     t.expectCall("fireBeamShipShip(12,1,9,0)");
 
+    testee.updateBeam(13, 7, 666);
+    t.expectCall("updateBeam(13,7,666)");
+
     testee.createFighter(72, Position(1000,2000,3000), 4, 10);
     t.expectCall("createFighter(72,1000,2000,3000,4,10)");
 
@@ -99,6 +112,9 @@ AFL_TEST("game.vcr.flak.EventRecorder:basics", a)
 
     testee.moveFighter(72, Position(1100,2300,3400), 15);
     t.expectCall("moveFighter(72,1100,2300,3400,15)");
+
+    testee.updateNumFighters(73, 12);
+    t.expectCall("updateNumFighters(73,12)");
 
     testee.createFleet(70, 4000, 5000, 3, 5, 2);
     t.expectCall("createFleet(70,4000,5000,3,5,2)");
@@ -115,14 +131,18 @@ AFL_TEST("game.vcr.flak.EventRecorder:basics", a)
     game::vcr::flak::Visualizer::ShipInfo info;
     info.player = 10;
     info.isPlanet = true;
+    info.torpedoName = "Photon";
     testee.createShip(50, Position(-50000,40000,200), info);
-    t.expectCall("createShip(50,-50000,40000,200,10,1)");
+    t.expectCall("createShip(50,-50000,40000,200,10,1,Photon)");
 
     testee.killShip(50);
     t.expectCall("killShip(50)");
 
     testee.moveShip(51, Position(55,44,33));
     t.expectCall("moveShip(51,55,44,33)");
+
+    testee.updateShip(52, 120, 97, 12);
+    t.expectCall("updateShip(52,120,97,12)");
 
     testee.createTorpedo(555, Position(1000,8000,9000), 12, 70);
     t.expectCall("createTorpedo(555,1000,8000,9000,12,70)");
@@ -135,6 +155,12 @@ AFL_TEST("game.vcr.flak.EventRecorder:basics", a)
 
     testee.moveTorpedo(49, Position(400,500,300));
     t.expectCall("moveTorpedo(49,400,500,300)");
+
+    testee.updateLauncher(50, 7, 555);
+    t.expectCall("updateLauncher(50,7,555)");
+
+    testee.updateNumTorpedoes(51, 42);
+    t.expectCall("updateNumTorpedoes(51,42)");
 
     testee.replay(t);
     t.checkFinish();

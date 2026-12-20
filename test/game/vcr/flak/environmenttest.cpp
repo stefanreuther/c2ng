@@ -27,6 +27,10 @@ AFL_TEST_NOARG("game.vcr.flak.Environment")
             { return 0; }
         virtual int getPlayerRaceNumber(int /*player*/) const
             { return 0; }
+        virtual int getHullPictureNumber(int /*hullNr*/) const
+            { return 0; }
+        virtual String_t getComponentName(ComponentType /*type*/, int /*nr*/) const
+            { return String_t(); }
     };
     Tester t;
 }

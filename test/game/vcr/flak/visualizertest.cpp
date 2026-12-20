@@ -23,6 +23,8 @@ AFL_TEST_NOARG("game.vcr.flak.Visualizer")
             { }
         virtual void fireBeamShipShip(Ship_t /*from*/, int /*beamNr*/, Ship_t /*to*/, bool /*hits*/)
             { }
+        virtual void updateBeam(Ship_t /*from*/, int /*beamNr*/, int /*level*/)
+            { }
         virtual void createFighter(Object_t /*id*/, const Position& /*pos*/, int /*player*/, Ship_t /*enemy*/)
             { }
         virtual void killFighter(Object_t /*id*/)
@@ -30,6 +32,8 @@ AFL_TEST_NOARG("game.vcr.flak.Visualizer")
         virtual void landFighter(Object_t /*id*/)
             { }
         virtual void moveFighter(Object_t /*id*/, const Position& /*pos*/, Ship_t /*to*/)
+            { }
+        virtual void updateNumFighters(Ship_t /*from*/, int /*num*/)
             { }
         virtual void createFleet(Fleet_t /*fleetNr*/, int32_t /*x*/, int32_t /*y*/, int /*player*/, Ship_t /*firstShip*/, size_t /*numShips*/)
             { }
@@ -45,6 +49,8 @@ AFL_TEST_NOARG("game.vcr.flak.Visualizer")
             { }
         virtual void moveShip(Ship_t /*shipNr*/, const Position& /*pos*/)
             { }
+        virtual void updateShip(Ship_t /*shipNr*/, int /*damage*/, int /*shield*/, int /*crew*/)
+            { }
         virtual void createTorpedo(Object_t /*id*/, const Position& /*pos*/, int /*player*/, Ship_t /*enemy*/)
             { }
         virtual void hitTorpedo(Object_t /*id*/, Ship_t /*shipNr*/)
@@ -52,6 +58,10 @@ AFL_TEST_NOARG("game.vcr.flak.Visualizer")
         virtual void missTorpedo(Object_t /*id*/)
             { }
         virtual void moveTorpedo(Object_t /*id*/, const Position& /*pos*/)
+            { }
+        virtual void updateLauncher(Ship_t /*from*/, int /*launcherNr*/, int /*level*/)
+            { }
+        virtual void updateNumTorpedoes(Ship_t /*from*/, int /*num*/)
             { }
     };
     Tester t;

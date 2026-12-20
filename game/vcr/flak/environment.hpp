@@ -5,6 +5,8 @@
 #ifndef C2NG_GAME_VCR_FLAK_ENVIRONMENT_HPP
 #define C2NG_GAME_VCR_FLAK_ENVIRONMENT_HPP
 
+#include "afl/string/string.hpp"
+
 namespace game { namespace vcr { namespace flak {
 
     /** Environment abstraction.
@@ -56,6 +58,13 @@ namespace game { namespace vcr { namespace flak {
             TubeRechargeRate
         };
 
+        /** Component type. */
+        enum ComponentType {
+            HullType,
+            BeamType,
+            TorpedoType
+        };
+
         /** Get configuration scalar.
             \param index Option
             \return value */
@@ -104,6 +113,21 @@ namespace game { namespace vcr { namespace flak {
             \return race number
             \see game::config::HostConfiguration::getPlayerRaceNumber() */
         virtual int getPlayerRaceNumber(int player) const = 0;
+
+        /** Get hull picture number.
+            Required for visualisation only; host side can return default (zero).
+            \param hullNr Hull number
+            \return Picture number
+            \see game::spec::Hull::getInternalPictureNumber() */
+        virtual int getHullPictureNumber(int hullNr) const = 0;
+
+        /** Get component name.
+            Required for visualisation only; host side can return default (empty string).
+            \param type Component type
+            \param nr   Component number
+            \return Component name
+            \see game::spec::Component::getName() */
+        virtual String_t getComponentName(ComponentType type, int nr) const = 0;
     };
 
 } } }

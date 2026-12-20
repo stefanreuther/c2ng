@@ -11,6 +11,7 @@ namespace {
     const int SMOKE_SIZE = 200;
     const int SMOKE_SIZE_HALF = 100;
     const int ZSCALE = 25;
+    const int MAX_WEAPONS = 50;
 
     template<typename T>
     T& makeSlot(std::vector<T>& vec, size_t slot)
@@ -29,6 +30,11 @@ namespace {
         } else {
             return 0;
         }
+    }
+
+    int* getWeaponSlot(std::vector<int>& vec, int slot)
+    {
+        return getSlot(vec, static_cast<size_t>(slot));
     }
 
     float getAngle(const game::vcr::flak::Position& a, const game::vcr::flak::Position& b)
@@ -55,6 +61,11 @@ namespace {
         } else {
             return current - speed;
         }
+    }
+
+    size_t sanitizeCount(int n)
+    {
+        return static_cast<size_t>(std::min(MAX_WEAPONS, std::max(0, n)));
     }
 }
 
@@ -236,6 +247,16 @@ game::vcr::flak::VisualisationState::fireBeamShipShip(Ship_t from, int /*beamNr*
 }
 
 void
+game::vcr::flak::VisualisationState::updateBeam(Ship_t from, int beamNr, int level)
+{
+    if (Ship* sh = getSlot(m_ships, from)) {
+        if (int* p = getWeaponSlot(sh->beamCharge, beamNr)) {
+            *p = level;
+        }
+    }
+}
+
+void
 game::vcr::flak::VisualisationState::createFighter(Object_t id, const Position& pos, int player, Ship_t enemy)
 {
     // ex ACTION_CALLOUTS.fnew
@@ -287,6 +308,14 @@ game::vcr::flak::VisualisationState::moveFighter(Object_t id, const Position& po
             // As an excuse, fighters are much more maneuverable than big ships.
             obj->heading = getAngle(pos, ene->pos);
         }
+    }
+}
+
+void
+game::vcr::flak::VisualisationState::updateNumFighters(Ship_t from, int num)
+{
+    if (Ship* sh = getSlot(m_ships, from)) {
+        sh->numFighters = num;
     }
 }
 
@@ -351,6 +380,8 @@ game::vcr::flak::VisualisationState::createShip(Ship_t shipNr, const Position& p
     sh.pos      = pos;
     sh.pos.z   *= ZSCALE;
     sh.enemy    = NO_ENEMY;
+    sh.beamCharge.resize(sanitizeCount(sh.numBeams));
+    sh.launcherCharge.resize(sanitizeCount(sh.numLaunchers));
 }
 
 void
@@ -370,6 +401,16 @@ game::vcr::flak::VisualisationState::moveShip(Ship_t shipNr, const Position& pos
     if (Ship* sh = getSlot(m_ships, shipNr)) {
         sh->pos = pos;
         sh->pos.z *= ZSCALE;
+    }
+}
+
+void
+game::vcr::flak::VisualisationState::updateShip(Ship_t shipNr, int damage, int shield, int crew)
+{
+    if (Ship* sh = getSlot(m_ships, shipNr)) {
+        sh->damage = damage;
+        sh->shield = shield;
+        sh->crew = crew;
     }
 }
 
@@ -412,6 +453,24 @@ game::vcr::flak::VisualisationState::moveTorpedo(Object_t id, const Position& po
     if (Object* obj = getSlot(m_objects, id)) {
         obj->pos = pos;
         obj->pos.z *= ZSCALE;
+    }
+}
+
+void
+game::vcr::flak::VisualisationState::updateLauncher(Ship_t from, int launcherNr, int level)
+{
+    if (Ship* sh = getSlot(m_ships, from)) {
+        if (int* p = getWeaponSlot(sh->launcherCharge, launcherNr)) {
+            *p = level;
+        }
+    }
+}
+
+void
+game::vcr::flak::VisualisationState::updateNumTorpedoes(Ship_t from, int num)
+{
+    if (Ship* sh = getSlot(m_ships, from)) {
+        sh->numTorpedoes = num;
     }
 }
 

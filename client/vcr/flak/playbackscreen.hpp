@@ -120,6 +120,7 @@ namespace client { namespace vcr { namespace flak {
         void onPlay();
         void onPause();
         void onFollow();
+        void onToggleObserve(ArenaWidget::Side side);
 
         void handleEventReceptionInit(bool finished);
         void handleEventReceptionRed(bool finished);

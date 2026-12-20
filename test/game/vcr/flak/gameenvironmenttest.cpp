@@ -9,6 +9,8 @@
 #include "afl/test/testrunner.hpp"
 #include "game/config/hostconfiguration.hpp"
 #include "game/spec/beam.hpp"
+#include "game/spec/hull.hpp"
+#include "game/spec/nullcomponentnameprovider.hpp"
 #include "game/spec/torpedolauncher.hpp"
 
 using afl::base::Ref;
@@ -37,9 +39,11 @@ AFL_TEST("game.vcr.flak.GameEnvironment:config", a)
     // Specification (dummy)
     game::spec::BeamVector_t beams;
     game::spec::TorpedoVector_t torps;
+    game::spec::HullVector_t hulls;
+    game::spec::NullComponentNameProvider namer;
 
     // Testee
-    game::vcr::flak::GameEnvironment testee(*config, beams, torps);
+    game::vcr::flak::GameEnvironment testee(*config, beams, torps, hulls, namer);
 
     // Verify
     // - scalars
@@ -89,18 +93,28 @@ AFL_TEST("game.vcr.flak.GameEnvironment:spec", a)
     game::spec::Beam* b3 = beams.create(3);
     b3->setKillPower(333);
     b3->setDamagePower(777);
+    b3->setName("Beam Three");
 
     game::spec::Beam* b4 = beams.create(4);
     b4->setKillPower(44);
     b4->setDamagePower(55);
+    b4->setName("Beam Four");
 
     game::spec::TorpedoVector_t torps;
     game::spec::TorpedoLauncher* tl2 = torps.create(2);
     tl2->setKillPower(22);
     tl2->setDamagePower(123);
+    tl2->setName("Torp Two");
+
+    game::spec::HullVector_t hulls;
+    game::spec::Hull* h9 = hulls.create(9);
+    h9->setInternalPictureNumber(42);
+    h9->setName("Hull Nine");
+
+    game::spec::NullComponentNameProvider namer;
 
     // Testee
-    game::vcr::flak::GameEnvironment testee(*config, beams, torps);
+    game::vcr::flak::GameEnvironment testee(*config, beams, torps, hulls, namer);
 
     // Verify
     // - valid indexes
@@ -110,9 +124,18 @@ AFL_TEST("game.vcr.flak.GameEnvironment:spec", a)
     a.checkEqual("04. getBeamDamagePower",    testee.getBeamDamagePower(4), 55);
     a.checkEqual("05. getTorpedoKillPower",   testee.getTorpedoKillPower(2), 22);
     a.checkEqual("06. getTorpedoDamagePower", testee.getTorpedoDamagePower(2), 123);
+    a.checkEqual("07. getHullPictureNumber",  testee.getHullPictureNumber(9), 42);
+    a.checkEqual("08. getComponentName Hull", testee.getComponentName(Environment::HullType, 9), "Hull Nine");
+    a.checkEqual("09. getComponentName Beam", testee.getComponentName(Environment::BeamType, 4), "Beam Four");
+    a.checkEqual("10. getComponentName Torp", testee.getComponentName(Environment::TorpedoType, 2), "Torp Two");
+
     // - out-of-range
-    a.checkEqual("07. getBeamKillPower",      testee.getBeamKillPower(0), 0);
-    a.checkEqual("08. getBeamDamagePower",    testee.getBeamDamagePower(0), 0);
-    a.checkEqual("09. getTorpedoKillPower",   testee.getTorpedoKillPower(0), 0);
-    a.checkEqual("10. getTorpedoDamagePower", testee.getTorpedoDamagePower(0), 0);
+    a.checkEqual("51. getBeamKillPower",      testee.getBeamKillPower(0), 0);
+    a.checkEqual("52. getBeamDamagePower",    testee.getBeamDamagePower(0), 0);
+    a.checkEqual("53. getTorpedoKillPower",   testee.getTorpedoKillPower(0), 0);
+    a.checkEqual("54. getTorpedoDamagePower", testee.getTorpedoDamagePower(0), 0);
+    a.checkEqual("55. getHullPictureNumber",  testee.getHullPictureNumber(0), 0);
+    a.checkEqual("56. getComponentName Hull", testee.getComponentName(Environment::HullType, 0), "");
+    a.checkEqual("57. getComponentName Beam", testee.getComponentName(Environment::BeamType, 0), "");
+    a.checkEqual("58. getComponentName Torp", testee.getComponentName(Environment::TorpedoType, 0), "");
 }

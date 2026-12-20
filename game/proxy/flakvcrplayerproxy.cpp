@@ -66,7 +66,8 @@ game::proxy::FlakVcrPlayerProxy::Trampoline::initRequest(size_t index)
     afl::sys::LogListener& log = m_adaptor.log();
     if (battle != 0) {
         // Create algorithm
-        gvf::GameEnvironment env(m_adaptor.getRoot()->hostConfiguration(), m_adaptor.getShipList()->beams(), m_adaptor.getShipList()->launchers());
+        gvf::GameEnvironment env(m_adaptor.getRoot()->hostConfiguration(), m_adaptor.getShipList()->beams(), m_adaptor.getShipList()->launchers(),
+                                 m_adaptor.getShipList()->hulls(), m_adaptor.getShipList()->componentNamer());
         m_algorithm.reset(new gvf::Algorithm(battle->setup(), env));
 
         // Initialize
@@ -86,7 +87,8 @@ game::proxy::FlakVcrPlayerProxy::Trampoline::eventRequest()
 {
     if (m_algorithm.get() != 0) {
         // Environment
-        gvf::GameEnvironment env(m_adaptor.getRoot()->hostConfiguration(), m_adaptor.getShipList()->beams(), m_adaptor.getShipList()->launchers());
+        gvf::GameEnvironment env(m_adaptor.getRoot()->hostConfiguration(), m_adaptor.getShipList()->beams(), m_adaptor.getShipList()->launchers(),
+                                 m_adaptor.getShipList()->hulls(), m_adaptor.getShipList()->componentNamer());
         gvf::EventRecorder r;
 
         // Play
@@ -106,7 +108,8 @@ game::proxy::FlakVcrPlayerProxy::Trampoline::jumpRequest(int32_t time)
 {
     if (m_algorithm.get() != 0) {
         // Environment
-        gvf::GameEnvironment env(m_adaptor.getRoot()->hostConfiguration(), m_adaptor.getShipList()->beams(), m_adaptor.getShipList()->launchers());
+        gvf::GameEnvironment env(m_adaptor.getRoot()->hostConfiguration(), m_adaptor.getShipList()->beams(), m_adaptor.getShipList()->launchers(),
+                                 m_adaptor.getShipList()->hulls(), m_adaptor.getShipList()->componentNamer());
         gvf::NullVisualizer null;
         bool done = false;
         if (time == 0) {

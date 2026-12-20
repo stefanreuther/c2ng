@@ -12,10 +12,12 @@ namespace {
         cFireBeamFighterShip,
         cFireBeamShipFighter,
         cFireBeamShipShip,
+        cUpdateBeam,
         cCreateFighter,
         cKillFighter,
         cLandFighter,
         cMoveFighter,
+        cUpdateNumFighters,
         cCreateFleet,
         cSetEnemy,
         cKillFleet,
@@ -23,10 +25,13 @@ namespace {
         cCreateShip,
         cKillShip,
         cMoveShip,
+        cUpdateShip,
         cCreateTorpedo,
         cHitTorpedo,
         cMissTorpedo,
-        cMoveTorpedo
+        cMoveTorpedo,
+        cUpdateLauncher,
+        cUpdateNumTorpedoes
     };
 
     int32_t packIndex(size_t sz)
@@ -144,6 +149,15 @@ game::vcr::flak::EventRecorder::replay(Visualizer& vis) const
             }
             break;
          }
+         case cUpdateBeam: {
+            Ship_t from;
+            int beamNr;
+            int level;
+            if (unpackIndex(it, from) && it.readParameter(beamNr) && it.readParameter(level)) {
+                vis.updateBeam(from, beamNr, level);
+            }
+            break;
+         }
          case cCreateFighter: {
             Object_t id;
             Position pos;
@@ -174,6 +188,14 @@ game::vcr::flak::EventRecorder::replay(Visualizer& vis) const
             Ship_t to;
             if (unpackIndex(it, id) && unpackPosition(it, pos) && unpackIndex(it, to)) {
                 vis.moveFighter(id, pos, to);
+            }
+            break;
+         }
+         case cUpdateNumFighters: {
+            Ship_t id;
+            int num;
+            if (unpackIndex(it, id) && it.readParameter(num)) {
+                vis.updateNumFighters(id, num);
             }
             break;
          }
@@ -218,6 +240,9 @@ game::vcr::flak::EventRecorder::replay(Visualizer& vis) const
             if (unpackIndex(it, shipNr)
                 && unpackPosition(it, pos)
                 && it.readStringParameter(info.name)
+                && it.readStringParameter(info.beamName)
+                && it.readStringParameter(info.torpedoName)
+                && it.readStringParameter(info.hullName)
                 && unpackBool(it, info.isPlanet)
                 && it.readParameter(info.player)
                 && it.readParameter(info.shield)
@@ -231,7 +256,9 @@ game::vcr::flak::EventRecorder::replay(Visualizer& vis) const
                 && it.readParameter(info.torpedoType)
                 && it.readParameter(info.beamType)
                 && it.readParameter(info.mass)
-                && it.readParameter(info.id))
+                && it.readParameter(info.id)
+                && it.readParameter(info.hullNr)
+                && it.readParameter(info.hullPictureNr))
             {
                 vis.createShip(shipNr, pos, info);
             }
@@ -249,6 +276,14 @@ game::vcr::flak::EventRecorder::replay(Visualizer& vis) const
             Position pos;
             if (unpackIndex(it, shipNr) && unpackPosition(it, pos)) {
                 vis.moveShip(shipNr, pos);
+            }
+            break;
+         }
+         case cUpdateShip: {
+            Ship_t shipNr;
+            int damage, shield, crew;
+            if (unpackIndex(it, shipNr) && it.readParameter(damage) && it.readParameter(shield) && it.readParameter(crew)) {
+                vis.updateShip(shipNr, damage, shield, crew);
             }
             break;
          }
@@ -282,6 +317,23 @@ game::vcr::flak::EventRecorder::replay(Visualizer& vis) const
             Position pos;
             if (unpackIndex(it, id) && unpackPosition(it, pos)) {
                 vis.moveTorpedo(id, pos);
+            }
+            break;
+         }
+         case cUpdateLauncher: {
+            Ship_t id;
+            int launcherNr;
+            int level;
+            if (unpackIndex(it, id) && it.readParameter(launcherNr) && it.readParameter(level)) {
+                vis.updateLauncher(id, launcherNr, level);
+            }
+            break;
+         }
+         case cUpdateNumTorpedoes: {
+            Ship_t id;
+            int num;
+            if (unpackIndex(it, id) && it.readParameter(num)) {
+                vis.updateNumTorpedoes(id, num);
             }
             break;
          }
@@ -342,6 +394,15 @@ game::vcr::flak::EventRecorder::fireBeamShipShip(Ship_t from, int beamNr, Ship_t
 }
 
 void
+game::vcr::flak::EventRecorder::updateBeam(Ship_t from, int beamNr, int level)
+{
+    m_content.addInstruction(cUpdateBeam)
+        .addParameter(packIndex(from))
+        .addParameter(beamNr)
+        .addParameter(level);
+}
+
+void
 game::vcr::flak::EventRecorder::createFighter(Object_t id, const Position& pos, int player, Ship_t enemy)
 {
     m_content.addInstruction(cCreateFighter)
@@ -372,6 +433,14 @@ game::vcr::flak::EventRecorder::moveFighter(Object_t id, const Position& pos, Sh
         .addParameter(packIndex(id))
         .addParameter(pos.x).addParameter(pos.y).addParameter(pos.z)
         .addParameter(packIndex(to));
+}
+
+void
+game::vcr::flak::EventRecorder::updateNumFighters(Ship_t from, int num)
+{
+    m_content.addInstruction(cUpdateNumFighters)
+        .addParameter(packIndex(from))
+        .addParameter(num);
 }
 
 void
@@ -415,6 +484,9 @@ game::vcr::flak::EventRecorder::createShip(Ship_t shipNr, const Position& pos, c
         .addParameter(packIndex(shipNr))
         .addParameter(pos.x).addParameter(pos.y).addParameter(pos.z)
         .addStringParameter(info.name)
+        .addStringParameter(info.beamName)
+        .addStringParameter(info.torpedoName)
+        .addStringParameter(info.hullName)
         .addParameter(info.isPlanet)
         .addParameter(info.player)
         .addParameter(info.shield)
@@ -428,7 +500,9 @@ game::vcr::flak::EventRecorder::createShip(Ship_t shipNr, const Position& pos, c
         .addParameter(info.torpedoType)
         .addParameter(info.beamType)
         .addParameter(info.mass)
-        .addParameter(info.id);
+        .addParameter(info.id)
+        .addParameter(info.hullNr)
+        .addParameter(info.hullPictureNr);
 }
 
 void
@@ -444,6 +518,16 @@ game::vcr::flak::EventRecorder::moveShip(Ship_t shipNr, const Position& pos)
     m_content.addInstruction(cMoveShip)
         .addParameter(packIndex(shipNr))
         .addParameter(pos.x).addParameter(pos.y).addParameter(pos.z);
+}
+
+void
+game::vcr::flak::EventRecorder::updateShip(Ship_t shipNr, int damage, int shield, int crew)
+{
+    m_content.addInstruction(cUpdateShip)
+        .addParameter(packIndex(shipNr))
+        .addParameter(damage)
+        .addParameter(shield)
+        .addParameter(crew);
 }
 
 void
@@ -479,3 +563,19 @@ game::vcr::flak::EventRecorder::moveTorpedo(Object_t id, const Position& pos)
         .addParameter(pos.x).addParameter(pos.y).addParameter(pos.z);
 }
 
+void
+game::vcr::flak::EventRecorder::updateLauncher(Ship_t from, int launcherNr, int level)
+{
+    m_content.addInstruction(cUpdateLauncher)
+        .addParameter(packIndex(from))
+        .addParameter(launcherNr)
+        .addParameter(level);
+}
+
+void
+game::vcr::flak::EventRecorder::updateNumTorpedoes(Ship_t from, int num)
+{
+    m_content.addInstruction(cUpdateNumTorpedoes)
+        .addParameter(packIndex(from))
+        .addParameter(num);
+}

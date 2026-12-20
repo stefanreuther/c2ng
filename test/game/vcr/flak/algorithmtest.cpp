@@ -12,6 +12,7 @@
 #include "afl/test/testrunner.hpp"
 #include "game/spec/beam.hpp"
 #include "game/spec/componentvector.hpp"
+#include "game/spec/nullcomponentnameprovider.hpp"
 #include "game/spec/torpedolauncher.hpp"
 #include "game/test/shiplist.hpp"
 #include "game/vcr/flak/configuration.hpp"
@@ -92,10 +93,12 @@ namespace {
         afl::base::Ref<game::config::HostConfiguration> config;
         game::spec::BeamVector_t beams;
         game::spec::TorpedoVector_t torps;
+        game::spec::HullVector_t hulls;
+        game::spec::NullComponentNameProvider namer;
         game::vcr::flak::GameEnvironment env;
 
         TestEnvironment()
-            : config(game::config::HostConfiguration::create()), beams(), torps(), env(*config, beams, torps)
+            : config(game::config::HostConfiguration::create()), beams(), torps(), hulls(), namer(), env(*config, beams, torps, hulls, namer)
             { }
     };
 
@@ -1071,7 +1074,7 @@ AFL_TEST("game.vcr.flak.Algorithm:pair", a)
     game::spec::ShipList shipList;
     game::test::initStandardTorpedoes(shipList);
     game::test::initStandardBeams(shipList);
-    game::vcr::flak::GameEnvironment env(*config, shipList.beams(), shipList.launchers());
+    game::vcr::flak::GameEnvironment env(*config, shipList.beams(), shipList.launchers(), shipList.hulls(), shipList.componentNamer());
 
     // Test
     for (int left = 1; left <= 12; ++left) {

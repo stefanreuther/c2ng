@@ -137,7 +137,7 @@ game::vcr::flak::TestApplet::run(util::Application& app, afl::sys::Environment::
             parser.parseFile(*file);
         }
     }
-    GameEnvironment env(*config, list.beams(), list.launchers());
+    GameEnvironment env(*config, list.beams(), list.launchers(), list.hulls(), list.componentNamer());
 
     /* Now read the input file */
     Ref<Stream> io = fs.openFile(*fileName.get(), FileSystem::OpenRead);

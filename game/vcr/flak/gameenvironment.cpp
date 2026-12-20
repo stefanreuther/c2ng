@@ -5,14 +5,21 @@
 
 #include "game/vcr/flak/gameenvironment.hpp"
 #include "game/spec/beam.hpp"
+#include "game/spec/hull.hpp"
 #include "game/spec/torpedolauncher.hpp"
 
 using game::config::HostConfiguration;
 
-game::vcr::flak::GameEnvironment::GameEnvironment(const game::config::HostConfiguration& config, const game::spec::BeamVector_t& beams, const game::spec::TorpedoVector_t& torps)
+game::vcr::flak::GameEnvironment::GameEnvironment(const game::config::HostConfiguration& config,
+                                                  const game::spec::BeamVector_t& beams,
+                                                  const game::spec::TorpedoVector_t& torps,
+                                                  const game::spec::HullVector_t& hulls,
+                                                  const game::spec::ComponentNameProvider& provider)
     : m_config(config),
       m_beams(beams),
-      m_torpedos(torps)
+      m_torpedos(torps),
+      m_hulls(hulls),
+      m_provider(provider)
 {
     // Cache getPlayerRaceNumber() in a local array.
     // getPlayerRaceNumber() is called by the algorithm in main loops.
@@ -144,4 +151,39 @@ game::vcr::flak::GameEnvironment::getPlayerRaceNumber(int player) const
     } else {
         return player;
     }
+}
+
+int
+game::vcr::flak::GameEnvironment::getHullPictureNumber(int hullNr) const
+{
+    int result = 0;
+    if (const game::spec::Hull* h = m_hulls.get(hullNr)) {
+        result = h->getInternalPictureNumber();
+    }
+    return result;
+}
+
+String_t
+game::vcr::flak::GameEnvironment::getComponentName(ComponentType type, int nr) const
+{
+    String_t result;
+    switch (type) {
+     case HullType:
+        if (const game::spec::Hull* h = m_hulls.get(nr)) {
+            result = h->getName(m_provider);
+        }
+        break;
+
+     case BeamType:
+        if (const game::spec::Beam* b = m_beams.get(nr)) {
+            result = b->getName(m_provider);
+        }
+        break;
+     case TorpedoType:
+        if (const game::spec::TorpedoLauncher* tl = m_torpedos.get(nr)) {
+            result = tl->getName(m_provider);
+        }
+        break;
+    }
+    return result;
 }

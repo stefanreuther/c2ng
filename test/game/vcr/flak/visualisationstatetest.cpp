@@ -15,6 +15,8 @@ namespace {
         Visualizer::ShipInfo info;
         info.player = player;
         info.isPlanet = isPlanet;
+        info.numBeams = 2;
+        info.numLaunchers = 9;
         return info;
     }
 }
@@ -52,10 +54,12 @@ AFL_TEST_NOARG("game.vcr.flak.VisualisationState:bounds")
     testee.fireBeamFighterShip(100, 200, true);
     testee.fireBeamShipFighter(100, 17, 200, true);
     testee.fireBeamShipShip(100, 17, 200, true);
+    testee.updateBeam(100, 17, 30);
 
     testee.killFighter(100);
     testee.landFighter(100);
     testee.moveFighter(100, Position(1,1,1), 200);
+    testee.updateNumFighters(100, 2);
 
     testee.setEnemy(100, 200);
     testee.killFleet(100);
@@ -63,10 +67,13 @@ AFL_TEST_NOARG("game.vcr.flak.VisualisationState:bounds")
 
     testee.killShip(100);
     testee.moveShip(100, Position(1,1,1));
+    testee.updateShip(100, 2, 3, 4);
 
     testee.hitTorpedo(100, 200);
     testee.missTorpedo(100);
     testee.moveTorpedo(100, Position(1,1,1));
+    testee.updateLauncher(100, 18, 30);
+    testee.updateNumTorpedoes(100, 99);
 }
 
 /** Test ship functions.
@@ -90,6 +97,8 @@ AFL_TEST("game.vcr.flak.VisualisationState:ship", a)
     a.checkEqual("05. pos y",    testee.ships().at(1)->pos.y, 2000);
     a.checkEqual("06. pos z",    testee.ships().at(1)->pos.z, 0);
     a.checkEqual("07. isPlanet", testee.ships().at(1)->isPlanet, false);
+    a.checkEqual("08. numBeams", testee.ships().at(1)->beamCharge.size(), 2U);
+    a.checkEqual("08. numLaunchers", testee.ships().at(1)->launcherCharge.size(), 9U);
 
     a.checkEqual("11. player",   testee.ships().at(2)->player, 4);
     a.checkEqual("12. pos x",    testee.ships().at(2)->pos.x, 1000);
@@ -108,10 +117,26 @@ AFL_TEST("game.vcr.flak.VisualisationState:ship", a)
     a.checkEqual("42. pos y", testee.ships().at(1)->pos.y, 1800);
     a.checkEqual("43. pos z", testee.ships().at(1)->pos.z, 0);
 
+    // Update and verify
+    testee.updateShip(1, 50, 30, 120);
+    a.checkEqual("51. crew",   testee.ships().at(1)->crew, 120);
+    a.checkEqual("52. damage", testee.ships().at(1)->damage, 50);
+    a.checkEqual("53. shield", testee.ships().at(1)->shield, 30);
+
+    testee.updateNumTorpedoes(1, 77);
+    testee.updateNumFighters(1, 66);
+    a.checkEqual("61. numTorps",    testee.ships().at(1)->numTorpedoes, 77);
+    a.checkEqual("62. numFighters", testee.ships().at(1)->numFighters, 66);
+
+    testee.updateLauncher(1, 3, 555);
+    testee.updateBeam(1, 0, 444);
+    a.checkEqual("71. launcher", testee.ships().at(1)->launcherCharge[3], 555);
+    a.checkEqual("72. beam",     testee.ships().at(1)->beamCharge[0], 444);
+
     // Kill and verify
     testee.killShip(1);
-    a.checkEqual("51. isAlive", testee.ships().at(1)->isAlive, false);
-    a.check("52. smoke", !testee.smoke().empty());
+    a.checkEqual("91. isAlive", testee.ships().at(1)->isAlive, false);
+    a.check("92. smoke", !testee.smoke().empty());
 }
 
 /** Test fleet functions.

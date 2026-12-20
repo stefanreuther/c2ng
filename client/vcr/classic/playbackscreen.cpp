@@ -430,7 +430,11 @@ client::vcr::classic::PlaybackScreen::placeObject(game::vcr::classic::Side side,
     d.ownerName     = info.ownerName;
     d.beamName      = info.beamName;
     d.launcherName  = info.launcherName;
-    d.unitImageName = info.object.isPlanet() ? ui::res::PLANET : ui::res::makeResourceId(ui::res::SHIP, info.object.getPicture(), info.object.getId());
+    d.unitImageName = info.object.isPlanet()
+        ? ui::res::PLANET
+        : info.object.getHull() != 0
+        ? ui::res::makeResourceId(ui::res::SHIP, info.object.getPicture(), info.object.getHull())
+        : ui::res::makeResourceId(ui::res::SHIP, info.object.getPicture());
     d.numBeams      = info.object.getNumBeams();
     d.numLaunchers  = info.object.getNumLaunchers();
     d.numBays       = info.object.getNumBays();

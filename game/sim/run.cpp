@@ -2392,7 +2392,7 @@ namespace {
         }
 
         // Compute speeds, etc.
-        game::vcr::flak::GameEnvironment env(config, shipList.beams(), shipList.launchers());
+        game::vcr::flak::GameEnvironment env(config, shipList.beams(), shipList.launchers(), shipList.hulls(), shipList.componentNamer());
         flakSetup->initAfterSetup(flakConfig, env, rng);
         if (flakSetup->getNumFleets() == 0) {
             return;
