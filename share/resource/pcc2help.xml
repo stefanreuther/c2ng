@@ -2622,7 +2622,6 @@
       <p>This is the FLAK player that displays fleet combat.</p>
       <p>FLAK has two display modes:</p>
       <ul>
-        <!-- FIXME: missing <li>Isometric 3-D. Shows the battle at a 45 degree angle with no perspective;</li> -->
         <li>Perspective 3-D. Shows the battle from a freely-moving camera with proper perspective;</li>
         <li>Flat view. Shows the a flat view onto the battle from the top.
           Since FLAK is just two-dimensional internally, this is what the combat engine actually does.</li>
@@ -2649,6 +2648,8 @@
         <ki key="A">Zoom in;</ki>
         <ki key="Z, Y">Zoom out.</ki>
       </kl>
+      <p>Click a ship or fleet in the playback area to select it on the unit list.</p>
+      <p>In 3-D mode, you can drag the playback area with the mouse to rotate it.</p>
       <h2>Reference</h2>
       <dl>
         <di term="Keys:"> <kbd>Enter</kbd> from <a href="pcc2:vcr">VCR selection</a> for FLAK fight.</di>

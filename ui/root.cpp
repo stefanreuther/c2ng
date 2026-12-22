@@ -337,6 +337,13 @@ ui::Root::setDoubleClickDelay(uint32_t ms)
     m_doubleClickDelay = ms;
 }
 
+// Get double-click delay.
+uint32_t
+ui::Root::getDoubleClickDelay() const
+{
+    return m_doubleClickDelay;
+}
+
 void
 ui::Root::initWindow()
 {

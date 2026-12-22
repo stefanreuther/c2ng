@@ -26,6 +26,12 @@ namespace {
     const double RAISE_UNIT = 10000;
     const int MAX_SMOKE_AGE = 10;
 
+    gfx::Point convertCoordinates(const gfx::Rectangle& area, const gfx::threed::Vec3f& pos)
+    {
+        return gfx::Point(int((pos(0) + 1.0) * 0.5 * area.getWidth()  + area.getLeftX() + 0.5),
+                          int((1.0 - pos(1)) * 0.5 * area.getHeight() + area.getTopY()  + 0.5));
+    }
+
     Vec3f convertPosition(const Position& pos)
     {
         return Vec3f(float(pos.x), float(pos.y), float(pos.z));
@@ -456,4 +462,84 @@ client::vcr::flak::ThreeDRenderer::draw(gfx::Canvas& can, const gfx::Rectangle& 
 
     // Draw
     m_context->finish();
+}
+
+game::vcr::flak::VisualisationSettings::Changes_t
+client::vcr::flak::ThreeDRenderer::drag(int dx, int dy, const gfx::Rectangle& area)
+{
+    if (area.exists()) {
+        // With this scale factor, dragging across the entire screen width performs 1/4 rotation.
+        // As of 2026, c2web uses 1.0 which performs 1/6 rotation (1/2pi) which works but feels a little sluggish.
+        const float X_SCALE = static_cast<float>(-util::PI/2);
+        const float Y_SCALE = static_cast<float>(util::PI/2);
+
+        return m_settings.move(Y_SCALE * static_cast<float>(dy) / static_cast<float>(area.getHeight()),
+                               X_SCALE * static_cast<float>(dx) / static_cast<float>(area.getWidth()));
+    } else {
+        return game::vcr::flak::VisualisationSettings::Changes_t();
+    }
+}
+
+std::pair<client::vcr::flak::Renderer::What,size_t>
+client::vcr::flak::ThreeDRenderer::findObject(int x, int y, const gfx::Rectangle& area)
+{
+    const double azimut = m_settings.getCameraAzimuth(), height = m_settings.getCameraHeight() + util::PI/2;
+
+    // Rotation matrix: essentially, inverts the transformation back to be parallel to the screen
+    Mat4f rotationMatrix = Mat4f::identity();
+    rotationMatrix.rotateZ(-azimut);
+    rotationMatrix.rotateX(-height);
+
+    // x axis. A ship is 1000 units wide, giving a size of at most ca. 1700 (1000*sqrt(3))
+    Vec3f xAxis = Vec3f(1700, 0, 0).transform(rotationMatrix);
+
+    // Render matrices:
+    // - projection
+    Mat4f proj = Mat4f::perspective(45 * util::PI/180, double(area.getWidth()) / area.getHeight(), 0.1);
+    proj.translate(Vec3f(0, float(m_settings.getCameraRaise() / RAISE_UNIT), 0));
+
+    // - camera
+    Mat4f mvm = Mat4f::identity();
+    mvm.translate(Vec3f(0.0, 0.0, -6.0));
+    mvm.rotateX(height);
+    mvm.rotateZ(azimut);
+    mvm.scale(float(2.0 / m_settings.getCameraDistance()));
+
+    // - combined
+    Mat4f mat = proj * mvm;
+
+    // Check all ships, finding the one with lowest Z
+    bool found = false;
+    size_t foundIndex = 0;
+    float foundZ = 0;
+
+    size_t index = 0;
+    afl::base::Memory<const VisualisationState::Ship> ships = m_state.ships();
+    while (const VisualisationState::Ship* sh = ships.eat()) {
+        if (sh->isAlive || sh->isPlanet) {
+            // Coordinate transform
+            Vec3f centerVec   = convertPosition(sh->pos).transform(mat);
+            Vec3f offVec      = (convertPosition(sh->pos) + xAxis).transform(mat);
+            gfx::Point center = convertCoordinates(area, centerVec);
+            gfx::Point off    = convertCoordinates(area, offVec);
+            int r2 = util::squareInteger(off.getX() - center.getX());
+
+            // Click inside circle?
+            if (util::getDistance2FromDX(x - center.getX(), y - center.getY()) <= r2) {
+                // Accept if first, or better Z
+                if (!found || centerVec(2) < foundZ) {
+                    found = true;
+                    foundZ = centerVec(2);
+                    foundIndex = index;
+                }
+            }
+        }
+        ++index;
+    }
+
+    if (found) {
+        return std::make_pair(ShipObject, foundIndex);
+    } else {
+        return std::make_pair(NoObject, 0);
+    }
 }

@@ -21,6 +21,8 @@ namespace client { namespace vcr { namespace flak {
                      game::vcr::flak::VisualisationSettings& settings);
         virtual void init();
         virtual void draw(gfx::Canvas& can, const gfx::Rectangle& area, bool grid);
+        virtual game::vcr::flak::VisualisationSettings::Changes_t drag(int dx, int dy, const gfx::Rectangle& area);
+        virtual std::pair<What,size_t> findObject(int x, int y, const gfx::Rectangle& area);
 
      private:
         // Integration

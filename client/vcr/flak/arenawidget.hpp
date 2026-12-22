@@ -17,6 +17,8 @@
 #include "util/numberformatter.hpp"
 #include "game/playerarray.hpp"
 #include "game/teamsettings.hpp"
+#include "ui/gesturedecoder.hpp"
+#include "afl/base/signal.hpp"
 
 namespace client { namespace vcr { namespace flak {
 
@@ -32,7 +34,7 @@ namespace client { namespace vcr { namespace flak {
         - construct
         - after initial state has been prepared in VisualisationState, call init()
         - repeatedly call requestRedraw() as needed */
-    class ArenaWidget : public ui::Widget {
+    class ArenaWidget : public ui::Widget, private ui::GestureDecoder::Listener {
      public:
         enum Side {
             LeftSide,
@@ -117,6 +119,16 @@ namespace client { namespace vcr { namespace flak {
         virtual bool handleKey(util::Key_t key, int prefix);
         virtual bool handleMouse(gfx::Point pt, MouseButtons_t pressedButtons);
 
+        /** Signal: arena-initiated settings change.
+            Raised by ArenaWidget if an interaction with the widget caused some settings to change. */
+        afl::base::Signal<void(game::vcr::flak::VisualisationSettings::Changes_t)> sig_change;
+
+        /** Signal: a ship has been clicked. */
+        afl::base::Signal<void(size_t)> sig_shipClick;
+
+        /** Signal: a fleet has been clicked. */
+        afl::base::Signal<void(size_t)> sig_fleetClick;
+
      private:
         // Integration
         ui::Root& m_root;
@@ -124,6 +136,7 @@ namespace client { namespace vcr { namespace flak {
         game::vcr::flak::VisualisationSettings& m_settings;
         game::PlayerArray<String_t> m_playerNames;
         game::TeamSettings m_teamSettings;
+        ui::GestureDecoder m_gestureDecoder;
 
         afl::container::PtrVector<Renderer> m_renderers;
         Mode_t m_currentRenderer;
@@ -135,9 +148,18 @@ namespace client { namespace vcr { namespace flak {
 
         bool m_grid;
 
+        int m_dragX;
+        int m_dragY;
+
         void placeChildren();
         void initStatus(UnitStatusWidget& w, size_t index);
         void updateStatus(UnitStatusWidget& w, size_t index);
+
+        // GestureDecoder::Listener:
+        virtual void onTap(int x, int y, int seq);
+        virtual bool onDragStart(int x, int y);
+        virtual void onDrag(int x, int y);
+        virtual void onDragEnd();
     };
 
 } } }

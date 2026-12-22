@@ -841,7 +841,8 @@ PROJ_AUTO += \
     gamelib:game/*.cpp,game/*.hpp,util/*.cpp,util/*.hpp,interpreter/*.cpp,interpreter/*.hpp
 
 TARGETS += guilib
-FILES_guilib = ui/reshack/win32import.cpp ui/reshack/win32import.hpp \
+FILES_guilib = ui/gesturedecoder.cpp ui/gesturedecoder.hpp \
+    ui/reshack/win32import.cpp ui/reshack/win32import.hpp \
     ui/reshack/fontutil.cpp ui/reshack/fontutil.hpp ui/reshack/dialogs.cpp \
     ui/reshack/dialogs.hpp ui/reshack/info.cpp ui/reshack/info.hpp \
     ui/reshack/charactergrid.cpp ui/reshack/charactergrid.hpp \
@@ -1906,7 +1907,9 @@ DEPEND_c2reshack = guilib gamelib afl
 
 # Testsuite
 TARGETS += testsuite
-FILES_testsuite = test/game/interface/referencecontextprovidertest.cpp \
+FILES_testsuite = test/client/vcr/flak/renderertest.cpp \
+    test/ui/gesturedecodertest.cpp \
+    test/game/interface/referencecontextprovidertest.cpp \
     test/game/map/locationcontrollertest.cpp \
     test/game/interface/commandtasktest.cpp \
     test/game/interface/scripttasktest.cpp \

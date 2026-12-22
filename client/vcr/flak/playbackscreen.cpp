@@ -93,6 +93,9 @@ client::vcr::flak::PlaybackScreen::PlaybackScreen(ui::Root& root, afl::string::T
     m_playbackControl.sig_changeSpeed.add(this, &PlaybackScreen::onChangeSpeed);
     m_timer->sig_fire.add(this, &PlaybackScreen::onTimer);
     m_cameraControl.dispatchKeysTo(*this);
+    m_arena.sig_change.add(this, &PlaybackScreen::handleChanges);
+    m_arena.sig_shipClick.add(this, &PlaybackScreen::onShipClick);
+    m_arena.sig_fleetClick.add(this, &PlaybackScreen::onFleetClick);
 
     m_visState.setMaxSmokeAge(MAX_SMOKE_AGE);
 
@@ -441,6 +444,24 @@ client::vcr::flak::PlaybackScreen::onToggleObserve(ArenaWidget::Side side)
                 m_arena.toggleObserve(side, f->firstShip);
             }
         }
+    }
+}
+
+void
+client::vcr::flak::PlaybackScreen::onShipClick(size_t index)
+{
+    size_t slot = 0;
+    if (m_unitList.findItem(CombatUnitList::Unit, index, slot)) {
+        m_unitList.setCurrentItem(slot);
+    }
+}
+
+void
+client::vcr::flak::PlaybackScreen::onFleetClick(size_t index)
+{
+    size_t slot = 0;
+    if (m_unitList.findItem(CombatUnitList::Fleet, index, slot)) {
+        m_unitList.setCurrentItem(slot);
     }
 }
 

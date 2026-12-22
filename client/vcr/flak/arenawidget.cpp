@@ -1,9 +1,6 @@
 /**
   *  \file client/vcr/flak/arenawidget.cpp
   *  \brief Class client::vcr::flak::ArenaWidget
-  *
-  *  FIXME: implement unit selection (click)
-  *  FIXME: implement drag-to-rotate/move (drag)
   */
 
 #include "client/vcr/flak/arenawidget.hpp"
@@ -31,12 +28,15 @@ client::vcr::flak::ArenaWidget::ArenaWidget(ui::Root& root,
       m_settings(settings),
       m_playerNames(),
       m_teamSettings(),
+      m_gestureDecoder(root, *this),
       m_renderers(),
       m_currentRenderer(),
       m_colorScheme(ui::BLACK_COLOR_SET, root.colorScheme()),
       m_leftStatus(root, tx),
       m_rightStatus(root, tx),
-      m_grid(true)
+      m_grid(true),
+      m_dragX(),
+      m_dragY()
 {
     m_statusIndex[0] = m_statusIndex[1] = nil;
     m_renderers.pushBackNew(new ThreeDRenderer(root, state, settings));
@@ -172,8 +172,12 @@ client::vcr::flak::ArenaWidget::draw(gfx::Canvas& can)
 }
 
 void
-client::vcr::flak::ArenaWidget::handleStateChange(State /*st*/, bool /*enable*/)
-{ }
+client::vcr::flak::ArenaWidget::handleStateChange(State st, bool enable)
+{
+    if (st == ActiveState && !enable) {
+        m_gestureDecoder.cancelGesture();
+    }
+}
 
 void
 client::vcr::flak::ArenaWidget::requestChildRedraw(Widget& /*child*/, const gfx::Rectangle& area)
@@ -221,7 +225,21 @@ client::vcr::flak::ArenaWidget::handleKey(util::Key_t key, int prefix)
 bool
 client::vcr::flak::ArenaWidget::handleMouse(gfx::Point pt, MouseButtons_t pressedButtons)
 {
-    return defaultHandleMouse(pt, pressedButtons);
+    uint32_t now = afl::sys::Time::getTickCounter();
+    if (m_gestureDecoder.isActive()) {
+        return m_gestureDecoder.handleMouse(pt, pressedButtons, now);
+    }
+
+    if (defaultHandleMouse(pt, pressedButtons)) {
+        return true;
+    }
+
+    if (getExtent().contains(pt) && m_gestureDecoder.handleMouse(pt, pressedButtons, now)) {
+        requestActive();
+        return true;
+    }
+
+    return false;
 }
 
 void
@@ -293,3 +311,48 @@ client::vcr::flak::ArenaWidget::updateStatus(UnitStatusWidget& w, size_t index)
         }
     }
 }
+
+void
+client::vcr::flak::ArenaWidget::onTap(int x, int y, int /*seq*/)
+{
+    size_t index = m_currentRenderer;
+    if (index < m_renderers.size()) {
+        std::pair<Renderer::What,size_t> obj = m_renderers[index]->findObject(x, y, getExtent());
+        switch (obj.first) {
+         case Renderer::NoObject:
+            break;
+         case Renderer::ShipObject:
+            sig_shipClick.raise(obj.second);
+            break;
+         case Renderer::FleetObject:
+            sig_fleetClick.raise(obj.second);
+            break;
+        }
+    }
+}
+
+bool
+client::vcr::flak::ArenaWidget::onDragStart(int x, int y)
+{
+    m_dragX = x;
+    m_dragY = y;
+    return true;
+}
+
+void
+client::vcr::flak::ArenaWidget::onDrag(int x, int y)
+{
+    int dx = x - m_dragX;
+    int dy = y - m_dragY;
+    m_dragX = x;
+    m_dragY = y;
+
+    size_t index = m_currentRenderer;
+    if (index < m_renderers.size()) {
+        sig_change.raise(m_renderers[index]->drag(dx, dy, getExtent()));
+    }
+}
+
+void
+client::vcr::flak::ArenaWidget::onDragEnd()
+{ }

@@ -8,6 +8,7 @@
 #include "gfx/clipfilter.hpp"
 #include "gfx/complex.hpp"
 #include "gfx/context.hpp"
+#include "util/math.hpp"
 
 using game::vcr::flak::VisualisationState;
 
@@ -16,6 +17,8 @@ namespace {
     const int FIGHTER_RADIUS = 2;
     const int TORP_RADIUS = 3;
     const int SMOKE_RADIUS = 2;
+
+    const int SHIP_CLICK_RADIUS = 15;
 
     class Scaler {
      public:
@@ -182,4 +185,43 @@ client::vcr::flak::FlatRenderer::draw(gfx::Canvas& can, const gfx::Rectangle& ar
 
     // Explosions
     drawSmoke(ctx, scaler, m_state.smoke());
+}
+
+game::vcr::flak::VisualisationSettings::Changes_t
+client::vcr::flak::FlatRenderer::drag(int /*dx*/, int /*dy*/, const gfx::Rectangle& /*area*/)
+{
+    // Dragging would mean moving the center; for now, we do not support that.
+    return game::vcr::flak::VisualisationSettings::Changes_t();
+}
+
+std::pair<client::vcr::flak::Renderer::What,size_t>
+client::vcr::flak::FlatRenderer::findObject(int x, int y, const gfx::Rectangle& area)
+{
+    Scaler scaler(area, m_settings.getCameraDistance());
+
+    // We want to locate the fleet closest to the click; it must be closer than SHIP_CLICK_RADIUS.
+    bool foundFleet = false;
+    int foundRadius = SHIP_CLICK_RADIUS*SHIP_CLICK_RADIUS;
+    size_t foundIndex = 0;
+
+    // Iterate through all fleets
+    afl::base::Memory<const VisualisationState::Fleet> fleets = m_state.fleets();
+    size_t index = 0;
+    while (const VisualisationState::Fleet* f = fleets.eat()) {
+        if (f->isAlive) {
+            int radius = util::getDistance2FromDX(scaler.scaleX(f->x) - x, scaler.scaleY(f->y) - y);
+            if (radius < foundRadius) {
+                foundFleet = true;
+                foundRadius = radius;
+                foundIndex = index;
+            }
+        }
+        ++index;
+    }
+
+    // Found one?
+    if (foundFleet) {
+        return std::make_pair(FleetObject, foundIndex);
+    }
+    return std::make_pair(NoObject, 0);
 }

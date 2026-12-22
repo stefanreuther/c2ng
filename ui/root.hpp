@@ -223,6 +223,10 @@ namespace ui {
             \param ms Time */
         void setDoubleClickDelay(uint32_t ms);
 
+        /** Get double-click delay.
+            @return value set using setDoubleClickDelay() */
+        uint32_t getDoubleClickDelay() const;
+
         /** Signal: take screenshot.
             \param canvas Screen canvas */
         afl::base::Signal<void(gfx::Canvas&)> sig_screenshot;
